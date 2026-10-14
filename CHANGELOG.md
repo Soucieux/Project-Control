@@ -154,7 +154,7 @@ Every change to Project Control, newest first, in one shape: the summary from th
 
 - `make app` built and signed v4.8 build 48, which passed strict signature verification and reports
   version 4.8 and build 48; it replaced v4.7 at the project root and launched.
-- Delivered uncommitted on 2026-10-05, then committed as `c0963b8`, with this citation after it.
+- Delivered uncommitted on 2026-10-05, then committed as `13b4856`, with this citation after it.
 
 <a id="readme-skeleton"></a>
 
@@ -220,7 +220,7 @@ new, with 41 store, 50 notes and presentation, and 12 version checks.
   - and launched.
 - The v4.6 bundle was kept in the ignored `build/` folder until then, then moved to the Trash after
   approval.
-- Delivered uncommitted and recorded in `a137dc0`; published to the public repository on
+- Delivered uncommitted and recorded in `e16d0c5`; published to the public repository on
   2026-10-05.
 
 <a id="readme-structure"></a>
