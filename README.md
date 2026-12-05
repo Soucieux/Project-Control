@@ -434,7 +434,7 @@ For source changes, follow the [contribution guide](CONTRIBUTING.md).
 <!-- project-control:section=history -->
 ## Change history
 
-![Changelog history, Aug – Oct 2026: 60 entries; busiest September 2026 (35); v0.1 → v5.1 over 42 releases.](CHANGELOG.svg)
+![Changelog history, Aug – Oct 2026: 42 releases, v0.1 → v5.1; 60 entries; busiest September 2026 (35).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers.
 Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
