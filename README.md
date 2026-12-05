@@ -1,6 +1,6 @@
 # Project Control
 
-![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v5.2%20build%2052-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
+![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v5.3%20build%2053-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
 
 [Quick start](#quick-start) · [Architecture](#architecture) · [Change history](#change-history)
 
@@ -170,7 +170,7 @@ Project Control/
 <!-- project-control:section=release -->
 ## Current release
 
-**v5.2 (build 52)** in source and in a signed local build that is not yet installed. [Change and delivery evidence](CHANGELOG.md#v5-2-build-52).
+**v5.3 (build 53)** in source and in a signed local build that is not yet installed. [Change and delivery evidence](CHANGELOG.md#v5-3-build-53).
 
 ## References
 
@@ -434,7 +434,7 @@ For source changes, follow the [contribution guide](CONTRIBUTING.md).
 <!-- project-control:section=history -->
 ## Change history
 
-![Changelog history, Aug – Dec 2026: 43 releases, v0.1 → v5.2; 61 entries; busiest September 2026 (35).](CHANGELOG.svg)
+![Changelog history, Aug – Dec 2026: 44 releases, v0.1 → v5.3; 62 entries; busiest September 2026 (35).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers.
 Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
@@ -445,6 +445,7 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
+| v5.3 / build 53 | 2026-12-05 | <ul><li><strong>Checks:</strong> The live checks expect Career Ledger's architecture rows without a named model, and cover Cocoon Trace's five architecture categories, its rows and its main technologies, so <code>make test</code> passes against the READMEs both projects now have.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; built and signed, not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-3-build-53) |
 | v5.2 / build 52 | 2026-12-05 | <ul><li><strong>History strip:</strong> The strip on the History tab leads with the release count in large type, then the version range and the entry total in small type, as every project's <code>CHANGELOG.svg</code> now does.</li><li><strong>No release:</strong> A project without a release keeps its entry total large over "no releases yet"; the strip's spoken label leads the same way.</li><li><strong>Evidence:</strong> Passed the store, notes and version suites and the signing checks; the core suite stopped at a live check of Career Ledger's README. Built and signed; not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-2-build-52) |
 | v5.1 / build 51 | 2026-10-07 | <ul><li><strong>Checks:</strong> The live checks expect DayWright's six architecture categories and its new rows, so <code>make test</code> passes against the README DayWright now has.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; installed in place of v5.0.</li></ul> | [Full record](CHANGELOG.md#v5-1-build-51) |
 | v5.0 / build 50 | 2026-10-07 | <ul><li><strong>History:</strong> The History tab reads the changelog beside each README: every entry is a card with its summary and its subsections, under a history strip drawn natively; the README table stands in for a project without a changelog.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; installed in place of v4.9.</li></ul> | [Full record](CHANGELOG.md#v5-0-build-50) |
@@ -454,7 +455,6 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 | Documentation | 2026-10-06 | <ul><li><strong>History:</strong> The complete change history now lives in <code>CHANGELOG.md</code>, one entry per change with its summary, what changed, what was checked and how it was delivered; the README table keeps the newest ten rows and opens each entry from its Details cell.</li></ul> | [Full record](CHANGELOG.md#changelog) |
 | v4.8 / build 48 | 2026-10-05 | <ul><li><strong>Checks:</strong> The live architecture checks expect Career Ledger's four category headings, which its README now groups its table under, so <code>make test</code> passes again.</li><li><strong>Evidence:</strong> Passed all four check suites and the signing checks; installed in place of v4.7.</li></ul> | [Full record](CHANGELOG.md#v4-8-build-48) |
 | Documentation | 2026-10-05 | <ul><li><strong>Structure:</strong> Sections follow the order and names every project README now shares, under a contents line; sections were renamed and moved, and no wording was removed.</li></ul> | [Full record](CHANGELOG.md#readme-skeleton) |
-| v4.7 / build 47 | 2026-10-05 | <ul><li><strong>Checks:</strong> The live architecture checks expect Meta Search Engine's four category headings, so <code>make test</code> passes again.</li><li><strong>Coverage:</strong> They also name every architecture row and the main technologies of Career Ledger, DayWright and Meta Search Engine.</li><li><strong>Evidence:</strong> Passed all four check suites and the signing checks; installed in place of v4.6 and launched.</li></ul> | [Full record](CHANGELOG.md#v4-7-build-47) |
 ---
 
 <!-- project-control:section=ignore -->

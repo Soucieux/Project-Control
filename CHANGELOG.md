@@ -2,6 +2,30 @@
 
 Every change to Project Control, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v5-3-build-53"></a>
+
+## v5.3 / build 53 — 2026-12-05
+
+- **Checks:** The live checks expect Career Ledger's architecture rows without a named model, and cover Cocoon Trace's five architecture categories, its rows and its main technologies, so `make test` passes against the READMEs both projects now have.
+- **Evidence:** Passed the core, store, notes and version suites and the signing checks; built and signed, not yet installed.
+
+### Changed
+
+- **Career Ledger:** the coverage check no longer expects "Qwen", which Career Ledger's architecture table no longer names; the row check also names its Uniform Type Identifiers and CryptoKit rows.
+- **Cocoon Trace:** the checks expect its five architecture categories in order, name its rows, and cover Angular, TypeScript, Node.js, SQLite, PostgreSQL, Sharp, Firebase and three.js.
+  - Five rows whose names carry an exact dependency version are left to the coverage check, so a dependency update does not break it.
+  - "Backups" is not named, because two of its categories each hold a row of that name.
+- **App:** No source or interface change; the version advances because the checks changed.
+
+### Checked
+
+- `make test`, built into a temporary folder outside the project, passed 534 core, 41 store, 53 notes and presentation, and 12 version checks against the ten READMEs.
+- The core checks also passed against the READMEs as they stood, not yet committed, in the main checkout.
+
+### Delivered
+
+- `make app` built and signed v5.3 build 53, which passed strict signature verification and reports version 5.3 and build 53, in place of the v5.2 build at the project root of a separate working tree; v5.1 stays installed in the main checkout until both changes are approved.
+
 <a id="v5-2-build-52"></a>
 
 ## v5.2 / build 52 — 2026-12-05
