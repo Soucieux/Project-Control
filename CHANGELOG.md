@@ -2,6 +2,31 @@
 
 Every change to Project Control, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v5-2-build-52"></a>
+
+## v5.2 / build 52 — 2026-12-05
+
+- **History strip:** The strip on the History tab leads with the release count in large type, then the version range and the entry total in small type, as every project's `CHANGELOG.svg` now does.
+- **No release:** A project without a release keeps its entry total large over "no releases yet"; the strip's spoken label leads the same way.
+- **Evidence:** Passed the store, notes and version suites and the signing checks; the core suite stopped at a live check of Career Ledger's README. Built and signed; not yet installed.
+
+### Changed
+
+- **Summary column:** with releases, the strip's summary shows the span, then the release count with "releases" in large type, the version range beneath it and the entry total in small type, in the order of the generated strip beside each changelog.
+- **Without a release:** the entry total stays large over "no releases yet", as before.
+- **Spoken label:** the strip reads as the span, the release count, the version range and the entry total, or as the span, the entry total and "no releases yet"; one entry or one release reads in the singular.
+
+### Checked
+
+- `make test`, built into a temporary folder outside the project, passed 41 store, 53 notes and presentation, and 12 version checks.
+- The core suite's checks before its first failure passed, the changelog and strip checks among them; it then stopped at a live check expecting "Qwen" in Career Ledger's architecture table. That README changed after the live checks were last aligned, and this release does not change them.
+- `make test-ui` could not capture its window from the session that built this release, which lacks Screen Recording.
+- Renders of the real window's History tab showed Cocoon Trace's strip as 173 releases, v1.0 → v18.3 and 252 entries, and Prospect Copilot's as 33 entries over "no releases yet".
+
+### Delivered
+
+- `make app` built and signed v5.2 build 52, which passed strict signature verification and reports version 5.2 and build 52, at the project root of a separate working tree; v5.1 stays installed in the main checkout until the change is approved.
+
 <a id="v5-1-build-51"></a>
 
 ## v5.1 / build 51 — 2026-10-07

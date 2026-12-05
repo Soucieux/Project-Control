@@ -130,25 +130,37 @@ private struct HistoryStripView: View {
         }
         .padding(14).glassPlane(radius: 14)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(String(format: ControlConstants.stripAccessibilityFormat, strip.span, strip.entries,
-            strip.versionRange ?? ControlConstants.stripNoReleases))
+        .accessibilityLabel(strip.versionRange.map {
+            String(format: ControlConstants.stripAccessibilityFormat, strip.span, strip.releases, releaseUnit, $0,
+                   strip.entries, entryUnit)
+        } ?? String(format: ControlConstants.stripNoReleasesAccessibilityFormat, strip.span, strip.entries, entryUnit,
+                    ControlConstants.stripNoReleases))
     }
 
-    /// The span, the entry total, the version range and the release count.
+    /// "entry" or "entries", whichever the entry total takes.
+    private var entryUnit: String { strip.entries == 1 ? ControlConstants.stripEntry : ControlConstants.stripEntries }
+
+    /// "release" or "releases", whichever the release count takes.
+    private var releaseUnit: String { strip.releases == 1 ? ControlConstants.stripRelease : ControlConstants.stripReleases }
+
+    /// The span, then the release count in large type over the version range and the entry total; without a release,
+    /// the entry total in large type over "no releases yet".
     private var summary: some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(strip.span).font(.system(size: 12)).foregroundStyle(ControlTheme.muted)
-            HStack(alignment: .firstTextBaseline, spacing: 5) {
-                Text(String(strip.entries)).font(.system(size: 26, weight: .semibold))
-                Text(strip.entries == 1 ? ControlConstants.stripEntry : ControlConstants.stripEntries)
-                    .font(.system(size: 13)).foregroundStyle(ControlTheme.muted)
-            }
             if let range = strip.versionRange {
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Text(String(strip.releases)).font(.system(size: 26, weight: .semibold))
+                    Text(releaseUnit).font(.system(size: 13)).foregroundStyle(ControlTheme.muted)
+                }
                 Text(range).font(.system(size: 12, design: .monospaced))
-                Text(String(strip.releases) + ControlConstants.space
-                    + (strip.releases == 1 ? ControlConstants.stripRelease : ControlConstants.stripReleases))
+                Text(String(strip.entries) + ControlConstants.space + entryUnit)
                     .font(.system(size: 12)).foregroundStyle(ControlTheme.muted)
             } else {
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Text(String(strip.entries)).font(.system(size: 26, weight: .semibold))
+                    Text(entryUnit).font(.system(size: 13)).foregroundStyle(ControlTheme.muted)
+                }
                 Text(ControlConstants.stripNoReleases).font(.system(size: 12)).foregroundStyle(ControlTheme.muted)
             }
         }
