@@ -203,7 +203,7 @@ Every change to Project Control, newest first, in one shape: the summary from th
 
 - `make app` built and signed v4.8 build 48, which passed strict signature verification and reports
   version 4.8 and build 48; it replaced v4.7 at the project root and launched.
-- Delivered uncommitted on 2026-10-05, then committed as `13b4856`, with this citation after it.
+- Delivered uncommitted on 2026-10-05, then committed as `ddc5053`, including this citation.
 
 <a id="readme-skeleton"></a>
 
@@ -269,7 +269,7 @@ new, with 41 store, 50 notes and presentation, and 12 version checks.
   - and launched.
 - The v4.6 bundle was kept in the ignored `build/` folder until then, then moved to the Trash after
   approval.
-- Delivered uncommitted and recorded in `e16d0c5`; published to the public repository on
+- Delivered uncommitted and recorded in `5b7ed87`; published to the public repository on
   2026-10-05.
 
 <a id="readme-structure"></a>
@@ -330,7 +330,7 @@ labels.
     register, which still used the older label at the time.
 - The v4.5 bundle was kept in the ignored `build/` folder until then, then moved to the Trash after
   approval.
-- Delivered uncommitted and recorded in `4f40a89`; published to the public repository on 2026-10-01.
+- Delivered uncommitted and recorded in `39731e2`; published to the public repository on 2026-10-01.
 
 <a id="v4-5-build-45"></a>
 
@@ -368,7 +368,7 @@ verification and carries a bundle plist identical to the source.
   matched the same day, the app was rebuilt and installed again in place of the first v4.5 build.
 - The installed app passed strict signature verification, reports version 4.5 and build 45, and
   launched without a crash report showing the 12-point gap.
-- Delivered uncommitted and recorded in `7734cfb`; published to the public repository on 2026-10-01.
+- Delivered uncommitted and recorded in `4fd99b8`; published to the public repository on 2026-10-01.
 
 <a id="v4-4-build-44"></a>
 
@@ -429,7 +429,7 @@ verification and carries a bundle plist identical to the source.
 - On 2026-09-30, after the last changes, which touched only comments in the app's sources,
   `make app` produced the same executable byte for byte, and the installed app passed the same checks
   again and launched showing every project's folder icon.
-- Delivered uncommitted and recorded in `f5c5b4d`, `49c8bc7` and `ab5d55d`; published to the public
+- Delivered uncommitted and recorded in `2767fc0`, `949b237` and `5a00963`; published to the public
   repository on 2026-09-30.
 
 <a id="v4-3-build-43"></a>
@@ -536,7 +536,7 @@ verification and carries a bundle plist identical to the source.
 - After the last source change, on 2026-09-28, the app was rebuilt from the final sources, passed
   the same signature and identity checks, launched without a crash report, and replaced the
   installed v4.3.
-- Delivered uncommitted and recorded in `81ed071`; published to the public repository on 2026-09-30.
+- Delivered uncommitted and recorded in `6694f60`; published to the public repository on 2026-09-30.
 
 <a id="v4-2-build-42"></a>
 
@@ -569,7 +569,7 @@ verification and carries a bundle plist identical to the source.
 
 - The running v4.1 app was quit, v4.2 was installed at the project root in its place, and it
   relaunched without a crash report.
-- Delivered uncommitted and recorded in `15a404d`; published to the public repository on 2026-09-27.
+- Delivered uncommitted and recorded in `083bc48`; published to the public repository on 2026-09-27.
 
 <a id="v4-1-build-41"></a>
 
@@ -626,7 +626,7 @@ verification and carries a bundle plist identical to the source.
 
 - It was installed at the project root in place of v4.0, launched on the repository screen showing
   the new design, and quit without a crash report.
-- Delivered uncommitted and recorded in `c4b44e5`; publication was not requested.
+- Delivered uncommitted and recorded in `52e546e`; publication was not requested.
 
 <a id="v4-0-build-40"></a>
 
@@ -658,7 +658,7 @@ verification and carries a bundle plist identical to the source.
   - Rendered through macOS's own icon lookup, the app's outline matches the folder icon to within
     0.2% of pixels.
   - The app launched from the project root, ran without a crash report, and quit.
-  - Delivered uncommitted and recorded in `cf6952a`; the public mirror still carries v3.9.
+  - Delivered uncommitted and recorded in `7b978e7`; the public mirror still carries v3.9.
 
 <a id="v3-9-build-39"></a>
 
@@ -756,8 +756,8 @@ preferences file or temporary folder behind.
 
 - `make app` passed and promoted the signed v3.8/build 38 app to the project root; the bundle passed
   strict signature verification and reports version 3.8 and build 38.
-- Initially delivered uncommitted, then committed in `f457f7f` and `bf2535d`, followed by this
-  record; publication was not requested.
+- Initially delivered uncommitted, then committed in `cacbf16` and `9499fb9`, with this
+  record in the first commit; publication was not requested.
 
 <a id="v3-7-build-37"></a>
 
@@ -786,7 +786,7 @@ after the run no `ProjectControlTests-` preferences file or temporary folder rem
 
 - `make app` passed and promoted the signed v3.7/build 37 app to the project root; the bundle passed
   strict signature verification and reports version 3.7 and build 37.
-- Initially delivered uncommitted, then committed in `026a119` and followed by this record;
+- Initially delivered uncommitted, then committed in `70c6257` with this record;
   publication was not requested.
 
 <a id="v3-6-build-36"></a>
@@ -860,8 +860,8 @@ after the run no `ProjectControlTests-` preferences file or temporary folder rem
 
 - `make app` passed and promoted the signed v3.6/build 36 app to the project root; the bundle passed
   strict signature verification and reports version 3.6 and build 36.
-- Initially delivered uncommitted, then committed in `382e435` through `3f00ea1`, with this record
-  in `86f070c`; publication was not requested.
+- Initially delivered uncommitted, then committed in `fc9873d` through `8950849`,
+  with this record in the first commit; publication was not requested.
 
 <a id="v3-5-build-35"></a>
 
@@ -896,7 +896,7 @@ after the run no `ProjectControlTests-` preferences file or temporary folder rem
 
 - `make app` passed and promoted the signed v3.5/build 35 app to the project root; the bundle passed
   strict signature verification and reports version 3.5 and build 35.
-- Initially delivered uncommitted, then committed in `e62a2a8`.
+- Initially delivered uncommitted, then committed in `e856e4a`.
 
 <a id="v3-4-build-34"></a>
 
@@ -945,8 +945,8 @@ after the run no `ProjectControlTests-` preferences file or temporary folder rem
 
 - `make app` passed and promoted the signed v3.4/build 34 app to the project root; the bundle passed
   strict signature verification and reports version 3.4 and build 34.
-- Initially delivered uncommitted, then committed in `c28aa06`, `3cb7998` and `efab612`, with this
-  record in `00f19de`.
+- Initially delivered uncommitted, then committed in `dafac36`, `4f0b57c` and `c530524`,
+  with this record in the first commit.
 
 <a id="v3-3-build-33"></a>
 
@@ -991,7 +991,7 @@ after the run no `ProjectControlTests-` preferences file or temporary folder rem
 
 - `make app` passed and promoted the signed v3.3/build 33 app to the project root; the bundle passed
   strict signature verification, reports version 3.3 and build 33, and opened its window.
-- Initially delivered uncommitted, then committed in `3029a80`.
+- Initially delivered uncommitted, then committed in `b99987d`.
 
 <a id="v3-2-build-32"></a>
 
@@ -1133,7 +1133,7 @@ v3.0/build 30 source; `make app` rebuilt and promoted the bundle to the project 
 
 - `make app` rebuilt and promoted the bundle to the project root, where it reports v2.9 build 29, carries a valid strict signature and an arm64 executable, and left no `build/previous.*` folder behind — the behaviour this release changes.
 - The promoted app launched and quit cleanly.
-- Initially delivered uncommitted and recorded in `687153d`.
+- Initially delivered uncommitted and recorded in `23694e8`.
 
 <a id="standalone-contributor-guide"></a>
 
@@ -1220,7 +1220,7 @@ v3.0/build 30 source; `make app` rebuilt and promoted the bundle to the project 
   - The signed local app was rebuilt from `main` at v2.8/build 28, replacing the v2.7/build-27 app.
   - The project keeps one delivered bundle; an earlier build is rebuilt from its commit rather than
     retained.
-- source commits `44c8690`, `1cd3262`, `973d721`, `863fbb2`, `b6b584f`, `f594b22`, `ad2a9d8`, `befa385`, `8e90c5c`;
+- source commits `7245f7c`, `a66d7f2`, `e8389f5`, `365ef37`, `ec650c9`, `2ddcae8`, `f975c95`, `091308b`;
 - initially delivered uncommitted
 
 <a id="readme-organization"></a>
@@ -1238,7 +1238,7 @@ v3.0/build 30 source; `make app` rebuilt and promoted the bundle to the project 
 
 ### Delivered
 
-- **Status:** Documentation changes only; initially delivered uncommitted and recorded in `3a5bd2c`. Existing application versions, artifacts, and deployment state are unchanged.
+- **Status:** Documentation changes only; initially delivered uncommitted and recorded in `030b8b0`. Existing application versions, artifacts, and deployment state are unchanged.
 
 <a id="readability-maintenance"></a>
 
@@ -1270,7 +1270,7 @@ Local documentation changes; initially delivered uncommitted and recorded in thi
 
 ### Delivered
 
-Local documentation update; initially delivered uncommitted and recorded in `3a5bd2c`
+Local documentation update; initially delivered uncommitted and recorded in `030b8b0`
 
 <a id="build-folder-cleanup"></a>
 
@@ -1319,7 +1319,7 @@ User-authorized complete build-folder cleanup; package and asset checks passed; 
 
 ### Delivered
 
-Source `f953d60`, `6b87a14`, `fbbd132`, `7f62af0`, `56d4463`, `b1ea271`, `cb086d6`, `659d737`, `a15a44c`, `f5071b9`; initially delivered uncommitted; 432 native checks and optimized packaging passed; signed project-root app; live checks and their limits recorded above and in Project details
+Source `923ecad`, `b926594`, `fb10634`, `58632ba`, `54b7c79`, `5378413`, `f0a4850`, `a71de62`, `9eac5cb`, `f5824d1`; initially delivered uncommitted; 432 native checks and optimized packaging passed; signed project-root app; live checks and their limits recorded above and in Project details
 
 <a id="superseded-candidates-removed"></a>
 
@@ -1336,7 +1336,7 @@ Source `f953d60`, `6b87a14`, `fbbd132`, `7f62af0`, `56d4463`, `b1ea271`, `cb086d
 
 ### Delivered
 
-Local cleanup; registration guide `e9333c24`; this history reconciliation
+Local cleanup; registration guide `c3d31afe`; this history reconciliation
 
 <a id="sidebar-reveal-width"></a>
 
@@ -1355,7 +1355,7 @@ Local cleanup; registration guide `e9333c24`; this history reconciliation
 
 ### Delivered
 
-Source `722fe5e`; project record `47b24f4`; signed project-root app; live expansion/editor checks pending
+Source `3a60df6`; project record `7e9d824`; signed project-root app; live expansion/editor checks pending
 
 <a id="minimum-window-width"></a>
 
@@ -1374,7 +1374,7 @@ Raised the minimum window width from 980 to 1,120 points and removed the header'
 
 ### Delivered
 
-Source `2a5a372`; project record `47b24f4`; signed project-root app; expansion/editor recheck pending
+Source `bff7629`; project record `7e9d824`; signed project-root app; expansion/editor recheck pending
 
 <a id="v2-6-build-26"></a>
 
@@ -1404,11 +1404,11 @@ Source `2a5a372`; project record `47b24f4`; signed project-root app; expansion/e
   - Live inspection after the width correction confirmed the 1,120-point minimum, the single-row header, and the collapsed sidebar endpoint.
   - The Mac was locked before the corrected expansion animation and remaining editor interactions could be reinspected.
 - On September 4, the three superseded v2.6 candidates were removed while the signed app and ten distinct-version recoveries were retained; full core/store suites were not rerun for that cleanup. The September 6 cleanup later removed every build-folder recovery.
-- Implementation is committed in `2a5a372` and `722fe5e`, with project documentation in `47b24f4`; this documentation checkpoint records the result.
+- Implementation is committed in `bff7629` and `3a60df6`, with project documentation in `7e9d824`; this documentation checkpoint records the result.
 
 ### Delivered
 
-Source `2a5a372`; navigation `722fe5e`; project record `47b24f4`; this documentation checkpoint; signed project-root app
+Source `bff7629`; navigation `3a60df6`; project record `7e9d824`; this documentation checkpoint; signed project-root app
 
 <a id="v2-5-build-16"></a>
 
@@ -1431,7 +1431,7 @@ Source `2a5a372`; navigation `722fe5e`; project record `47b24f4`; this documenta
 
 ### Delivered
 
-Source `cb93da7`; this documentation checkpoint; signed project-root app
+Source `b7a3542`; this documentation checkpoint; signed project-root app
 
 <a id="numbering-rules-moved"></a>
 
@@ -1470,7 +1470,7 @@ This documentation commit
 
 ### Delivered
 
-Source `196b8b3`; project documentation `bf4b33b`; this documentation checkpoint; signed project-root app
+Source `1e8f83a`; project documentation `071934b`; this documentation checkpoint; signed project-root app
 
 <a id="v2-3-build-14"></a>
 
@@ -1537,7 +1537,7 @@ Source `5ab1b93`; this project documentation and delivery checkpoint
 
 ### Delivered
 
-Source `f4fca5b`; project source record `ad48ff1`; root source record `e261f5d`; project delivery `ee58c92`; this delivery checkpoint
+Source `f4fca5b`; project source record `ad48ff1`; root source record `ee22d71`; project delivery `ee58c92`; this delivery checkpoint
 
 <a id="v2-0-build-11"></a>
 
@@ -1563,7 +1563,7 @@ Source `f4fca5b`; project source record `ad48ff1`; root source record `e261f5d`;
 
 ### Delivered
 
-Initial source `f317ff0`; desktop glass `c4ef97a`; project records `13e395f`, `039702e`, `98dad53`; root records `5f816cc`, `7ca6e6c`; this delivery checkpoint
+Initial source `f317ff0`; desktop glass `c4ef97a`; project records `13e395f`, `039702e`, `98dad53`; root records `ee22d71`; this delivery checkpoint
 
 <a id="v1-0-build-10"></a>
 
@@ -1579,7 +1579,7 @@ Initial source `f317ff0`; desktop glass `c4ef97a`; project records `13e395f`, `0
 - Offscreen views at 900×660 and 1160×840 and a six-project tag panel were inspected.
   - The isolated render needed normal macOS icon-service access outside the agent sandbox; it captured only its own never-shown views, not desktop pixels, and no screen-recording permission was changed or retried.
   - These checks do not establish live scrolling, keyboard interaction, or installed-app behavior.
-- Source was committed separately, with the user's authorization, in `dc45f88` (metadata/sync), `36c21c4` (header), and `a427582` (sidebar), with root metadata/policy in `82e51d0` and release records in `7f5b5ee` / `d8d07e8`, before the build; no build-gate exception was used.
+- Source was committed separately, with the user's authorization, in `dc45f88` (metadata/sync), `36c21c4` (header), and `a427582` (sidebar), with root metadata/policy and a release record in `0916dcb` and the other release record in `7f5b5ee`, before the build; no build-gate exception was used.
 - A cache-free optimized arm64 build was promoted to the project root.
   - Strict signing, exact source/bundle metadata equality, v1.0/build-10 identity, unchanged Nexus icon bytes, and a fresh root-level process launch passed.
   - The smoke-test process remained running for at least 47 seconds and was then closed; no existing Project Control process was present before the check.
@@ -1598,7 +1598,7 @@ make test-core test-store TEST_ARGS=--classification
 
 ### Delivered
 
-`dc45f88`, `36c21c4`, `a427582`; root metadata/policy `82e51d0`; pre-build release records `7f5b5ee`, `d8d07e8`
+`dc45f88`, `36c21c4`, `a427582`; root metadata/policy and a pre-build release record `0916dcb`; other pre-build release record `7f5b5ee`
 
 <a id="v0-9-build-9"></a>
 
@@ -1633,7 +1633,7 @@ Retained implementation captured with v1.0 in `dc45f88`, `36c21c4`, `a427582`; n
 
 ### Changed
 
-- Reconciled all retained v0.1–v0.8 history with the source commits that recorded it, including intermediate builds committed together, and adopted the root-only instruction/history rules. v0.8/build 8 source is committed through 5dee069.
+- Reconciled all retained v0.1–v0.8 history with the source commits that recorded it, including intermediate builds committed together, and adopted the root-only instruction/history rules. v0.8/build 8 source is committed through c09f859.
 - At reconciliation, diagram work was paused and v0.8/build 8 was unchanged; these records are included with the v1.0 release documentation.
 
 ### Checked
@@ -1659,7 +1659,7 @@ Prior release references below; no separate app build
 
 ### Delivered
 
-`bf86701`, `0fdba44`, `384149c`, `b8c2f83`, `5dee069`
+`bf86701`, `0fdba44`, `384149c`, `b8c2f83`, `c09f859`
 
 <a id="architecture-category-tables"></a>
 
@@ -1677,7 +1677,7 @@ Grouped all six projects' architecture components into relevant category tables 
 
 ### Delivered
 
-`359f658`, `db469c4`; historical work record
+`359f658`, `fa6daaa`; historical work record
 
 <a id="v0-7-build-7"></a>
 
@@ -1700,7 +1700,7 @@ Grouped all six projects' architecture components into relevant category tables 
 
 ### Delivered
 
-`15a15c1`, `40196c9`, `359f658`, `db469c4`
+`15a15c1`, `40196c9`, `359f658`, `fa6daaa`
 
 <a id="v0-6-build-6"></a>
 
