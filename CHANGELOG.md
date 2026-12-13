@@ -43,7 +43,8 @@ Every change to Project Control, newest first, in one shape: the summary from th
 ### Checked
 
 - `make test`, built into a temporary folder outside the project, passed 41 store, 53 notes and presentation, and 12 version checks.
-- The core suite's checks before its first failure passed, the changelog and strip checks among them; it then stopped at a live check expecting "Qwen" in Career Ledger's architecture table. That README changed after the live checks were last aligned, and this release does not change them.
+- The core suite's checks before its first failure passed, the changelog and strip checks among them; it then stopped at a live check expecting "Qwen" in Career Ledger's architecture table.
+  - That README changed after the live checks were last aligned, and this release does not change them.
 - `make test-ui` could not capture its window from the session that built this release, which lacks Screen Recording.
 - Renders of the real window's History tab showed Cocoon Trace's strip as 173 releases, v1.0 → v18.3 and 252 entries, and Prospect Copilot's as 33 entries over "no releases yet".
 
@@ -168,8 +169,10 @@ Every change to Project Control, newest first, in one shape: the summary from th
 ### Changed
 
 - **Why:** the README carried every record's details in one collapsed block, with older records in an archive folder, so a reader opened the table and then searched the block, and the details had no fixed shape.
-- **Changelog:** `CHANGELOG.md` holds every record this project ever kept, newest first. An entry is its anchor, a dated heading, its summary bullets, then only the subsections it needs: Added, Changed, Fixed, Removed, Checked, Delivered.
-- **Migration:** each earlier record's labelled bullets sit under Changed, its evidence under Checked and its status under Delivered; a record over the block limit became a lead with sub-points. Every statement was carried over; none was shortened.
+- **Changelog:** `CHANGELOG.md` holds every record this project ever kept, newest first.
+  - An entry is its anchor, a dated heading, its summary bullets, then only the subsections it needs: Added, Changed, Fixed, Removed, Checked, Delivered.
+- **Migration:** each earlier record's labelled bullets sit under Changed, its evidence under Checked and its status under Delivered; a record over the block limit became a lead with sub-points.
+  - Every statement was carried over; none was shortened.
 - **Archives:** the two archived period files under `history/` were folded into the changelog in the same shape and the folder was removed.
 - **README:** the Change history table keeps the newest ten rows, each Details cell opening its entry; the details block and the earlier-history list are gone, and every link into a record now reaches the changelog.
 - **Scope:** Documentation only.
@@ -290,8 +293,8 @@ new, with 41 store, 50 notes and presentation, and 12 version checks.
 ### Checked
 
 - **Evidence:** compared with the previous version, no word is removed, and the headings, anchors,
-  links, code spans, numbers and fenced samples are identical. The README layout, link and history
-  checks pass.
+  links, code spans, numbers and fenced samples are identical.
+  - The README layout, link and history checks pass.
 
 <a id="v4-6-build-46"></a>
 
@@ -303,9 +306,9 @@ new, with 41 store, 50 notes and presentation, and 12 version checks.
 ### Changed
 
 - **Register:** The root register now gives every item a one-word label, and a project's technical
-  scope is labelled **Platform**. The app reads **Platform** for the sidebar row and the project's
-  title, and still reads **Technical scope** from an older label or column, so an older register
-  shows the same.
+  scope is labelled **Platform**.
+  - The app reads **Platform** for the sidebar row and the project's title, and still reads
+    **Technical scope** from an older label or column, so an older register shows the same.
 - **Contract:** The README content contract's examples and rules use the new labels — **Updated**,
   **Repository**, **Category**, **Platform**, and **Technologies** — and say that the **AI** item
   after **Category**, `N/A` for a project without AI, reads as part of the project's summary.
@@ -497,8 +500,9 @@ verification and carries a bundle plist identical to the source.
     - and the folder scan lists a top-level folder only when it is known not to be a link, where
       before a folder whose link status could not be read was listed too.
 - **Documentation:** The v2.7 and v2.8 records describe their scope and delivery without naming the
-  review that produced them. Two passages that a blank line had broken at a semicolon, on finding a
-  new project's app and on the Technologies format, read as one sentence again.
+  review that produced them.
+  - Two passages that a blank line had broken at a semicolon, on finding a new project's app and on
+    the Technologies format, read as one sentence again.
 - **Scope:** No notes, storage, Git reading or app-opening behaviour changed; README parsing changed
   only in how a history row's cells become lines.
 
@@ -738,8 +742,8 @@ preferences file or temporary folder behind.
 
 - **Project count:** The repository row at the top of the rail ends in the number of projects the
   repository holds, registered or not, in the same place and style as each category's count; its
-  tooltip and accessibility value read, for example, "8 projects". The collapsed rail keeps only its
-  icons.
+  tooltip and accessibility value read, for example, "8 projects".
+  - The collapsed rail keeps only its icons.
 - **Footer lines:** Under the Project Control name, the version and build sit on one line and the
   refresh cadence on the next, each kept to a single line, instead of one status line that wrapped.
 
@@ -769,8 +773,9 @@ preferences file or temporary folder behind.
 
 - **Test preferences:** `make test-store` and `make test-notes` name their preferences by a path
   inside the temporary folder each run deletes, rather than by a name macOS keeps in the user's
-  Preferences folder. A named suite left an empty preferences file there after every run, even
-  once its settings were cleared.
+  Preferences folder.
+  - A named suite left an empty preferences file there after every run, even once its settings were
+    cleared.
 - **Scope:** Tests and version only; the app behaves as v3.6 did.
 
 ### Checked
@@ -808,8 +813,8 @@ after the run no `ProjectControlTests-` preferences file or temporary folder rem
   - Hidden folders, folders without a README, and folder links the register does not name stay out,
     and a new folder appears within the two-second refresh.
 - **Rail toggle:** Clicking the repository's name or its icon collapses or expands the rail, and the
-  separate toggle icon is gone. The grey line under the name still opens the repository's overview,
-  history and commit activity.
+  separate toggle icon is gone.
+  - The grey line under the name still opens the repository's overview, history and commit activity.
 - **Brand:**
   - The Project Control icon and name move from the top of the rail to its foot, below the footer
     buttons, with the version and refresh cadence under the name and **Refresh now** beside them, so
@@ -874,12 +879,14 @@ after the run no `ProjectControlTests-` preferences file or temporary folder rem
 
 - **One style:** The README contract now defines a single way to write a workflow diagram: a fenced
   `text` block of routes separated by blank lines, each a title line followed by steps joined by
-  `↓`, with `├─→` and `└─→` branches and a `↓` merge. This README's own workflow section uses it.
+  `↓`, with `├─→` and `└─→` branches and a `↓` merge.
+  - This README's own workflow section uses it.
 - **Titles:** A route's first line names its diagram, so a block of several routes shows each under
   its own title instead of repeating the section heading.
-- **Prose, not code:** A step may contain parentheses, commas, and semicolons. Braces, backticks,
-  angle brackets, or a word directly followed by `(` still mark a route as code, which stays in the
-  README; a code-like route no longer hides the other routes in its block.
+- **Prose, not code:** A step may contain parentheses, commas, and semicolons.
+  - Braces, backticks, angle brackets, or a word directly followed by `(` still mark a route as
+    code, which stays in the README; a code-like route no longer hides the other routes in its
+    block.
 - **Limit:** Up to sixteen routes per project are shown instead of eight.
 - **Compatibility:** Single-line `A → B → C` routes and untitled stacked diagrams still display.
 
@@ -975,8 +982,9 @@ after the run no `ProjectControlTests-` preferences file or temporary folder rem
     and the running version.
   - `Command-O` and `Command-R` work as before.
 - **Detail:** The header strip above every screen, which repeated the Project Control icon and name
-  and the repository name, is removed. The brand appears once, at the top of the rail, and the
-  repository once, as the rail's first row.
+  and the repository name, is removed.
+  - The brand appears once, at the top of the rail, and the repository once, as the rail's first
+    row.
 - **Scope:** No README parsing, selection, notes, activity, storage, or launching behavior changed.
 
 ### Checked
@@ -1009,9 +1017,9 @@ after the run no `ProjectControlTests-` preferences file or temporary folder rem
   - Previously a project showed artwork only when it had a project-root app, and that artwork was
     the app's icon; the other five projects showed a neutral symbol.
   - Every registered project now shows its own folder icon.
-- **Identity:** The folder icon appears only while the folder is available and still resolves to
-  the identity captured with the snapshot; otherwise the neutral symbol remains.
-  `ProjectRecord.hasCurrentIdentity` holds that check, and the app rechecks share it.
+- **Identity:** The folder icon appears only while the folder is available and still resolves to the
+  identity captured with the snapshot; otherwise the neutral symbol remains.
+  - `ProjectRecord.hasCurrentIdentity` holds that check, and the app rechecks share it.
 - **Scope:** Open App still discovers and prefers project-root apps as before. No README parsing,
   navigation, notes, activity, storage, or launching behavior changed.
 
@@ -1019,7 +1027,8 @@ after the run no `ProjectControlTests-` preferences file or temporary folder rem
 
 - **Checks:** The live-repository checks now read the project names, categories, and technologies
   from the root register itself instead of a six-project copy of it, so adding a project no longer
-  stops `make test`. The setup guide's success line no longer counts projects either.
+  stops `make test`.
+  - The setup guide's success line no longer counts projects either.
 - The later test-only change leaves every app source unchanged, so that bundle still matches.
 - An offscreen render of the real `ProjectIcon` against the live register showed all eight projects
   with their folder icons.
@@ -1041,16 +1050,17 @@ strict signature verification and reports version 3.2 and build 32.
 
 ### Changed
 
-- **Identity:** Repository Atlas replaces the generic Nexus mark. Its root document branches to
-  project folders; one selected project carries a work note, and the activity grid below represents
-  the local Git history Project Control displays.
-- **Source:** `Resources/ProjectControl.png` is the canonical transparent 1024-pixel master. The
-  checked-in asset catalog carries every standard and Retina representation from 16 through 1024
-  pixels. The obsolete Nexus SVG was removed so it cannot be mistaken for the editable source of
-  the selected raster artwork.
-- **Packaging:** `make icons` now compiles that catalog with Apple's asset-catalog tool. The previous
-  `iconutil` route rejects even an icon set extracted from the previously shipped app on the current
-  macOS toolchain.
+- **Identity:** Repository Atlas replaces the generic Nexus mark.
+  - Its root document branches to project folders; one selected project carries a work note, and the
+    activity grid below represents the local Git history Project Control displays.
+- **Source:** `Resources/ProjectControl.png` is the canonical transparent 1024-pixel master.
+  - The checked-in asset catalog carries every standard and Retina representation from 16 through
+    1024 pixels.
+  - The obsolete Nexus SVG was removed so it cannot be mistaken for the editable source of the
+    selected raster artwork.
+- **Packaging:** `make icons` now compiles that catalog with Apple's asset-catalog tool.
+  - The previous `iconutil` route rejects even an icon set extracted from the previously shipped app
+    on the current macOS toolchain.
 - **Scope:** No README parsing, navigation, notes, activity, storage, or opening behavior changed.
 
 ### Checked
@@ -1104,7 +1114,9 @@ strict signature verification.
 
 ### Delivered
 
-v3.0/build 30 source; `make app` rebuilt and promoted the bundle to the project root, where it reports v3.0 build 30 with a valid strict signature and left no bundle behind; the promoted app launched and quit cleanly; staging removed. Initially delivered uncommitted.
+v3.0/build 30 source; `make app` rebuilt and promoted the bundle to the project root, where it reports v3.0 build 30 with a valid strict signature and left no bundle behind; the promoted app launched and quit cleanly; staging removed.
+
+Initially delivered uncommitted.
 
 <a id="v2-9-build-29"></a>
 
@@ -1150,7 +1162,8 @@ v3.0/build 30 source; `make app` rebuilt and promoted the bundle to the project 
 - **Links:**
   - the README's four links into the parent `AGENTS.md` now point at that guide or state the rule directly, so every link resolves from the project folder alone.
   - The one remaining parent path sits inside a fenced example of a registered project's README, where Markdown renders it as literal text rather than a link.
-- **Numbering:** the change-history declaration links to the guide's own policy section, matching the two projects already exported this way. The policy itself is unchanged: `v<major>.<minor>`, build `major x 10 + minor`, both advancing for every change except a documentation-only one.
+- **Numbering:** the change-history declaration links to the guide's own policy section, matching the two projects already exported this way.
+  - The policy itself is unchanged: `v<major>.<minor>`, build `major x 10 + minor`, both advancing for every change except a documentation-only one.
 
 ### Delivered
 
@@ -1200,9 +1213,10 @@ v3.0/build 30 source; `make app` rebuilt and promoted the bundle to the project 
     remain in the release records and this guide.
   - Every distinct fact, figure, Git reference, date and delivery status was retained.
 - **Links:** The Project Control tag-policy link now resolves to the repository instructions instead
-  of an empty legacy anchor. Removed 95 link anchors that nothing pointed to, including eight left
-  behind when their sections moved to the contributor instructions. The development-checks anchor
-  now leads to the change history.
+  of an empty legacy anchor.
+  - Removed 95 link anchors that nothing pointed to, including eight left behind when their sections
+    moved to the contributor instructions.
+  - The development-checks anchor now leads to the change history.
 
 ### Checked
 
@@ -1308,14 +1322,16 @@ User-authorized complete build-folder cleanup; package and asset checks passed; 
 - Register tables retain their own headers and blank-column precedence.
 - Automatic app discovery rechecks the project boundary, duplicate note identities preserve storage and disable editing, and version validation avoids integer overflow.
 - Native regressions, callable documentation, and private implementation boundaries were strengthened.
-- The documented native tests passed 339 core, 40 store, 41 note/presentation, and 12 version checks (432 in all). The final optimized app compiled, passed strict signing and exact source-metadata/icon checks, and launched from the project root.
+- The documented native tests passed 339 core, 40 store, 41 note/presentation, and 12 version checks (432 in all).
+  - The final optimized app compiled, passed strict signing and exact source-metadata/icon checks, and launched from the project root.
 - Live inspection confirmed wrapping tags at the minimum width, named collapsed navigation, centered workflows, horizontal access to all four branches in a disposable wide-graph fixture, activity distributions and threshold descriptions, and empty/multiline note-editor states with Escape cancellation.
   - The test draft was not saved and the original repository selection was restored.
   - Native button accessibility activation passed; Tab focus traversal was not confirmed under the current macOS keyboard settings.
 - The user subsequently authorized removal of all build-folder outputs, including the previously preserved v2.6/build-26 recovery.
   - The signed v2.7 app at the project root retains its exact delivered bytes and valid strict signature, and no build-folder recovery remains; the older binaries were deleted locally, and generated intermediates can be rebuilt.
   - Source code, editable icon masters, and audit evidence were preserved.
-- Supplemental checks validated the SVG references, PNG decoding, and all ten packaged icon sizes; the source and packaged artwork were also visually inspected. Historical delivery notes below retain their original evidence.
+- Supplemental checks validated the SVG references, PNG decoding, and all ten packaged icon sizes; the source and packaged artwork were also visually inspected.
+  - Historical delivery notes below retain their original evidence.
 
 ### Delivered
 
@@ -1388,22 +1404,28 @@ Source `c724c69`; project record `f890dd7`; signed project-root app; expansion/e
 - Tightened the project header: identity uses a 48-point icon and 32-point name, the card has a 16-point outer inset, and the tab-to-content gap is eight points.
 - A 1,120-point minimum window width, raised during the pending delivery checks on September 3, keeps actions, Document Health, and Notes in one horizontal row with the sidebar expanded; app-detection captions can wrap without moving the summaries below the controls.
 - The same delivery correction keeps sidebar content at its expanded layout width behind the changing rail boundary, retains eager category layout, and fades newly revealed project rows instead of sliding them from the top; existing icon columns, footer actions, category behavior, and Reduce Motion remain.
-- **Work notes** owns an integrated Add note toolbar, an inline single-text-field editor with Save and Cancel, and saved-note edit/delete controls. There are no title, context, or status fields; the draft stays in the selected project view across tab changes, and a failed save does not discard it.
+- **Work notes** owns an integrated Add note toolbar, an inline single-text-field editor with Save and Cancel, and saved-note edit/delete controls.
+  - There are no title, context, or status fields; the draft stays in the selected project view across tab changes, and a failed save does not discard it.
 - Note IDs and all legacy title/context text are retained on read, with title and context combined by a blank line; files are not rewritten merely by loading them, only an explicit mutation writes the new format, and status tracking is retired.
   - Edits, deletion, atomic saves, and read-only recovery for malformed storage remain supported.
-- Every prose/list group below the tabs uses the established translucent content surface, even when the same tab also contains headings or tables; source headings and bold-only titles stay outside it, and tables, workflow diagrams, and history rows keep their existing surfaces. Empty states and workflow guidance are also surfaced.
+- Every prose/list group below the tabs uses the established translucent content surface, even when the same tab also contains headings or tables; source headings and bold-only titles stay outside it, and tables, workflow diagrams, and history rows keep their existing surfaces.
+  - Empty states and workflow guidance are also surfaced.
 - Packaging now enforces the corrected version/build mapping and rejects mismatched pairs under the repository policy.
-- The authorized code review found no production-code correctness, security, performance, or maintainability defect. It corrected a malformed-note fixture that could previously pass for the wrong reason, so the failure is attributable to note content rather than a missing top-level field, and gave the 1,120-point minimum one named source of truth.
+- The authorized code review found no production-code correctness, security, performance, or maintainability defect.
+  - It corrected a malformed-note fixture that could previously pass for the wrong reason, so the failure is attributable to note content rather than a missing top-level field, and gave the 1,120-point minimum one named source of truth.
 - Checks:
   - 40 focused note/presentation assertions (legacy migration without a read-time write, round trips, limits, save/edit/delete and failure preservation, mixed heading/prose/table order, bold-only titles, and prose coverage across all six registered projects);
   - nine disposable-metadata numbering checks (valid pairs, rollover, and malformed/mismatched values);
   - and 20 affected classification/parser core checks and five classification/store checks for the affected README and state paths.
-- Complete native compilation, a cache-free optimized build, and strict signature/metadata/arm64/icon checks passed. The signed project-root app matches the source plist at v2.6/build 26, contains the exact generated icon, and has an arm64 executable with a valid strict ad-hoc signature.
-- Formal verification then repeated the affected tests, complete compilation, cache-free optimized packaging, and strict package checks. Native icon packaging required its normal macOS access outside the command sandbox; the unchanged rule then succeeded.
+- Complete native compilation, a cache-free optimized build, and strict signature/metadata/arm64/icon checks passed.
+  - The signed project-root app matches the source plist at v2.6/build 26, contains the exact generated icon, and has an arm64 executable with a valid strict ad-hoc signature.
+- Formal verification then repeated the affected tests, complete compilation, cache-free optimized packaging, and strict package checks.
+  - Native icon packaging required its normal macOS access outside the command sandbox; the unchanged rule then succeeded.
 - On September 3, live checks of an initial candidate confirmed prose wrapping, compact headers, an inline single-field editor, disabled empty Save, and enabled Save for a multiline draft; no saved notes were changed.
   - Live inspection after the width correction confirmed the 1,120-point minimum, the single-row header, and the collapsed sidebar endpoint.
   - The Mac was locked before the corrected expansion animation and remaining editor interactions could be reinspected.
-- On September 4, the three superseded v2.6 candidates were removed while the signed app and ten distinct-version recoveries were retained; full core/store suites were not rerun for that cleanup. The September 6 cleanup later removed every build-folder recovery.
+- On September 4, the three superseded v2.6 candidates were removed while the signed app and ten distinct-version recoveries were retained; full core/store suites were not rerun for that cleanup.
+  - The September 6 cleanup later removed every build-folder recovery.
 - Implementation is committed in `c724c69` and `60a4fc8`, with project documentation in `f890dd7`; this documentation checkpoint records the result.
 
 ### Delivered
@@ -1466,7 +1488,8 @@ This documentation commit
 - Compact workspace/sync status and the live bundle version follow a second separator, aligned to the visible icon column rather than the rail edge.
   - Duplicate header/detail controls remain removed, all compact icons stay centered on one axis in the collapsed rail, and the detail header keeps identity and context without duplicated actions.
 - Passed 332 core checks, 39 store checks, optimized arm64 compilation, strict signing, exact source/bundle v2.4/build-15 metadata, icon checks, root-bundle promotion, and live inspection of repository/project Overview, Architecture, and Workflows, expanded/collapsed footer and rails, lock artwork, halftone density, and the native/detail corners.
-- The complete code review found no actionable source findings. Formal verification repeated a clean optimized rebuild, strict signing and package-identity checks, arm64/icon checks, and live expanded/collapsed, Overview, Workflows, and lock-state inspection.
+- The complete code review found no actionable source findings.
+  - Formal verification repeated a clean optimized rebuild, strict signing and package-identity checks, arm64/icon checks, and live expanded/collapsed, Overview, Workflows, and lock-state inspection.
 
 ### Delivered
 
@@ -1482,14 +1505,16 @@ Source `26b7eef`; project documentation `7bdebb2`; this documentation checkpoint
 
 - Added repository Commit activity: newest-first distinct years, twelve responsive month cells, fixed absolute intensities, dimmed future cells that conceal their counts, and a complete unique-commit total kept independent from valid monthly buckets.
 - Hovering a populated cell lists each affected current project's icon (the real project icon when available), name, and participation count.
-- Activity invokes the fixed system Git executable directly with read-only arguments and loads every unique reachable commit. Changed paths are read solely to map registered top-level project folders; commit messages, authors, and file contents remain unread.
+- Activity invokes the fixed system Git executable directly with read-only arguments and loads every unique reachable commit.
+  - Changed paths are read solely to map registered top-level project folders; commit messages, authors, and file contents remain unread.
 - Reworked the shell into two explicit layers: one full-window rounded black chassis and one inset four-corner light-artwork detail panel above it in the right-hand detail region.
   - The chassis is visible as the left rail and the narrow perimeter around all four detail corners; the detail panel blurs the same artwork that the lock screen shows clearly.
 - Removed rail/detail overlap and visible scrollbars.
   - The reference-style brand control stays visible in both rail states; the expanded brand row and collapsed 40-point icon column share one leading axis, and every rail icon keeps that fixed axis while labels animate.
   - Top navigation, scrolling project groups, and the pinned local-only status remain structurally separate.
 - Reduce Motion suppresses transitions, while Reduce Transparency retains the solid detail fallback.
-- Passed 8 focused activity core checks, 1 store check, complete native type-checking, optimized compilation, strict signing, exact v2.3/build-14 metadata, arm64 executable/icon checks, and live expanded/collapsed/lock and activity inspection. Optional code review and formal verification did not run.
+- Passed 8 focused activity core checks, 1 store check, complete native type-checking, optimized compilation, strict signing, exact v2.3/build-14 metadata, arm64 executable/icon checks, and live expanded/collapsed/lock and activity inspection.
+  - Optional code review and formal verification did not run.
 - The activity implementation is committed in `0180dcf` and the shell implementation in `2dfc73f`; this documentation checkpoint records their delivered state.
 
 ### Delivered
@@ -1527,10 +1552,12 @@ Source `e8585eb`; this project documentation and delivery checkpoint
 ### Changed
 
 - Delivered the approved edge-to-edge glass correction: removed all four outer shell insets, moved title-bar clearance inside the hierarchy rail, placed a full-window local sky/cloud/texture scene across the whole window, and replaced desktop-only sampling with `withinWindow` native material so the scene remains visible beneath the content plane.
-- Normal appearance adds no opaque tint above the material; Reduce Transparency alone uses the existing strong surface as a solid fallback. The lock artwork shares the same scene and also fills the window.
+- Normal appearance adds no opaque tint above the material; Reduce Transparency alone uses the existing strong surface as a solid fallback.
+  - The lock artwork shares the same scene and also fills the window.
 - README parsing, classifications, notes, app discovery, tabs, native tables, diagrams, and all README-driven data and interaction paths are unchanged.
 - Added the Project Control-specific rendered acceptance rule to root AGENTS.md without changing sibling-project policy.
-- Complete native type-checking passed. A controlled 1320×760 render confirmed shell coverage at every edge midpoint and visible scene variation across the glass content plane, followed by visual inspection of the zero-gap boundary, shared backdrop, and content readability.
+- Complete native type-checking passed.
+  - A controlled 1320×760 render confirmed shell coverage at every edge midpoint and visible scene variation across the glass content plane, followed by visual inspection of the zero-gap boundary, shared backdrop, and content readability.
 - After the source and dual-README checkpoints were committed, cache-free optimized compilation, strict signing, exact source/bundle metadata equality, icon/executable checks, bundle promotion, and a separate-instance project-root launch passed.
 - Generated intermediates and the smoke process were removed.
 - Core/store behavior was unchanged, so those suites were not rerun; optional code review and formal verification did not run.
@@ -1555,9 +1582,11 @@ Source `4fb1dd6`; project source record and project delivery `c9f841c`; root sou
   - rounded content cards,
   - and a no-password artwork lock that replaces the whole interface with local artwork and a centered Unlock control.
 - The user's screenshot rejected the first signed candidate because it showed an internal green field; source `a9820ea` provides the transparent-window and real behind-window material correction.
-- Offscreen inspection removed a redundant lock caption that crossed the fortress silhouette. Offscreen repository/project renders confirmed the outlined shell, rounded hierarchy, real app icons, fixed-height content, and centered lock control; behind-window sampling itself requires the live window.
+- Offscreen inspection removed a redundant lock caption that crossed the fortress silhouette.
+  - Offscreen repository/project renders confirmed the outlined shell, rounded hierarchy, real app icons, fixed-height content, and centered lock control; behind-window sampling itself requires the live window.
 - README-derived data and parsing, classifications, notes, project icons, application discovery, content tabs, tables, diagrams, workflow data, and background README synchronization are unchanged.
-- All **323 core checks** and **39 store checks** passed, followed by complete native type-checking, before distributable compilation. After the source and dual-README checkpoints were committed, a clean optimized build passed strict signing, exact source/bundle metadata equality, and separate-instance project-root launch.
+- All **323 core checks** and **39 store checks** passed, followed by complete native type-checking, before distributable compilation.
+  - After the source and dual-README checkpoints were committed, a clean optimized build passed strict signing, exact source/bundle metadata equality, and separate-instance project-root launch.
 - ScreenCaptureKit access remained denied, so final live capture and interaction are not claimed; optional code review and formal verification did not run.
 - The superseded v2.0 bundle and generated intermediates were removed. Superseded Vector/Lens design and reference files remain in Git history.
 
@@ -1609,17 +1638,23 @@ make test-core test-store TEST_ARGS=--classification
 ### Changed
 
 - Corrected the header: a 36-point Nexus icon, an 18-point title, symmetric spacing and left alignment, and a separate ellipsis menu without the redundant triangle, so the ellipsis no longer overlaps the disclosure control.
-- Added five collapsible, source-ordered README-driven categories with counts and independently wrapping technical-scope/AI-usage badges from optional root-register columns. Missing metadata remains unspecified and backward-compatible; root classification changes still apply when a project README is stale, preserving project identity, selection, and work notes.
-- The focused checks cover case-insensitive and reordered optional metadata columns, custom category names, missing/blank/short rows, duplicate projects, source ordering, README-triggered regrouping, and preservation of selection/notes while project content is stale. The new source fixtures and the live six-project register passed **312 core checks and 38 store checks**.
+- Added five collapsible, source-ordered README-driven categories with counts and independently wrapping technical-scope/AI-usage badges from optional root-register columns.
+  - Missing metadata remains unspecified and backward-compatible; root classification changes still apply when a project README is stale, preserving project identity, selection, and work notes.
+- The focused checks cover case-insensitive and reordered optional metadata columns, custom category names, missing/blank/short rows, duplicate projects, source ordering, README-triggered regrouping, and preservation of selection/notes while project content is stale.
+  - The new source fixtures and the live six-project register passed **312 core checks and 38 store checks**.
 - Native type-checking and a cache-free optimized build passed.
   - Four isolated, never-shown native views were rendered: at 900×660 and 1160×840, a tall register showing all five categories, and a minimum-width long-repository-name case.
   - The header icon/title alignment, separate ellipsis, wrapping badges, counts, selection highlight, and real app/fallback icons were inspected.
   - The design pass retains the navy/icy-blue palette and uses informational badges, not health scores.
   - These renders do not establish live scrolling, collapsing, keyboard, menu, or window-chrome behavior.
-- macOS denied live window capture; no capture permission or privacy setting was changed or retried. The render probe and icon packager needed normal macOS icon-service access outside the agent sandbox; neither captured the desktop.
-- The app was delivered directly in the project folder. Clean compilation, strict bundle identity/signature checks, matching source/bundle metadata, unchanged Nexus icon bytes, and project-root launch passed. Only the newly started background smoke-test instance was closed; the existing app session was preserved.
+- macOS denied live window capture; no capture permission or privacy setting was changed or retried.
+  - The render probe and icon packager needed normal macOS icon-service access outside the agent sandbox; neither captured the desktop.
+- The app was delivered directly in the project folder.
+  - Clean compilation, strict bundle identity/signature checks, matching source/bundle metadata, unchanged Nexus icon bytes, and project-root launch passed.
+  - Only the newly started background smoke-test instance was closed; the existing app session was preserved.
 - The preceding v0.8 source/build work was already committed before this build; Temporary render sources/images, test binaries, compiler caches, and intermediate icons were removed.
-- Source was uncommitted at delivery; the retained header/category implementation is now captured with v1.0 in `07c8a43`, `c6b6f0b`, and `ca365e2`, not in a separate v0.9 release commit. Live interaction, optional code review, and formal verification were not confirmed or run for this batch.
+- Source was uncommitted at delivery; the retained header/category implementation is now captured with v1.0 in `07c8a43`, `c6b6f0b`, and `ca365e2`, not in a separate v0.9 release commit.
+  - Live interaction, optional code review, and formal verification were not confirmed or run for this batch.
 
 ### Delivered
 
@@ -1648,13 +1683,18 @@ Prior release references below; no separate app build
 
 ### Changed
 
-- Added stable README section routing through mapped section identifiers, background content-digest refresh, visible stale-source warnings and recovery, and one technology/concept per architecture row: 117 individually named architecture technologies/concepts across all six projects, each in its own category-table row. The selected design, Nexus icon, navigation, notes, diagrams, and app discovery remain.
+- Added stable README section routing through mapped section identifiers, background content-digest refresh, visible stale-source warnings and recovery, and one technology/concept per architecture row: 117 individually named architecture technologies/concepts across all six projects, each in its own category-table row.
+  - The selected design, Nexus icon, navigation, notes, diagrams, and app discovery remain.
 - Review corrected an old-repository polling race during repository switches, required a real register-table header so a malformed empty register is rejected, and kept a failed different-root choice from falsely marking the current repository stale.
   - A disposable copy without the polling guard failed the new repository-switch regression at the expected assertion; no actionable findings remain in this reviewed scope.
 - Final verification passed **303 core checks and 34 store checks**, a targeted mutation check, native type-checking, clean compilation, strict signing, and source/bundle metadata and identity checks.
-- Native offscreen rendering produced all six architecture views at 583- and 843-point content widths; minimum-width views, a regular-width representative, and the stale warning were inspected. This is layout evidence, not live window/keyboard/file-picker verification. No privacy setting or capture permission was changed.
+- Native offscreen rendering produced all six architecture views at 583- and 843-point content widths; minimum-width views, a regular-width representative, and the stale warning were inspected.
+  - This is layout evidence, not live window/keyboard/file-picker verification.
+  - No privacy setting or capture permission was changed.
 - The existing app process was left untouched and not restarted; quit and reopen the root-level app to load the new binary. Live UI interaction remains unverified.
-- The release was delivered as **Project Control.app** beside this README. The previous v0.7 source was committed before this update. The obsolete v0.6 recovery and the superseded pre-review v0.8 candidate were moved to macOS Trash under `Project Control - retired bundles 2026-08-31-sync`; temporary test, mutation, rendering, and compiler/icon artifacts were removed.
+- The release was delivered as **Project Control.app** beside this README.
+  - The previous v0.7 source was committed before this update.
+  - The obsolete v0.6 recovery and the superseded pre-review v0.8 candidate were moved to macOS Trash under `Project Control - retired bundles 2026-08-31-sync`; temporary test, mutation, rendering, and compiler/icon artifacts were removed.
 - The separate Observatory v2.2 snapshot was rebuilt with permission to leave its pending Atlas/release work uncommitted.
 
 ### Delivered
@@ -1671,7 +1711,8 @@ Prior release references below; no separate app build
 
 Grouped all six projects' architecture components into relevant category tables by primary responsibility, using existing native headings and tables. Preserved every source row and documented the category convention.
 
-- The unchanged v0.7/build-7 renderer displays a separate table per relevant architecture category; Project Control was not rebuilt. Observatory's embedded README advanced separately to v2.1, and the user explicitly permitted that Observatory build without first committing v2.0.
+- The unchanged v0.7/build-7 renderer displays a separate table per relevant architecture category; Project Control was not rebuilt.
+  - Observatory's embedded README advanced separately to v2.1, and the user explicitly permitted that Observatory build without first committing v2.0.
 - Passed 162 core checks, 18 store checks, native type-checking, all 66 row and 28 category checks, README links, native offscreen category layouts, and unchanged-bundle identity/signature checks.
 - Review found no actionable implementation defects; live interaction remains unverified.
 
@@ -1717,8 +1758,10 @@ Grouped all six projects' architecture components into relevant category tables 
   - The render probe needed native icon-service access outside the agent sandbox; it rendered only its own never-shown views and captured no desktop pixels.
   - No screen-capture permission was retried and no privacy setting was changed.
 - A cache-free build passed strict signature/metadata/icon checks, source/bundle metadata equality, unchanged Nexus icon checks, and root-level launch from the project-root v0.6 bundle.
-- The previous v0.5 bundle was preserved unchanged, retaining its signature and executable/metadata/icon checksums. The superseded v0.4 bundle was moved to Trash with matching checksums, and temporary render sources/images, test executables, compiler caches, and intermediate icons were removed.
-- The previous v0.5 work was already committed; this batch's source was uncommitted at delivery. Live UI interaction remains unconfirmed; optional code review and formal verification have not run for this batch.
+- The previous v0.5 bundle was preserved unchanged, retaining its signature and executable/metadata/icon checksums.
+  - The superseded v0.4 bundle was moved to Trash with matching checksums, and temporary render sources/images, test executables, compiler caches, and intermediate icons were removed.
+- The previous v0.5 work was already committed; this batch's source was uncommitted at delivery.
+  - Live UI interaction remains unconfirmed; optional code review and formal verification have not run for this batch.
 
 ### Delivered
 
@@ -1734,7 +1777,8 @@ Retrospective record in `ccc4f48`; implemented source committed with v0.7
 
 - Delivered v0.5/build 5 after reviewing the complete UI/content update.
   - The review reproduced four defects using disposable fixtures, all now fixed: ASCII arrows inside text fences were rejected; a versioned project title incorrectly owned all current sections as history; cached bundle metadata survived executable changes; and permission-only executable changes did not trigger refresh.
-- Nine added core assertions cover these regressions plus binary/malformed/oversized metadata and executable-directory rejection. All 71 focused checks (57 core and 14 store) passed with native type-checking, clean compilation, and strict signature/metadata/icon checks; no synthetic app was launched.
+- Nine added core assertions cover these regressions plus binary/malformed/oversized metadata and executable-directory rejection.
+  - All 71 focused checks (57 core and 14 store) passed with native type-checking, clean compilation, and strict signature/metadata/icon checks; no synthetic app was launched.
 - The reviewed source was committed in separate parser, app-discovery, UI, and documentation groups before clean distributable compilation; no build-rule exception was needed.
 - Strict root-bundle signature checks, source/bundle metadata equality, unchanged Nexus icon, and project-root process launch passed.
 - The superseded v0.3 bundle was moved to Trash with matching checksums, and disposable probes, test binaries, compiler caches, and intermediate icons were removed.
@@ -1756,7 +1800,8 @@ Retrospective record in `ccc4f48`; implemented source committed with v0.7
 - Recorded project-level UI acceptance rules.
 - All 62 focused checks (48 core and 14 store) and native type-checking passed, followed by offscreen layout checks, a cache-free clean native build, strict signature and source/bundle metadata checks, unchanged Nexus icon payload, project-root launch, and checksum-matched v0.3 recovery checks.
 - An offscreen `NSHostingView` rendered the real Overview and workflow components without capturing any screen; this checked layout, not live interaction. A test-fixture comparison was corrected to use canonical macOS paths.
-- Preserved v0.3 unchanged and moved v0.2 to Trash with matching checksums. Temporary render sources/images and test/render files, test executables, the failed fixture/report, compiler caches, intermediate icons, and other generated artifacts were removed.
+- Preserved v0.3 unchanged and moved v0.2 to Trash with matching checksums.
+  - Temporary render sources/images and test/render files, test executables, the failed fixture/report, compiler caches, intermediate icons, and other generated artifacts were removed.
 - The v0.3 source/build work was already committed before this build began. Live interaction checks remain unconfirmed.
 
 ### Delivered
@@ -1791,7 +1836,8 @@ Retrospective record in `384c9fd`; implemented source committed with v0.5
 ### Changed
 
 - Selected A · Nexus as the app icon, added editable SVG/PNG masters and macOS-native packaging of standard/Retina icon sizes, and wired the icon into the bundle; advanced both version and build.
-- Focused packaging checks confirmed all ten icon sizes (ten-size icon-payload checks) and their stored source pixels, matching source/bundled metadata and icon files, valid signatures, clean native compilation, signed root-level delivery, unchanged v0.1 recovery files, and process launch from the root-level v0.2 app. v0.1 was preserved with unchanged executable/metadata checksums.
+- Focused packaging checks confirmed all ten icon sizes (ten-size icon-payload checks) and their stored source pixels, matching source/bundled metadata and icon files, valid signatures, clean native compilation, signed root-level delivery, unchanged v0.1 recovery files, and process launch from the root-level v0.2 app.
+  - v0.1 was preserved with unchanged executable/metadata checksums.
 - Eight PNG icon representations round-tripped exactly. macOS `iconutil` changes translucent RGB values when exporting the 16/32-pixel ARGB representations, so those were checked against the packed channel data instead.
 - This does not substitute for actual Dock/window inspection, which remains unconfirmed. Icon packaging required running the native tool outside the agent sandbox; no app permission or privacy setting was changed.
 - The user explicitly authorized this build without committing v0.1; no commit was created.
