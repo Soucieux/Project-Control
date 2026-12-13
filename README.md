@@ -51,16 +51,20 @@ open "Project Control.app"
   - Click the repository's name or its icon at the top of the rail to collapse the rail to icons, and the icon again to expand it.
   - The grey line under the name opens the repository's overview, history and commit activity, and the number after the name is how many projects the repository holds.
 - **Collapsed rail:** A category icon lists that category's projects beside it; choosing one opens it and keeps the rail collapsed.
-- **Notes:** Use **Add note** or `Command-N` while Work notes is visible; save nonblank text with `Command-Return`, or cancel with Escape. Notes accept up to 4,000 characters; saved notes can be edited or deleted.
+- **Notes:** Use **Add note** or `Command-N` while Work notes is visible; save nonblank text with `Command-Return`, or cancel with Escape.
+  - Notes accept up to 4,000 characters; saved notes can be edited or deleted.
 - **Context:** Drafts remain attached to their selected project. Category expansion and navigation do not change saved notes.
 - **Lock this window:** Hides the workspace without adding password protection or changing data.
 
 ### Refresh and recovery
 
-- **Automatic refresh:** Active views check the repository's READMEs and project folders about every two seconds. **Refresh now** — the arrow beside the version at the foot of the rail, or `Command-R` — reloads immediately. **Change repository…** in the rail footer, or `Command-O`, chooses another repository.
+- **Automatic refresh:** Active views check the repository's READMEs and project folders about every two seconds.
+  - **Refresh now** — the arrow beside the version at the foot of the rail, or `Command-R` — reloads immediately.
+  - **Change repository…** in the rail footer, or `Command-O`, chooses another repository.
 - **Valid edits:** Replace the displayed content while preserving local notes and an existing selection.
 - **Unreadable files:** Keep the last good view with an out-of-date warning. Repair the README to recover on the next check.
-- **Last read:** The pill in the top corner of the repository screen reports when documentation was read; on a project's screen it shows the README's state and folder instead. Runtime health remains unchecked.
+- **Last read:** The pill in the top corner of the repository screen reports when documentation was read; on a project's screen it shows the README's state and folder instead.
+  - Runtime health remains unchecked.
 
 ### Local storage and app opening
 
@@ -70,7 +74,9 @@ open "Project Control.app"
 - **Older notes:** v2.6 retains legacy note IDs and combines title/context text; retired completion status is not restored.
 - **Automatic apps:** Eligible `.app` bundles must be directly inside the project. Selection prefers a project-name match, then a folder-name match, then a sole candidate; unmatched multiple candidates appear as choices.
 - **Manual choice:** If no app is detected, **Open App** can open and remember a selected application when local storage is writable.
-- **Boundary:** Files and apps open only on your action. This local build has no network client and is neither sandboxed nor notarized. Runtime monitoring, arbitrary script launching, and public distribution are not implemented.
+- **Boundary:** Files and apps open only on your action.
+  - This local build has no network client and is neither sandboxed nor notarized.
+  - Runtime monitoring, arbitrary script launching, and public distribution are not implemented.
 
 <!-- project-control:section=workflows -->
 ## Workflow
@@ -190,9 +196,10 @@ Project Control/
 - Complete every step below so the project appears under its category and every detail tab fills.
 
 1. **Create one top-level project folder.** Put it directly inside the repository root, beside the
-   existing project folders. For example, create `Example Project/`, not
-   `Some Collection/Example Project/`. Keep the project inside this repository; a symlink to a
-   folder outside the repository is rejected.
+   existing project folders.
+   - For example, create `Example Project/`, not `Some Collection/Example Project/`.
+   - Keep the project inside this repository; a symlink to a folder outside the repository is
+     rejected.
 2. **Create the project's README.**
    - Add `Example Project/README.md` as a regular UTF-8 file smaller than 2 MB.
    - Start with a plain-language overview, then document the architecture, optional models,
@@ -201,10 +208,11 @@ Project Control/
      or dated history — and place the required linked declaration beside its current-release or
      history section.
 3. **Mark the app-visible README sections.** Put one supported
-   `<!-- project-control:section=... -->` marker immediately before each heading that Project Control
-   should read. Use `overview`, `architecture`, `models`, `workflows`, `release`, or `history` as
-   appropriate. The [section table below](#select-app-visible-sections) explains each destination.
-   Sections that do not exist are left empty; Project Control does not invent missing content.
+   `<!-- project-control:section=... -->` marker immediately before each heading that Project
+   Control should read.
+   - Use `overview`, `architecture`, `models`, `workflows`, `release`, or `history` as appropriate.
+   - The [section table below](#select-app-visible-sections) explains each destination.
+   - Sections that do not exist are left empty; Project Control does not invent missing content.
 
    This starter uses dated history. If the project uses versions and builds, follow the numbering
    policy and add a marked `release` section instead.
@@ -250,8 +258,9 @@ Project Control/
    Use real, source-confirmed classifications. Separate technology names with semicolons. The folder
    link, not the display name, identifies the project, so keep the link accurate when renaming it.
 5. **Complete the records.** Keep full project descriptions, operating details, and history in the
-   project README. Keep the introduction and guide links in the root **Projects** table’s Professional scope cell and a dated
-   summary linking to the full project history in the root **Change log**.
+   project README.
+   - Keep the introduction and guide links in the root **Projects** table’s Professional scope cell
+     and a dated summary linking to the full project history in the root **Change log**.
 
    For unique contributor requirements, add scope under root `AGENTS.md` and link a purpose-specific
    reference in `.agents/instructions/`. Keep the README focused on users; never create a nested
@@ -265,7 +274,7 @@ Project Control/
      otherwise, **Open App** can remember a manually selected application.
 
 - If the project stays under **Uncategorized** with the unregistered note, check that its row is directly inside the selected Projects table, the link resolves to exactly that top-level folder, and the folder and README names match letter-for-letter.
-  - If a tab stays empty, check that every section marker immediately precedes a heading.
+- If a tab stays empty, check that every section marker immediately precedes a heading.
 - A malformed root register is rejected; an unavailable project README leaves the project visible from its root summary but cannot supply complete detail tabs.
 
 #### Select app-visible sections
@@ -311,7 +320,8 @@ A child's explicit marker can select a different destination, except inside `ign
 - The Projects register reads tables directly under its selected heading, not unrelated tables inside descriptive subsections.
 - Keep extended project descriptions in the owning project README; the root Projects table contains concise introductions and links in each Professional scope cell.
 
-- The register has two columns: the project folder link and the Professional scope description. The app reads a labelled item wherever it appears in that cell, so the order below is for readers, not for parsing.
+- The register has two columns: the project folder link and the Professional scope description.
+  - The app reads a labelled item wherever it appears in that cell, so the order below is for readers, not for parsing.
 - A row whose first-column link points at another repository — a fork or any work kept outside this one — is skipped rather than displayed, because there is no folder here to read; such rows belong in the root README's **Forked projects** section, which is marked `ignore`.
   - A relative link that escapes the repository is still refused as unsafe.
 - Every Professional scope cell opens with **Updated**, then **Repository** (`N/A` without a public mirror), and carries these three labelled items, each on a single line:
@@ -320,7 +330,8 @@ A child's explicit marker can select a different destination, except inside `ign
 <ul><li><strong>Category:</strong> Project Management</li><li><strong>Platform:</strong> Native desktop</li><li><strong>Technologies:</strong> SwiftUI; README-driven</li><li><strong>Purpose:</strong> Project-specific summary.</li></ul>
 ```
 
-- Project Control reads the labels case-insensitively, removes presentation markup, and leaves later project-specific bullets available as the professional summary. The **AI** item after **Category**, `N/A` for a project without AI, is one of those bullets, and so is any sub-bullet list, which the app reads as plain text.
+- Project Control reads the labels case-insensitively, removes presentation markup, and leaves later project-specific bullets available as the professional summary.
+  - The **AI** item after **Category**, `N/A` for a project without AI, is one of those bullets, and so is any sub-bullet list, which the app reads as plain text.
 - Categories and their projects retain first-appearance/source order.
 
 - Missing or blank Category values use **Uncategorized**; a missing or blank Platform is omitted from the sidebar row and the project's title, and missing or blank Technologies from the project card.
@@ -335,7 +346,9 @@ A child's explicit marker can select a different destination, except inside `ign
 
 - Write **Technologies** as semicolon-separated names, for example `SwiftUI; README-driven` or `Next.js; LangGraph; Hosted AI`.
 - Each nonempty name becomes its own tag.
-- Surrounding whitespace and Markdown formatting are removed; case-insensitive duplicates keep their first spelling and position. Keep punctuation inside names, such as `C++` or `model_name-v1`. Do not use a semicolon inside one name.
+- Surrounding whitespace and Markdown formatting are removed; case-insensitive duplicates keep their first spelling and position.
+  - Keep punctuation inside names, such as `C++` or `model_name-v1`.
+  - Do not use a semicolon inside one name.
 
 - Follow the [tag rules](CONTRIBUTING.md#presentation-rules) when choosing factual technologies/approaches; they apply to this app's presentation only.
 - The app displays this metadata; it does not verify runtime use or infer tags from architecture tables, categories, or scope descriptions.
@@ -365,11 +378,13 @@ The former **AI usage** column is ignored, even when Technologies is absent or b
 - Keep category headings such as AI & Intelligence, Frontend & Presentation, Backend & Application
   Logic, Data & Storage, Integrations & Security, and Build & Delivery; omit empty categories.
 - Give every language, framework, library, runtime, protocol, model, or architectural concept its
-  own row. The first column names one item; the second explains its actual use in this project. Do
-  not combine React, Next.js, and TypeScript into a single Interface/Responsibility row.
-- List only source-confirmed technologies. Distinguish a concrete model from embeddings or RAG as
-  concepts; distinguish source defaults from a verified running deployment. State absent
-  technologies and runtime boundaries in prose, not as fake installed components.
+  own row.
+  - The first column names one item; the second explains its actual use in this project.
+  - Do not combine React, Next.js, and TypeScript into a single Interface/Responsibility row.
+- List only source-confirmed technologies.
+  - Distinguish a concrete model from embeddings or RAG as concepts; distinguish source defaults
+    from a verified running deployment.
+  - State absent technologies and runtime boundaries in prose, not as fake installed components.
 - Backend & Application Logic may describe on-device/browser logic; it does not assert a server.
 - Write every workflow diagram in one style, in a fenced `text` block inside a mapped workflow
   section. The renderer shows documented branches and merges, never invented connections or
