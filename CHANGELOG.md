@@ -2,6 +2,32 @@
 
 Every change to Project Control, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v5-4-build-54"></a>
+
+## v5.4 / build 54 — 2026-12-14
+
+- **Tagline:** The one-sentence quoted tagline under a README's title is now the project's introduction and opens its Overview, before the Capabilities map, now that every README opens with one in place of an Overview section.
+- **Evidence:** Passed the core, store, notes and version suites and the live register checks; built and signed, not yet installed.
+
+### Changed
+
+- **Introduction:** read from the tagline when a README has one; a README without one keeps the first paragraph of its overview sections, or of its header when it has no markers.
+- **Overview:** a marked README's Overview opens with the tagline, then its `overview` sections; the repository's Overview is the root README's tagline.
+- **README contract:** the starter README opens with a title icon and a tagline, and the marker table says the tagline comes first.
+
+### Checked
+
+- `make test`, built into a temporary folder outside the project, passed 536 core, 41 store, 53 notes and presentation, and 12 version checks.
+  - Two new core checks read a README with a tagline: the tagline is its introduction and opens its Overview, with or without markers.
+  - In the marked README, its unmarked Quick start stays out of the Overview.
+- The live classification and commit-activity checks passed, 29 and 11, against the converted READMEs.
+- What the app reads from every README matched the previous version, except the taglines, the Overview points each README moved, and the root Overview, now its tagline.
+- The interface checks, `make test-ui`, did not run: they need Screen Recording permission for the process that runs them.
+
+### Delivered
+
+- `make app` built and signed v5.4 build 54, which passed strict signature verification and reports version 5.4 and build 54, at the project root of a separate working tree; not yet installed.
+
 <a id="v5-3-build-53"></a>
 
 ## v5.3 / build 53 — 2026-12-05

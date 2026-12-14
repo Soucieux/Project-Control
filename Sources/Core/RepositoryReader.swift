@@ -150,8 +150,10 @@ internal enum RepositoryReader {
             catch { warning = ControlConstants.mappingFailure }
         } else { warning = ControlConstants.sourceUnavailable }
         let mapped = sections.contains { $0.mapping != nil }
-        // A parsed paragraph is never empty, so only an empty register summary needs the placeholder.
-        let introduction = (mapped
+        // The header's tagline comes first; a parsed paragraph is never empty, so only an empty register
+        // summary needs the placeholder.
+        let introduction = ReadmeParser.tagline(sections)
+            ?? (mapped
             ? ReadmeParser.paragraphs(ReadmeParser.topicSections(sections, topic: .overview)).first
             : ReadmeParser.paragraphs(Array(sections.prefix(2))).first)
             ?? (mapped || scope.isEmpty ? ControlConstants.noIntroduction : scope)

@@ -318,6 +318,33 @@ internal enum TestConstants {
     ## Request flow
     - Visible → Result
     """
+    internal static let taglineReadme = """
+    # 🧰 Tagged
+
+    > A tagged project tracks one thing.
+
+    <!-- project-control:section=overview -->
+    ## ✨ Capabilities
+
+    - **Track:** One thing.
+
+    ## 🚀 Quick start
+
+    1. Open it.
+    """
+    internal static let unmarkedTaglineReadme = """
+    # 🧰 Plain
+
+    > A plain project shows its header.
+
+    ## 🚀 Quick start
+
+    1. Open it.
+    """
+    internal static let unmarkedTagline = "A plain project shows its header."
+    internal static let tagline = "A tagged project tracks one thing."
+    internal static let taglineCapability = "Track: One thing."
+    internal static let taglineStep = "Open it."
     internal static let introduction = "A quiet project management tool."
     internal static let updatedIntroduction = "A changed introduction."
     internal static let version = "v0.1 (build 1)"
@@ -379,6 +406,8 @@ internal enum TestConstants {
     internal static let forbidden = "secretCode"
     internal static let checkRegister = "root Projects table discovers two rows"
     internal static let checkIntro = "project introduction is extracted"
+    internal static let checkTagline = "a marked README's tagline is its introduction and opens its overview, without unmarked sections"
+    internal static let checkUnmarkedTagline = "an unmarked README's tagline is its introduction and opens its header overview, without its marker"
     internal static let checkVersion = "source release and build are scoped"
     internal static let checkArchitecture = "architecture table becomes labelled facts"
     internal static let checkRoutes = "branches remain two independent routes"

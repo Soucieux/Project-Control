@@ -102,6 +102,8 @@ internal enum ControlConstants {
     internal static let finalBranch = "└"
     internal static let listItemPattern = #"^\s*(?:[-+*]\s+|\d+[.)]\s+)(.+)$"#
     internal static let imageLinePattern = #"^\s*!\["#
+    /// The one-sentence `>` tagline under a README's title, which is its overview.
+    internal static let taglinePattern = #"^\s*>\s+(\S.*)$"#
     internal static let workflowLabelPattern = #"^([^:]+):\s+(.+)$"#
     internal static let headingPattern = #"^(#{1,6})\s+(.+?)\s*#*$"#
     internal static let boldHeadingPattern = #"^(?:\*\*[^*]+\*\*|__[^_]+__)$"#

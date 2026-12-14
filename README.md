@@ -1,18 +1,13 @@
-# Project Control
+# 🎯 Project Control
+
+> Project Control is a native macOS management center for this repository.
 
 ![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v5.3%20build%2053-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Change history](#change-history)
+[Quick start](#-quick-start) · [Architecture](#-architecture) · [Change history](#-change-history)
 
 <!-- project-control:section=overview -->
-## Overview
-
-Project Control is a native macOS management center for this repository.
-
-- Understand projects, save plain-text work notes, follow documented changes, and open a folder or chosen application without viewing or editing source code inside the app.
-
-<!-- project-control:section=overview -->
-## Capabilities
+## ✨ Capabilities
 
 - **Browse:** Read project introductions, architecture, models, workflows, and the complete change history in native views, with a history strip at a glance.
 - **Track work:** Create, edit, and delete private plain-text project notes.
@@ -21,7 +16,7 @@ Project Control is a native macOS management center for this repository.
 - **Stay current:** Refresh README-derived views automatically while the app is active.
 - **Privacy:** Work stays local. The app does not display source code or claim to measure runtime health.
 
-## Quick start
+## 🚀 Quick start
 
 1. Open the delivered **Project Control.app** beside this README.
 2. Choose **Choose repository…** and select the `Professional Quality` root folder.
@@ -42,7 +37,7 @@ make app
 open "Project Control.app"
 ```
 
-## Usage
+## 🧭 Usage
 
 ### Navigation and work notes
 
@@ -79,7 +74,7 @@ open "Project Control.app"
   - Runtime monitoring, arbitrary script launching, and public distribution are not implemented.
 
 <!-- project-control:section=workflows -->
-## Workflow
+## 🔄 Workflow
 
 ```text
 README change
@@ -119,7 +114,7 @@ history strip and expandable cards
 ```
 
 <!-- project-control:section=architecture -->
-## Architecture
+## 🧱 Architecture
 
 ### Frontend & Presentation
 
@@ -156,7 +151,7 @@ history strip and expandable cards
 
 No LLM, embedding service, RAG index, network client, or automatic project execution is included. The app displays documented facts rather than inspecting project code.
 
-## Project structure
+## 📁 Project structure
 
 ```text
 Project Control/
@@ -174,11 +169,11 @@ Project Control/
 ```
 
 <!-- project-control:section=release -->
-## Current release
+## 📦 Current release
 
-**v5.3 (build 53)** in source and in a signed local build that is not yet installed. [Change and delivery evidence](CHANGELOG.md#v5-3-build-53).
+**v5.4 (build 54)** in source and in a signed local build that is not yet installed. [Change and delivery evidence](CHANGELOG.md#v5-4-build-54).
 
-## References
+## 🔗 References
 
 <!-- project-control:section=ignore -->
 ### README content contract for Project Control
@@ -202,8 +197,11 @@ Project Control/
      rejected.
 2. **Create the project's README.**
    - Add `Example Project/README.md` as a regular UTF-8 file smaller than 2 MB.
-   - Start with a plain-language overview, then document the architecture, optional models,
-     workflows, and history that the app should show.
+   - Start with a one-sentence `>` tagline under the title saying what the project is, then
+     document the capabilities, architecture, optional models, workflows, and history that the app
+     should show.
+   - Project Control shows the tagline as the project's introduction and as the opening of its
+     Overview.
    - Choose the project's change-history mode — project version and build, version-only component,
      or dated history — and place the required linked declaration beside its current-release or
      history section.
@@ -218,22 +216,24 @@ Project Control/
    policy and add a marked `release` section instead.
 
    ```markdown
-   # Example Project
+   # 🧩 Example Project
+
+   > Example Project explains what it does and who it helps.
 
    <!-- project-control:section=overview -->
-   ## Overview
+   ## ✨ Capabilities
 
-   Explain what the project does and who it helps.
+   - **First task:** Say what a user can do with it.
 
    <!-- project-control:section=architecture -->
-   ## Architecture
+   ## 🧱 Architecture
 
    | Technology or concept | Use in this project |
    |---|---|
    | SwiftUI | Builds the native interface. |
 
    <!-- project-control:section=history -->
-   ## Change log
+   ## ⏳ Change log
 
    **Change-history numbering:** This project uses dated history and does not assign project-level
    version or build numbers. Follow the repository-wide
@@ -295,7 +295,7 @@ Place a standalone marker immediately before the heading that owns the content; 
 
 | Marker identifier | Repository README destination | Project README destination |
 |---|---|---|
-| `overview` | Repository Overview | Project Overview |
+| `overview` | Repository Overview, after the tagline | Project Overview, after the tagline |
 | `projects` | Sidebar register, from a table of relative top-level folder links | Not displayed |
 | `architecture` | Not displayed | Architecture tables and prose |
 | `models` | Not displayed | Models; model-related architecture rows remain visible in Architecture |
@@ -304,6 +304,8 @@ Place a standalone marker immediately before the heading that owns the content; 
 | `release` | Not displayed | Current release/build label |
 | `ignore` | Excluded section and descendants | Excluded section and descendants |
 
+- In a marked README, the one-sentence `>` tagline under the title is the introduction and opens the Overview, before the `overview` sections.
+  - An unmarked README shows its whole header, the tagline included, as its opening description.
 - The project's title shows the `release` section's version under its name.
   - A version written in bold after a component name, such as `**Observatory v2.7**`, keeps that name, so a component's number is never shown as the whole project's.
   - Without one, the title shows **Dated history** when the numbering declaration beside the release or history section says the project uses dated history, and **Release not specified** otherwise.
@@ -442,14 +444,14 @@ The former **AI usage** column is ignored, even when Technologies is absent or b
 - Observatory is separate: its offline HTML embeds vault content and must be rebuilt when that content changes, following its own versioning and previous-build rules.
 
 <!-- project-control:section=ignore -->
-## Contributing
+## 🤝 Contributing
 
 For source changes, follow the [contribution guide](CONTRIBUTING.md).
 
 <!-- project-control:section=history -->
-## Change history
+## ⏳ Change history
 
-![Changelog history, Aug – Dec 2026: 44 releases, v0.1 → v5.3; 62 entries; busiest September 2026 (35).](CHANGELOG.svg)
+![Changelog history, Aug – Dec 2026: 45 releases, v0.1 → v5.4; 63 entries; busiest September 2026 (35).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers.
 Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
@@ -460,6 +462,7 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
+| v5.4 / build 54 | 2026-12-14 | <ul><li><strong>Tagline:</strong> The one-sentence quoted tagline under a README's title is now the project's introduction and opens its Overview, before the Capabilities map, now that every README opens with one in place of an Overview section.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the live register checks; built and signed, not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-4-build-54) |
 | v5.3 / build 53 | 2026-12-05 | <ul><li><strong>Checks:</strong> The live checks expect Career Ledger's architecture rows without a named model, and cover Cocoon Trace's five architecture categories, its rows and its main technologies, so <code>make test</code> passes against the READMEs both projects now have.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; built and signed, not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-3-build-53) |
 | v5.2 / build 52 | 2026-12-05 | <ul><li><strong>History strip:</strong> The strip on the History tab leads with the release count in large type, then the version range and the entry total in small type, as every project's <code>CHANGELOG.svg</code> now does.</li><li><strong>No release:</strong> A project without a release keeps its entry total large over "no releases yet"; the strip's spoken label leads the same way.</li><li><strong>Evidence:</strong> Passed the store, notes and version suites and the signing checks; the core suite stopped at a live check of Career Ledger's README. Built and signed; not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-2-build-52) |
 | v5.1 / build 51 | 2026-10-07 | <ul><li><strong>Checks:</strong> The live checks expect DayWright's six architecture categories and its new rows, so <code>make test</code> passes against the README DayWright now has.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; installed in place of v5.0.</li></ul> | [Full record](CHANGELOG.md#v5-1-build-51) |
@@ -469,7 +472,6 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 | v4.9 / build 49 | 2026-10-06 | <ul><li><strong>Checks:</strong> The live architecture checks expect the Build & Delivery category that Local Assistant and Prospect Copilot now carry, so <code>make test</code> passes again.</li><li><strong>Evidence:</strong> Passed all four check suites and the signing checks; installed in place of v4.8.</li></ul> | [Full record](CHANGELOG.md#v4-9-build-49) |
 | Documentation | 2026-10-06 | <ul><li><strong>History:</strong> The complete change history now lives in <code>CHANGELOG.md</code>, one entry per change with its summary, what changed, what was checked and how it was delivered; the README table keeps the newest ten rows and opens each entry from its Details cell.</li></ul> | [Full record](CHANGELOG.md#changelog) |
 | v4.8 / build 48 | 2026-10-05 | <ul><li><strong>Checks:</strong> The live architecture checks expect Career Ledger's four category headings, which its README now groups its table under, so <code>make test</code> passes again.</li><li><strong>Evidence:</strong> Passed all four check suites and the signing checks; installed in place of v4.7.</li></ul> | [Full record](CHANGELOG.md#v4-8-build-48) |
-| Documentation | 2026-10-05 | <ul><li><strong>Structure:</strong> Sections follow the order and names every project README now shares, under a contents line; sections were renamed and moved, and no wording was removed.</li></ul> | [Full record](CHANGELOG.md#readme-skeleton) |
 ---
 
 <!-- project-control:section=ignore -->

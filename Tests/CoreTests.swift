@@ -45,6 +45,16 @@ internal enum CoreTests {
         TestSupport.check(RepositoryReader.fingerprint(snapshot) != fingerprint, TestConstants.checkChange)
         TestSupport.check(RepositoryReader.fingerprint(snapshot) != snapshot.fingerprint, TestConstants.checkCaptured)
         TestSupport.check(try RepositoryReader.load(repository).projects[0].introduction == TestConstants.updatedIntroduction, TestConstants.checkReload)
+        try TestConstants.taglineReadme.write(to: projectReadme, atomically: true, encoding: .utf8)
+        let tagged = try RepositoryReader.load(repository).projects[0]
+        TestSupport.check(tagged.introduction == TestConstants.tagline && tagged.overview.first?.text == TestConstants.tagline
+            && tagged.overview.contains { $0.text == TestConstants.taglineCapability }
+            && !tagged.overview.contains { $0.text == TestConstants.taglineStep }, TestConstants.checkTagline)
+        try TestConstants.unmarkedTaglineReadme.write(to: projectReadme, atomically: true, encoding: .utf8)
+        let unmarked = try RepositoryReader.load(repository).projects[0]
+        TestSupport.check(unmarked.introduction == TestConstants.unmarkedTagline
+            && unmarked.overview.first?.text == TestConstants.unmarkedTagline, TestConstants.checkUnmarkedTagline)
+        try TestConstants.updatedReadme.write(to: projectReadme, atomically: true, encoding: .utf8)
         try changelogChecks(repository, project: project)
         try storageChecks(root)
         try applicationChecks(repository, project: project, root: root)

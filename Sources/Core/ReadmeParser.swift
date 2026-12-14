@@ -246,17 +246,28 @@ internal enum ReadmeParser {
         return nil
     }
 
-    /// Reads an explicit Overview section or the opening description before second-level headings.
+    /// Reads the header's tagline and the marked overview sections, or the opening description before
+    /// second-level headings in a README without markers.
     /// - Parameters:
     ///   - sections: Parsed source.
     ///   - fallback: Register summary used only when prose is unavailable.
-    /// - Returns: Paragraphs, bullets, and subsection labels in their documented order.
+    /// - Returns: The tagline, then paragraphs, bullets, and subsection labels in their documented order.
     internal static func overview(_ sections: [ReadmeSection], fallback: String) -> [ReadmeBlock] {
         let explicit = topicSections(sections, topic: .overview)
         let mapped = sections.contains { $0.mapping != nil }
         let selected = explicit.isEmpty && !mapped ? Array(sections.prefix { $0.level < 2 }) : explicit
-        let content = blocks(selected, includeHeadings: !explicit.isEmpty)
+        // A README without markers already shows its header, the tagline included, as its opening description.
+        let lead = mapped ? tagline(sections).map { [ReadmeBlock(kind: .paragraph, text: $0)] } ?? [] : []
+        let content = lead + blocks(selected, includeHeadings: !explicit.isEmpty)
         return content.isEmpty ? [ReadmeBlock(kind: .paragraph, text: mapped ? ControlConstants.contentUnavailable : fallback)] : content
+    }
+
+    /// Reads the one-sentence `>` tagline under the title, the README's overview.
+    /// - Parameter sections: Parsed source.
+    /// - Returns: The tagline as plain text, or nil when the part before the first second-level heading has none.
+    internal static func tagline(_ sections: [ReadmeSection]) -> String? {
+        sections.prefix { $0.level < 2 }.flatMap(\.lines)
+            .lazy.compactMap { match($0, ControlConstants.taglinePattern, group: 1) }.first.map(plain)
     }
 
     /// Tokenizes prose and consecutive table rows once, retaining source order and table headers.
