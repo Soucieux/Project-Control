@@ -24,6 +24,8 @@ internal enum ControlConstants {
     internal static let gitTimestampRecordFormat = "--format=%x00%ct"
     internal static let gitNameOnly = "--name-only"
     internal static let gitNoRenames = "--no-renames"
+    /// Keeps a folder's own settings from naming a program that `git log` would start to check signatures.
+    internal static let gitNoShowSignature = "--no-show-signature"
     internal static let gitNullTerminated = "-z"
     internal static let gitMergeFirstParent = "--diff-merges=first-parent"
     internal static let gitNoLazyFetchEnvironment = "GIT_NO_LAZY_FETCH"

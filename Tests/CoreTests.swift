@@ -195,6 +195,7 @@ internal enum CoreTests {
             && unusualRecords[1].projectIDs.isEmpty,
             "NUL framing preserves Unicode, tabs, newlines, record markers, and invalid child-name bytes")
         try gitActivityFixtureChecks(root, calendar: calendar)
+        try gitSignatureProgramChecks(root, calendar: calendar)
         let live = GitActivityReader.load(liveRoot, projects: snapshot.projects, calendar: calendar)
         TestSupport.check(live.available && live.totalCount > 0 && !live.years.isEmpty
             && live.years.flatMap(\.projectCounts).contains { !$0.isEmpty }
@@ -242,6 +243,39 @@ internal enum CoreTests {
             && activity.years[0].months[0] == 5 && activity.years[0].projectCounts[0][project.id] == 3
             && activity.years[0].projectCounts[0][ControlConstants.repositoryActivityID] == 2,
             "real Git preserves all five commits, attributes unusual paths in the base, topic and merge commits, and ignores personal Git configuration")
+    }
+
+    /// Proves that opening a folder never starts the signature program named in that folder's own Git settings.
+    /// - Parameters:
+    ///   - root: Disposable fixture parent.
+    ///   - calendar: Fixed UTC calendar for deterministic counts.
+    /// - Returns: Nothing; throws on fixture setup failure or terminates when the program ran, or when the
+    ///   control shows that the fixture could not have started it.
+    private static func gitSignatureProgramChecks(_ root: URL, calendar: Calendar) throws {
+        let repository = root.appendingPathComponent("GitSignature")
+        let program = root.appendingPathComponent("signature-program")
+        let marker = root.appendingPathComponent("signature-program-ran")
+        try FileManager.default.createDirectory(at: repository, withIntermediateDirectories: true)
+        // Stands in for GnuPG: it leaves a mark, reports success and prints a made-up signature.
+        try """
+        #!/bin/sh
+        touch '\(marker.path)'
+        echo '[GNUPG:] SIG_CREATED ' >&2
+        printf '%s\\n' '-----BEGIN PGP SIGNATURE-----' '' 'fixture' '-----END PGP SIGNATURE-----'
+        """.write(to: program, atomically: true, encoding: .utf8)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: program.path)
+        try TestFixtures.git(["init", "--initial-branch=fixture-main"], in: repository)
+        try TestFixtures.git(["config", "gpg.program", program.path], in: repository)
+        try TestFixtures.git(["config", "log.showSignature", "true"], in: repository)
+        try TestFixtures.git(["commit", "--allow-empty", "-S", "-m", "signed"], in: repository)
+        try FileManager.default.removeItem(at: marker)
+        let activity = GitActivityReader.load(repository, calendar: calendar)
+        TestSupport.check(activity.available && activity.totalCount == 1
+            && !FileManager.default.fileExists(atPath: marker.path),
+            "opening a folder reads its signed commit without starting the program its settings name")
+        try TestFixtures.git([ControlConstants.gitLog], in: repository)
+        TestSupport.check(FileManager.default.fileExists(atPath: marker.path),
+            "the same folder does start that program in an ordinary git log")
     }
 
     /// Checks independent optional classifications, grouping, compatibility, and live register edits.

@@ -2,6 +2,29 @@
 
 Every change to Project Control, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v5-8-build-58"></a>
+
+## v5.8 / build 58 — 2026-12-26
+
+- **Unknown folders:** Opening a folder no longer runs a program named in that folder's own Git settings.
+
+### Fixed
+
+- **Commit history:** The Git command that reads commit dates no longer checks signatures.
+  - A folder's settings could turn that check on and name the program that does it, so opening the folder ran the program.
+  - Totals, months and project shares stay the same.
+
+### Checked
+
+- Passed 538 core, 122 store, 56 notes and 12 version checks. The new core check fails without the fix.
+- A made-up folder and a folder inside an ordinary clone each started their program on v5.7. Neither does now.
+- Eight other Git settings that can name a program started nothing, before and after.
+- **Not checked:** the native interface suite was not run, because no view changed.
+
+### Delivered
+
+- Source only. The project-root app is v5.7 build 57.
+
 <a id="v5-7-build-57"></a>
 
 ## v5.7 / build 57 — 2026-12-26
@@ -36,6 +59,7 @@ Every change to Project Control, newest first, in one shape: the summary from th
 ### Delivered
 
 - Rebuilt and ad hoc signed the project-root v5.7 build 57 app. Strict signature verification and a LaunchServices smoke launch passed.
+- Pushed to the main repository on 2026-12-26 as `17bed0e4` and `e475ab66`, and published to the public repository the same day, tagged `v5.7`.
 
 <a id="v5-6-build-56"></a>
 

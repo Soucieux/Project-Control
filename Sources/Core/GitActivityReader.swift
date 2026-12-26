@@ -76,8 +76,9 @@ internal enum GitActivityReader {
     internal static func load(_ root: URL, projects: [ProjectRecord] = [],
                               calendar: Calendar = .autoupdatingCurrent) -> CommitActivity {
         guard let result = output(root, arguments: [ControlConstants.gitLog, ControlConstants.gitAll,
-            ControlConstants.gitNoRenames, ControlConstants.gitNameOnly, ControlConstants.gitNullTerminated,
-            ControlConstants.gitMergeFirstParent, ControlConstants.gitTimestampRecordFormat]),
+            ControlConstants.gitNoShowSignature, ControlConstants.gitNoRenames, ControlConstants.gitNameOnly,
+            ControlConstants.gitNullTerminated, ControlConstants.gitMergeFirstParent,
+            ControlConstants.gitTimestampRecordFormat]),
               result.status == 0 else { return .unavailable }
         return CommitActivityCalculator.summarize(records(from: result.data, projects: projects), calendar: calendar)
     }

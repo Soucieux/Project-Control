@@ -2,7 +2,7 @@
 
 > Project Control is a native macOS management center for this repository.
 
-![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v5.7%20build%2057-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
+![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v5.8%20build%2058-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
 
 [Quick start](#-quick-start) · [Architecture](#-architecture) · [Change history](#-change-history)
 
@@ -179,7 +179,7 @@ Project Control/
 <!-- project-control:section=release -->
 ## 📦 Current release
 
-**v5.7 (build 57)**. [Change and delivery evidence](CHANGELOG.md#v5-7-build-57).
+**v5.8 (build 58)**. [Change and delivery evidence](CHANGELOG.md#v5-8-build-58).
 
 ## 🔗 References
 
@@ -459,7 +459,7 @@ For source changes, follow the [contribution guide](CONTRIBUTING.md).
 <!-- project-control:section=history -->
 ## ⏳ Change history
 
-![Changelog history, Aug – Dec 2026: 48 releases, v0.1 → v5.7; 66 entries; busiest September 2026 (35).](CHANGELOG.svg)
+![Changelog history, Aug – Dec 2026: 49 releases, v0.1 → v5.8; 67 entries; busiest September 2026 (35).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers.
 Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
@@ -470,6 +470,7 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
+| v5.8 / build 58 | 2026-12-26 | <ul><li><strong>Unknown folders:</strong> Opening a folder no longer runs a program named in that folder's own Git settings.</li></ul> | [Full record](CHANGELOG.md#v5-8-build-58) |
 | v5.7 / build 57 | 2026-12-26 | <ul><li><strong>Sidebar:</strong> The repository icon toggles the sidebar. The full name and summary block opens the repository screen.</li><li><strong>Repository alerts:</strong> Vulnerabilities shows the checkout's complete alert list.</li><li><strong>Project links:</strong> Project cards and alerts use the same GitHub repository.</li></ul> | [Full record](CHANGELOG.md#v5-7-build-57) |
 | v5.6 / build 56 | 2026-12-25 | <ul><li><strong>Vulnerabilities:</strong> The Vulnerabilities table shows open alerts by package, severity and fix route. It keeps the last successful list when a refresh fails.</li><li><strong>Readability:</strong> Every text sits on a darker card, so all of it is easy to read.</li><li><strong>Project card:</strong> A larger project icon sits beside the name, on the same card as the tags and actions.</li></ul> | [Full record](CHANGELOG.md#v5-6-build-56) |
 | v5.5 / build 55 | 2026-12-25 | <ul><li><strong>Vulnerabilities:</strong> Every project has a Dependabot tab that prefers its public repository and scopes shared repository alerts to the project folder.</li></ul> | [Full record](CHANGELOG.md#v5-5-build-55) |
@@ -479,7 +480,6 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 | v5.1 / build 51 | 2026-10-07 | <ul><li><strong>Checks:</strong> The live checks expect DayWright's six architecture categories and its new rows, so <code>make test</code> passes against the README DayWright now has.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; installed in place of v5.0.</li></ul> | [Full record](CHANGELOG.md#v5-1-build-51) |
 | v5.0 / build 50 | 2026-10-07 | <ul><li><strong>History:</strong> The History tab reads the changelog beside each README: every entry is a card with its summary and its subsections, under a history strip drawn natively; the README table stands in for a project without a changelog.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; installed in place of v4.9.</li></ul> | [Full record](CHANGELOG.md#v5-0-build-50) |
 | Documentation | 2026-10-06 | <ul><li><strong>Changelog:</strong> The README's Change history opens with a history strip, <code>CHANGELOG.svg</code>, drawn from the changelog: the entries of every period as shaded cells, release months marked, and the span, total and version range beside them.</li></ul> | [Full record](CHANGELOG.md#history-strip) |
-| Documentation | 2026-10-06 | <ul><li><strong>Layout:</strong> The line of section links under the title now holds three quick links, Quick start, Architecture and Change history, in place of one for every section; the outline of the whole README is the one GitHub, Obsidian and Project Control provide.</li></ul> | [Full record](CHANGELOG.md#three-quick-links) |
 ---
 
 <!-- project-control:section=ignore -->
