@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A selected project's introduction, documented structure, notes, and source history.
+/// A selected project's documentation, local records, and source history.
 internal struct ProjectScreen: View {
     @ObservedObject internal var store: ControlStore
     internal let project: ProjectRecord
@@ -29,6 +29,8 @@ internal struct ProjectScreen: View {
                     case .models: ReadmeContent(blocks: project.models, empty: ControlConstants.noModels)
                     case .workflows: workflows
                     case .notes: workNotes
+                    case .vulnerabilities:
+                        VulnerabilitiesView(project: project, root: store.snapshot?.root)
                     case .history: HistoryList(entries: project.changelog.isEmpty ? project.history : project.changelog,
                         strip: project.strip)
                     }

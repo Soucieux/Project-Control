@@ -65,12 +65,21 @@ internal enum ReadmeParser {
     ///   - label: Trusted metadata label.
     /// - Returns: Plain nonempty value following the label, or nil when it is absent or blank.
     internal static func labelledValue(_ value: String, label: String) -> String? {
+        guard let matched = labelledSource(value, label: label) else { return nil }
+        let result = plain(matched).trimmingCharacters(in: .whitespacesAndNewlines)
+        return result.isEmpty ? nil : result
+    }
+
+    /// Finds the source of a labelled register value, including any Markdown link.
+    /// - Parameters:
+    ///   - value: Raw scope cell.
+    ///   - label: Trusted metadata label.
+    /// - Returns: The matched source fragment, or nil when the label is absent.
+    internal static func labelledSource(_ value: String, label: String) -> String? {
         let pattern = ControlConstants.scopeLabelPatternPrefix
             + NSRegularExpression.escapedPattern(for: label)
             + ControlConstants.scopeLabelPatternSuffix
-        guard let matched = match(value, pattern, group: 1) else { return nil }
-        let result = plain(matched).trimmingCharacters(in: .whitespacesAndNewlines)
-        return result.isEmpty ? nil : result
+        return match(value, pattern, group: 1)
     }
 
     /// Removes prose styling while leaving inline-code identifiers and paths to the caller.

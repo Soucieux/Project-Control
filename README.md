@@ -2,7 +2,7 @@
 
 > Project Control is a native macOS management center for this repository.
 
-![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v5.3%20build%2053-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
+![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v5.5%20build%2055-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
 
 [Quick start](#-quick-start) · [Architecture](#-architecture) · [Change history](#-change-history)
 
@@ -11,6 +11,7 @@
 
 - **Browse:** Read project introductions, architecture, models, workflows, and the complete change history in native views, with a history strip at a glance.
 - **Track work:** Create, edit, and delete private plain-text project notes.
+- **View vulnerabilities:** Read each project's GitHub Dependabot alerts, including severity, status, and the first patched version when available.
 - **See activity:** Explore local Git commit totals by year and month, with project participation on hover.
 - **Open:** Reveal folders, read a README, or launch a detected or selected Mac application.
 - **Stay current:** Refresh README-derived views automatically while the app is active.
@@ -39,7 +40,7 @@ open "Project Control.app"
 
 ## 🧭 Usage
 
-### Navigation and work notes
+### Navigation and project records
 
 - **Project views:** Overview, Architecture, Models, Workflows, and Project history reflect the selected README and, for history, the changelog beside it.
 - **Rail:**
@@ -48,6 +49,10 @@ open "Project Control.app"
 - **Collapsed rail:** A category icon lists that category's projects beside it; choosing one opens it and keeps the rail collapsed.
 - **Notes:** Use **Add note** or `Command-N` while Work notes is visible; save nonblank text with `Command-Return`, or cancel with Escape.
   - Notes accept up to 4,000 characters; saved notes can be edited or deleted.
+- **Vulnerabilities:** Open the project's tab to load Dependabot alerts. Use **Refresh alerts** to read the current list or **View on GitHub** to open an alert.
+  - Project Control uses the public repository listed in the register. For a project without its own repository link, it uses the selected checkout's GitHub remote and matches manifest paths to the project folder.
+  - Install GitHub CLI and sign in to an account with read access to Dependabot alerts for the selected repository. GitHub requires account access for alerts from public repositories too.
+  - Alerts show their GitHub status, including fixed and dismissed findings. The tab reports missing access separately from an empty list.
 - **Context:** Drafts remain attached to their selected project. Category expansion and navigation do not change saved notes.
 - **Lock this window:** Hides the workspace without adding password protection or changing data.
 
@@ -65,12 +70,12 @@ open "Project Control.app"
 
 - **Work notes and choices:** Stored in `Application Support/Project Control/workspace.json` on this Mac.
 - **Project identity:** Saved data follows the canonical project path; moving a repository does not migrate it automatically.
-- **Recovery:** Invalid or duplicate note records preserve the file and disable editing. Keep a backup before attempting repair or using an older app with newer data.
+- **Recovery:** Invalid workspace data disables editing and preserves the file. Keep a backup before attempting repair or using an older app with newer data.
 - **Older notes:** v2.6 retains legacy note IDs and combines title/context text; retired completion status is not restored.
 - **Automatic apps:** Eligible `.app` bundles must be directly inside the project. Selection prefers a project-name match, then a folder-name match, then a sole candidate; unmatched multiple candidates appear as choices.
 - **Manual choice:** If no app is detected, **Open App** can open and remember a selected application when local storage is writable.
-- **Boundary:** Files and apps open only on your action.
-  - This local build has no network client and is neither sandboxed nor notarized.
+- **Boundary:** Files and apps open only on your action. GitHub CLI makes read-only requests when you open or refresh the Vulnerabilities tab.
+  - The app keeps GitHub alert results in memory and uses the CLI's existing sign-in. The local build is neither sandboxed nor notarized.
   - Runtime monitoring, arbitrary script launching, and public distribution are not implemented.
 
 <!-- project-control:section=workflows -->
@@ -138,7 +143,7 @@ history strip and expandable cards
 |---|---|
 | Markdown | Repository/project README files are the content baseline. Stable section markers select the app-visible subset. `CHANGELOG.md` beside a README supplies its complete history and the strip; the README table stands in without one. |
 | Git metadata | Complete local reachable-commit timestamps supply monthly activity; changed paths map commits to listed projects for hover details; ref object identities trigger refresh without reading messages, authors, or file contents. |
-| JSON | WorkspaceStorage atomically saves local work notes and app choices outside the repository; malformed data is never reset automatically. |
+| JSON | WorkspaceStorage atomically saves work notes and app choices in local storage outside the repository. It preserves malformed workspace data for recovery. |
 | UserDefaults | Remembers the last successfully selected repository separately from work-note storage. |
 
 ### Integrations & Security
@@ -148,8 +153,9 @@ history strip and expandable cards
 | CryptoKit | Computes bounded README and Git-ref content digests for refresh detection. |
 | Uniform Type Identifiers | Constrains the native application picker to application bundles. |
 | Canonical path validation | Keeps README reads inside the selected repository. ApplicationLocator validates top-level app identity; discovery never launches apps. |
+| GitHub CLI | Reads Dependabot alerts through the repository endpoint on `github.com` using the CLI's existing authorization. Alert requests occur only in the Vulnerabilities tab. |
 
-No LLM, embedding service, RAG index, network client, or automatic project execution is included. The app displays documented facts rather than inspecting project code.
+Project Control displays repository documentation, Git metadata, and Dependabot alerts. Project source files remain outside the app's reading scope.
 
 ## 📁 Project structure
 
@@ -171,7 +177,7 @@ Project Control/
 <!-- project-control:section=release -->
 ## 📦 Current release
 
-**v5.4 (build 54)** in source and in a signed local build that is not yet installed. [Change and delivery evidence](CHANGELOG.md#v5-4-build-54).
+**v5.5 (build 55)** in source and in the signed app at the project root. [Change and delivery evidence](CHANGELOG.md#v5-5-build-55).
 
 ## 🔗 References
 
@@ -451,7 +457,7 @@ For source changes, follow the [contribution guide](CONTRIBUTING.md).
 <!-- project-control:section=history -->
 ## ⏳ Change history
 
-![Changelog history, Aug – Dec 2026: 45 releases, v0.1 → v5.4; 63 entries; busiest September 2026 (35).](CHANGELOG.svg)
+![Changelog history, Aug – Dec 2026: 46 releases, v0.1 → v5.5; 64 entries; busiest September 2026 (35).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers.
 Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
@@ -462,6 +468,7 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
+| v5.5 / build 55 | 2026-12-25 | <ul><li><strong>Vulnerabilities:</strong> Every project has a Dependabot tab that prefers its public repository and scopes shared repository alerts to the project folder.</li></ul> | [Full record](CHANGELOG.md#v5-5-build-55) |
 | v5.4 / build 54 | 2026-12-14 | <ul><li><strong>Tagline:</strong> The one-sentence quoted tagline under a README's title is now the project's introduction and opens its Overview, before the Capabilities map, now that every README opens with one in place of an Overview section.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the live register checks; built and signed, not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-4-build-54) |
 | v5.3 / build 53 | 2026-12-05 | <ul><li><strong>Checks:</strong> The live checks expect Career Ledger's architecture rows without a named model, and cover Cocoon Trace's five architecture categories, its rows and its main technologies, so <code>make test</code> passes against the READMEs both projects now have.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; built and signed, not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-3-build-53) |
 | v5.2 / build 52 | 2026-12-05 | <ul><li><strong>History strip:</strong> The strip on the History tab leads with the release count in large type, then the version range and the entry total in small type, as every project's <code>CHANGELOG.svg</code> now does.</li><li><strong>No release:</strong> A project without a release keeps its entry total large over "no releases yet"; the strip's spoken label leads the same way.</li><li><strong>Evidence:</strong> Passed the store, notes and version suites and the signing checks; the core suite stopped at a live check of Career Ledger's README. Built and signed; not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-2-build-52) |
@@ -471,7 +478,6 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 | Documentation | 2026-10-06 | <ul><li><strong>Layout:</strong> The line of section links under the title now holds three quick links, Quick start, Architecture and Change history, in place of one for every section; the outline of the whole README is the one GitHub, Obsidian and Project Control provide.</li></ul> | [Full record](CHANGELOG.md#three-quick-links) |
 | v4.9 / build 49 | 2026-10-06 | <ul><li><strong>Checks:</strong> The live architecture checks expect the Build & Delivery category that Local Assistant and Prospect Copilot now carry, so <code>make test</code> passes again.</li><li><strong>Evidence:</strong> Passed all four check suites and the signing checks; installed in place of v4.8.</li></ul> | [Full record](CHANGELOG.md#v4-9-build-49) |
 | Documentation | 2026-10-06 | <ul><li><strong>History:</strong> The complete change history now lives in <code>CHANGELOG.md</code>, one entry per change with its summary, what changed, what was checked and how it was delivered; the README table keeps the newest ten rows and opens each entry from its Details cell.</li></ul> | [Full record](CHANGELOG.md#changelog) |
-| v4.8 / build 48 | 2026-10-05 | <ul><li><strong>Checks:</strong> The live architecture checks expect Career Ledger's four category headings, which its README now groups its table under, so <code>make test</code> passes again.</li><li><strong>Evidence:</strong> Passed all four check suites and the signing checks; installed in place of v4.7.</li></ul> | [Full record](CHANGELOG.md#v4-8-build-48) |
 ---
 
 <!-- project-control:section=ignore -->

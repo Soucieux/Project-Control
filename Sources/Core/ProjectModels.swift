@@ -46,7 +46,7 @@ internal struct ReadmeTable {
 
 /// Stable tab identities keep content ownership separate from presentation order.
 internal enum ProjectTab: Int, CaseIterable, Identifiable {
-    case overview, architecture, models, workflows, notes, history
+    case overview, architecture, models, workflows, notes, vulnerabilities = 6, history = 5
     internal var id: Int { rawValue }
     internal var label: String {
         switch self {
@@ -55,6 +55,7 @@ internal enum ProjectTab: Int, CaseIterable, Identifiable {
         case .models: ControlConstants.models
         case .workflows: ControlConstants.workflow
         case .notes: ControlConstants.notes
+        case .vulnerabilities: ControlConstants.vulnerabilities
         case .history: ControlConstants.history
         }
     }
@@ -198,6 +199,7 @@ internal struct ProjectRecord: Identifiable {
     internal var sourceWarning: String? = nil
     internal var isStale = false
     internal var classification = ProjectClassification()
+    internal var alertRepository: GitHubRepository? = nil
     /// False for a folder found beside the registered projects; it has no register metadata to show.
     internal var isRegistered = true
     /// True when the README declares dated history, so a missing release number is expected, not absent.
@@ -281,10 +283,28 @@ internal struct WorkNote: Codable, Identifiable, Equatable {
     }
 }
 
-/// Local settings and notes keyed by canonical project path, not display name.
+/// Local records and settings keyed by canonical project path.
 internal struct WorkspaceState: Codable {
     internal var notes: [String: [WorkNote]] = [:]
     internal var applications: [String: String] = [:]
+    internal var vulnerabilities: [String: [VulnerabilityRecord]] = [:]
+    private enum CodingKeys: String, CodingKey { case notes, applications, vulnerabilities }
+
+    /// Creates the workspace used before the first save.
+    /// - Returns: An empty workspace with no local records or choices.
+    internal init() {}
+
+    /// Restores local records, including workspaces from before findings were introduced.
+    /// - Parameter decoder: Local workspace decoder.
+    /// - Returns: The stored workspace; throws if a present field cannot be decoded.
+    internal init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        notes = try values.decode([String: [WorkNote]].self, forKey: .notes)
+        applications = try values.decode([String: String].self, forKey: .applications)
+        if values.contains(.vulnerabilities) {
+            vulnerabilities = try values.decode([String: [VulnerabilityRecord]].self, forKey: .vulnerabilities)
+        }
+    }
 }
 
 /// User-facing failures that do not expose source contents.

@@ -76,7 +76,81 @@ internal enum StoreTests {
         try TestConstants.corrupt.write(to: blocked, atomically: true, encoding: .utf8)
         let failing = ControlStore(storage: WorkspaceStorage(file: blocked.appendingPathComponent(ControlConstants.stateFile)), preferences: preferences)
         TestSupport.check(!failing.save(note, for: TestConstants.project) && failing.notes(for: TestConstants.project).isEmpty, TestConstants.checkStoreFailedSave)
+        try await dependabotChecks(root, preferences: preferences)
         print(TestConstants.storePassed + String(TestSupport.count))
+    }
+
+    /// Checks the register, Git remote selection and project scoping without contacting GitHub.
+    /// - Parameters:
+    ///   - root: Disposable test folder.
+    ///   - preferences: Isolated repository preferences.
+    /// - Returns: Nothing; reports assertion and fixture failures.
+    private static func dependabotChecks(_ root: URL, preferences: UserDefaults) async throws {
+        let repository = root.appendingPathComponent("alerts")
+        for folder in ["PublicProject", "PrivateProject", "PrivateProjectSibling"] {
+            try FileManager.default.createDirectory(at: repository.appendingPathComponent(folder),
+                withIntermediateDirectories: true)
+        }
+        let readme = """
+        ## Projects
+
+        | Project | Professional scope |
+        | --- | --- |
+        | [Same name](PublicProject/) | <ul><li><strong>Repository:</strong> [Public Mirror](https://github.com/owner/public-mirror)</li></ul> |
+        | [Same name](PrivateProject/) | <ul><li><strong>Repository:</strong> N/A</li></ul> |
+        | [Sibling](PrivateProjectSibling/) | <ul><li><strong>Repository:</strong> N/A</li></ul> |
+        """
+        try readme.write(to: repository.appendingPathComponent(ControlConstants.readme), atomically: true, encoding: .utf8)
+        try TestFixtures.git(["init"], in: repository)
+        try TestFixtures.git(["remote", "add", "shared", "git@github.com:owner/private.git"], in: repository)
+        let store = ControlStore(storage: WorkspaceStorage(file: repository.appendingPathComponent(ControlConstants.stateFile)),
+                                 preferences: preferences)
+        await store.reload(URL(fileURLWithPath: repository.path, isDirectory: true))
+        guard let projects = store.snapshot?.projects, projects.count == 3 else {
+            TestSupport.fail("Read alert sources from the fixture register")
+        }
+        let publicProject = projects[0]
+        let privateProject = projects[1]
+        TestSupport.check(publicProject.name == privateProject.name && publicProject.id != privateProject.id,
+            "Same-name projects retain separate alert identities")
+        let shared = GitActivityReader.gitHubRepository(repository)
+        TestSupport.check(shared?.name == "owner/private", "Resolve the sole GitHub remote without an origin")
+        var consultedShared = false
+        guard let publicSource = DependabotSource.resolve(listed: publicProject.alertRepository, folder: "PublicProject", shared: {
+            consultedShared = true
+            return shared
+        }), let privateSource = DependabotSource.resolve(listed: privateProject.alertRepository, folder: "PrivateProject", shared: {
+            shared
+        }) else { TestSupport.fail("Resolve both Dependabot sources") }
+        TestSupport.check(publicSource.repository.name == "owner/public-mirror" && publicSource.folder == nil && !consultedShared,
+            "Read only the public mirror when the private checkout also has the project")
+        TestSupport.check(privateSource.repository.name == "owner/private" && privateSource.folder == "PrivateProject",
+            "Use exact manifest scope for a project in the shared repository")
+        TestSupport.check(DependabotSource.resolve(listed: nil, folder: "Unlinked", shared: { nil }) == nil,
+            "No GitHub source is a distinct state")
+        TestSupport.check(GitHubRepository(remote: "https://github.com.example/owner/project") == nil
+            && GitHubRepository(remote: "https://github.com/owner/project/security") == nil
+            && GitHubRepository(remote: "https://token@github.com/owner/project") == nil,
+            "Reject off-host, deep or credential-bearing repository addresses")
+
+        let first = #"{"number":1,"state":"open","dependency":{"package":{"ecosystem":"npm","name":"fixture"},"manifest_path":"PrivateProject/package-lock.json"},"security_advisory":{"summary":"Synthetic finding","severity":"medium"},"security_vulnerability":{"severity":"high","first_patched_version":{"identifier":"3.0.1"}}}"#
+        let second = first.replacingOccurrences(of: #""number":1"#, with: #""number":2"#)
+            .replacingOccurrences(of: "PrivateProject/package", with: "PrivateProjectSibling/package")
+        let fixed = first.replacingOccurrences(of: #""number":1"#, with: #""number":3"#)
+            .replacingOccurrences(of: #""state":"open""#, with: #""state":"fixed""#)
+        let pages = Data("[[\(first),\(second)],[\(fixed),\(first)]]".utf8)
+        let privateAlerts = try DependabotAlerts.decode(pages, for: privateSource)
+        TestSupport.check(privateAlerts.map(\.id) == [1, 3], "Exclude sibling manifests and deduplicate pages")
+        TestSupport.check(privateAlerts.first?.severityLabel == ControlConstants.severityHigh
+            && privateAlerts.first?.securityVulnerability?.firstPatchedVersion?.identifier == "3.0.1"
+            && privateAlerts.last?.statusLabel == ControlConstants.vulnerabilityFixed, "Show GitHub severity, fix and status")
+        TestSupport.check(try DependabotAlerts.decode(pages, for: publicSource).map(\.id) == [1, 2, 3],
+            "Standalone repository alerts need no monorepo path prefix")
+        TestSupport.check(try DependabotAlerts.decode(Data("[[]]".utf8), for: privateSource).isEmpty,
+            "A successful empty page returns an empty list")
+        TestSupport.checkThrows("An API error cannot be displayed as an empty result") {
+            _ = try DependabotAlerts.decode(Data(#"{"message":"Forbidden"}"#.utf8), for: privateSource)
+        }
     }
 
     /// Confirms that store publication preserves the complete activity supplied by the repository reader.

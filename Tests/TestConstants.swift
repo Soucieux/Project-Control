@@ -91,7 +91,7 @@ internal enum TestConstants {
         "Career Ledger": ["SwiftUI", "Uniform Type Identifiers", "Asset catalog", "AppKit text view", "SQLite", "Job ordering", "Round naming", "CryptoKit", "Calendar projection", "llama.cpp", "Structured output", "macOS Dictation", "English interface copy"],
         "DayWright": ["Multi-agent core", "Deterministic planner", "LangGraph", "Retrieval-Augmented Generation (RAG)", "Shared LlamaRuntime supervisor", "ModelGateway", "EmbeddingGateway", "SpeechGateway", "Qwen3-4B Q4_K_M", "Qwen3-Embedding-0.6B Q8_0", "faster-whisper", "React interface", "Desktop shell (Tauri)", "Vite", "FastAPI service", "Desktop service entry", "httpx", "SQLite repository", "sqlite-vec index", "pypdf and python-docx", "Loopback-only service", "Website lookup", "Tauri CLI and Rust", "PyInstaller"],
         "Meta Search Engine": ["React 19", "React Router 8", "Bootstrap 5", "Bootstrap Icons", "CSS", "IBM Plex Sans and Mono", "Browser local storage", ".env.local", "ValueSERP API", "Tavily Search API", "Vite", "Vite React plugin", "Vitest", "Scripts"],
-        "Cocoon Trace": ["CSS", "Bundled fonts", "SVG", "Locale", "Customer edition", "Screen addresses", "Photo scaling", "Browser controls", "Desktop website", "Cover opening", "Node.js", "Store", "Shared rules", "Stock history", "Supply levels", "Item tags", "Customer deployment", "Server locale", "SQLite", "PostgreSQL", "JSON documents", "Stock log", "Activity log", "Private object storage", "Deployment record", "Same-origin checks", "HTTP response headers", "Admin passcode", "Shop sign-in", "Guarded changes", "HTTPS", "Workload Identity Federation", "npm lockfile", "Node test runner", "Firebase Hosting", "GitHub Actions", "Local HTTP hosting"]
+        "Cocoon Trace": ["CSS", "Bundled fonts", "SVG", "Locale", "Customer edition", "Screen addresses", "Photo scaling", "Browser controls", "Desktop website", "Desktop opening", "Node.js", "Store", "Shared rules", "Stock history", "Supply levels", "Item tags", "Customer deployment", "Server locale", "SQLite", "PostgreSQL", "JSON documents", "Stock log", "Activity log", "Private object storage", "Deployment record", "Same-origin checks", "HTTP response headers", "Admin passcode", "Shop sign-in", "Guarded changes", "HTTPS", "Workload Identity Federation", "npm lockfile", "Node test runner", "Firebase Hosting", "GitHub Actions", "Local HTTP hosting"]
     ]
     internal static let mappedReadme = """
     # Example
@@ -789,6 +789,6 @@ internal enum TestConstants {
         "Meta Search Engine": ["React", "React Router", "Bootstrap", "Browser local storage", "Tavily", "Vite", "Vitest"],
         "Career Ledger": ["SwiftUI", "SQLite", "llama.cpp", "GGUF", "Dictation"],
         "DayWright": ["React", "Tauri", "FastAPI", "PlatformState", "SQLite", "sqlite-vec", "LlamaRuntime", "Whisper"],
-        "Cocoon Trace": ["Angular", "TypeScript", "Node.js", "SQLite", "PostgreSQL", "Sharp", "Firebase", "three.js"]
+        "Cocoon Trace": ["Angular", "TypeScript", "Node.js", "SQLite", "PostgreSQL", "Sharp", "Firebase", "WebGL"]
     ]
 }

@@ -2,6 +2,31 @@
 
 Every change to Project Control, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v5-5-build-55"></a>
+
+## v5.5 / build 55 — 2026-12-25
+
+- **Vulnerabilities:** Every project has a Dependabot tab that prefers its public repository and scopes shared repository alerts to the project folder.
+
+### Added
+
+- **Project tab:** Browse severity, status, manifest path, and patched version in the existing SwiftUI surface. Open the original alert on GitHub.
+- **Repository precedence:** Use the registered standalone repository. Without a standalone link, show only shared repository alerts whose manifests are inside the selected project folder.
+- **GitHub access:** Read paginated results using the existing GitHub CLI sign-in when opening or refreshing the tab.
+
+### Checked
+
+- `make test-store` passed 52 checks, including public mirror precedence, manifest isolation, pagination, and malformed responses.
+- `make test-notes` passed 53 checks. The version/build preflight and repository documentation checks passed.
+- Inspected six 1120 × 620 window renders with synthetic alerts across populated, empty, and unavailable states. Both rail layouts and Reduce Transparency were covered.
+- With the GitHub CLI signed in, the alert reader loaded live results: six open alerts for Prospect Copilot from the shared repository, and none for Project Control's own.
+- `make test-core` passed 536 checks, after its list took Cocoon Trace's current names, Desktop opening and WebGL, in place of Cover opening and three.js.
+- `make test-ui` was not run: it needs the Screen Recording permission.
+
+### Delivered
+
+- Signed v5.5 build 55 passed strict signature verification and was promoted to `Project Control.app` at the project root.
+
 <a id="v5-4-build-54"></a>
 
 ## v5.4 / build 54 — 2026-12-14

@@ -4,13 +4,15 @@ import Foundation
 internal struct WorkspaceStorage {
     internal let file: URL
 
-    /// Loads saved notes and launch targets, returning an empty state only on first use.
-    /// - Returns: The decoded state; throws, leaving the file untouched, when it cannot be read or decoded or repeats
-    ///   a note identity within a project.
+    /// Loads saved records and launch targets, returning an empty state only on first use.
+    /// - Returns: The decoded state; throws and preserves the file when it cannot be read or has invalid records.
     internal func load() throws -> WorkspaceState {
         guard FileManager.default.fileExists(atPath: file.path) else { return WorkspaceState() }
         let state = try JSONDecoder().decode(WorkspaceState.self, from: Data(contentsOf: file))
-        guard state.notes.values.allSatisfy({ Set($0.map(\.id)).count == $0.count }) else {
+        guard state.notes.values.allSatisfy({ Set($0.map(\.id)).count == $0.count }),
+              state.vulnerabilities.values.allSatisfy({ findings in
+                  Set(findings.map(\.id)).count == findings.count && findings.allSatisfy(\.isValid)
+              }) else {
             throw ControlFailure(message: ControlConstants.stateFailure)
         }
         return state

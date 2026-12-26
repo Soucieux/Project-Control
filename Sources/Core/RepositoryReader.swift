@@ -79,6 +79,10 @@ internal enum RepositoryReader {
                 identities += projectFingerprint(folder, within: canonical)
                 let scope = row[1]
                 var record = project(name: name, folder: folder, scope: ReadmeParser.plain(scope), root: canonical)
+                if let source = ReadmeParser.labelledSource(scope, label: ControlConstants.repositoryLabel),
+                   let link = ReadmeParser.match(source, ControlConstants.linkPattern, group: 2) {
+                    record.alertRepository = GitHubRepository(remote: link)
+                }
                 record.classification = ProjectClassification(
                     category: registerValue(ControlConstants.categoryColumn, headers: headers, row: row, scope: scope)
                         ?? ControlConstants.uncategorized,

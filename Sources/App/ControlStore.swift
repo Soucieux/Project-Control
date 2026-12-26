@@ -102,6 +102,7 @@ internal final class ControlStore: ObservableObject {
                           var retained = previous.first(where: { $0.id == current.id && ($0.sourceWarning == nil || $0.isStale) }) else { return current }
                     retained.name = current.name
                     retained.classification = current.classification
+                    retained.alertRepository = current.alertRepository
                     retained.folderAvailable = current.folderAvailable
                     retained.readmeAvailable = current.readmeAvailable
                     retained.applications = current.applications
@@ -162,7 +163,7 @@ internal final class ControlStore: ObservableObject {
     }
 
     /// Persists a candidate state before publishing it to the UI.
-    /// - Parameter next: Candidate notes and launch preferences.
+    /// - Parameter next: Candidate local records and launch preferences.
     /// - Returns: True only after a successful atomic write.
     private func persist(_ next: WorkspaceState) -> Bool {
         guard storageReady else { error = ControlConstants.stateFailure; return false }

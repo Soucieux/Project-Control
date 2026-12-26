@@ -132,6 +132,22 @@ internal enum GitActivityReader {
         return Data(SHA256.hash(data: result.data)).base64EncodedString()
     }
 
+    /// Reads the selected checkout's GitHub source without contacting any remote.
+    /// - Parameter root: Selected repository directory.
+    /// - Returns: The GitHub origin, or the sole GitHub repository when there is no GitHub origin.
+    internal static func gitHubRepository(_ root: URL) -> GitHubRepository? {
+        guard let result = output(root, arguments: ControlConstants.gitRemoteArguments), result.status == 0,
+              let configuration = String(data: result.data, encoding: .utf8) else { return nil }
+        var repositories: [String: GitHubRepository] = [:]
+        for record in configuration.split(separator: "\0") {
+            let fields = record.split(separator: "\n", maxSplits: 1)
+            guard fields.count == 2, let repository = GitHubRepository(remote: String(fields[1])) else { continue }
+            if fields[0] == ControlConstants.gitOriginURL { return repository }
+            repositories[repository.name.lowercased()] = repository
+        }
+        return repositories.count == 1 ? repositories.values.first : nil
+    }
+
     /// Executes one fixed system-Git request directly, never through a shell.
     /// - Parameters:
     ///   - root: Repository passed as Git's working-directory argument.
