@@ -2,6 +2,16 @@ import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// What one project's Vulnerabilities tab knows, kept in memory only.
+internal struct AlertState: Sendable {
+    internal var source: DependabotSource?
+    internal var alerts: [DependabotAlert]?
+    internal var checkedAt: Date?
+    internal var failure: ControlFailure?
+    internal var isUnlinked = false
+    internal var isLoading = false
+}
+
 /// Owns the visible snapshot and explicitly user-authorized local mutations.
 @MainActor
 internal final class ControlStore: ObservableObject {
@@ -12,6 +22,13 @@ internal final class ControlStore: ObservableObject {
     @Published internal var selection: String?
     @Published internal var error: String?
     @Published internal private(set) var syncFailure: String?
+    @Published internal private(set) var alerts: [String: AlertState] = [:]
+    private struct AlertRequest {
+        internal let id: UUID
+        internal let listed: GitHubRepository?
+    }
+    private var alertRequests: [String: AlertRequest] = [:]
+    private let readAlerts: @Sendable (DependabotSource) throws -> [DependabotAlert]
     private var fingerprint: [String] = []
     private var pendingRoot: URL?
     private let storage: WorkspaceStorage
@@ -25,10 +42,12 @@ internal final class ControlStore: ObservableObject {
     ///   - preferences: Repository preferences.
     ///   - fingerprintRepository: Background content checker.
     ///   - readRepository: Background snapshot reader.
+    ///   - readAlerts: Background Dependabot reader.
     /// - Returns: A store with either restored data or a visible read-only failure.
     internal init(storage: WorkspaceStorage? = nil, preferences: UserDefaults = .standard,
                   fingerprintRepository: @escaping @Sendable (RepositorySnapshot) -> [String] = { RepositoryReader.fingerprint($0) },
-                  readRepository: @escaping @Sendable (URL) throws -> RepositorySnapshot = { try RepositoryReader.load($0) }) {
+                  readRepository: @escaping @Sendable (URL) throws -> RepositorySnapshot = { try RepositoryReader.load($0) },
+                  readAlerts: @escaping @Sendable (DependabotSource) throws -> [DependabotAlert] = { try DependabotAlerts.load($0) }) {
         if let storage { self.storage = storage }
         else {
             let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -38,6 +57,7 @@ internal final class ControlStore: ObservableObject {
         self.preferences = preferences
         self.fingerprintRepository = fingerprintRepository
         self.readRepository = readRepository
+        self.readAlerts = readAlerts
         do { state = try self.storage.load() }
         catch { storageReady = false; self.error = ControlConstants.stateFailure }
     }
@@ -110,6 +130,15 @@ internal final class ControlStore: ObservableObject {
                     retained.isStale = true
                     return retained
                 }
+                if snapshot?.root != result.root {
+                    alerts.removeAll()
+                    alertRequests.removeAll()
+                } else {
+                    for project in projects where previous.first(where: { $0.id == project.id })?.alertRepository != project.alertRepository {
+                        alerts.removeValue(forKey: project.id)
+                        alertRequests.removeValue(forKey: project.id)
+                    }
+                }
                 snapshot = RepositorySnapshot(root: result.root, projects: projects, history: result.history,
                     readAt: result.readAt, fingerprint: result.fingerprint, overview: result.overview,
                     commitActivity: result.commitActivity, changelog: result.changelog, strip: result.strip)
@@ -129,6 +158,53 @@ internal final class ControlStore: ObservableObject {
             }
             nextRoot = pendingRoot
         }
+    }
+
+    /// Reads one project's alerts and preserves its last successful result across failures.
+    /// - Parameter project: The selected project and its current listed repository.
+    /// - Returns: Nothing; publishes only the latest request for the current repository folder.
+    internal func refreshAlerts(for project: ProjectRecord) async {
+        let key = project.id
+        let listed = project.alertRepository
+        if let current = alertRequests[key], current.listed == listed { return }
+        let request = UUID()
+        alertRequests[key] = AlertRequest(id: request, listed: listed)
+        alerts[key, default: AlertState()].isLoading = true
+
+        let root = snapshot?.root
+        let folder = project.folder.lastPathComponent
+        let source = await Task.detached(priority: .utility) {
+            DependabotSource.resolve(listed: listed, folder: folder, shared: {
+                root.flatMap(GitActivityReader.gitHubRepository)
+            })
+        }.value
+        guard alertRequests[key]?.id == request else { return }
+        if alerts[key]?.source != source {
+            alerts[key] = AlertState(source: source, isLoading: true)
+        }
+        guard let source else {
+            alerts[key] = AlertState(isUnlinked: true)
+            alertRequests.removeValue(forKey: key)
+            return
+        }
+
+        let result = await Task.detached(priority: .utility) { [readAlerts] in
+            Result { try readAlerts(source) }
+        }.value
+        guard alertRequests[key]?.id == request else { return }
+        var next = alerts[key] ?? AlertState(source: source)
+        switch result {
+        case .success(let list):
+            next.alerts = list
+            next.checkedAt = Date()
+            next.failure = nil
+        case .failure(let error):
+            next.failure = (error as? ControlFailure)
+                ?? ControlFailure(message: ControlConstants.alertsUnavailable, recovery: ControlConstants.alertsUnavailableRecovery)
+        }
+        next.isLoading = false
+        alerts[key] = next
+        alertRequests.removeValue(forKey: key)
     }
 
     /// Returns the project's local notes without creating state merely by reading it.

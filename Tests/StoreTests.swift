@@ -142,8 +142,8 @@ internal enum StoreTests {
         let privateAlerts = try DependabotAlerts.decode(pages, for: privateSource)
         TestSupport.check(privateAlerts.map(\.id) == [1, 3], "Exclude sibling manifests and deduplicate pages")
         TestSupport.check(privateAlerts.first?.severityLabel == ControlConstants.severityHigh
-            && privateAlerts.first?.securityVulnerability?.firstPatchedVersion?.identifier == "3.0.1"
-            && privateAlerts.last?.statusLabel == ControlConstants.vulnerabilityFixed, "Show GitHub severity, fix and status")
+            && privateAlerts.first?.securityVulnerability?.firstPatchedVersion?.identifier == "3.0.1",
+            "Show GitHub severity and fix")
         TestSupport.check(try DependabotAlerts.decode(pages, for: publicSource).map(\.id) == [1, 2, 3],
             "Standalone repository alerts need no monorepo path prefix")
         TestSupport.check(try DependabotAlerts.decode(Data("[[]]".utf8), for: privateSource).isEmpty,
@@ -151,6 +151,202 @@ internal enum StoreTests {
         TestSupport.checkThrows("An API error cannot be displayed as an empty result") {
             _ = try DependabotAlerts.decode(Data(#"{"message":"Forbidden"}"#.utf8), for: privateSource)
         }
+        alertFailureChecks(publicSource, alert: first)
+        try alertOverviewChecks(publicSource)
+        await alertKeepingChecks(repository, project: publicProject, sibling: privateProject, list: privateAlerts)
+    }
+
+    /// Checks synthetic CLI results, including an error after a valid page.
+    /// - Parameters:
+    ///   - source: The fixture repository.
+    ///   - alert: One valid JSON alert.
+    /// - Returns: Nothing; reports mismatched classifications or incomplete-response acceptance.
+    private static func alertFailureChecks(_ source: DependabotSource, alert: String) {
+        let cases: [(Int32, String, Bool, String)] = [
+            (4, "", true, ControlConstants.alertsTimeout),
+            (4, "", false, ControlConstants.alertsSignedOut),
+            (1, #"[{"message":"Bad credentials","status":"401"}]"#, false, ControlConstants.alertsSignedOut),
+            (1, #"[{"message":"RATE LIMIT","status":"429"}]"#, false, ControlConstants.alertsLimit),
+            (1, #"[{"message":"Rate limit","status":"403"}]"#, false, ControlConstants.alertsLimit),
+            (1, #"[{"message":"Dependabot alerts are disabled for this repository.","status":"403"}]"#, false, ControlConstants.alertsDisabled),
+            (1, #"[{"message":"You are not authorized to perform this operation.","status":"403"}]"#, false, ControlConstants.alertsNoAccess),
+            (1, #"[{"message":"Not found","status":"404"}]"#, false, ControlConstants.alertsNotFound),
+            (1, #"[{"message":"Down","status":"500"}]"#, false, ControlConstants.alertsUnavailable),
+            (1, "[]", false, ControlConstants.alertsUnreachable)
+        ]
+        for (status, body, timeout, expected) in cases {
+            let failure = DependabotAlerts.failure(status: status, answer: Data(body.utf8), timedOut: timeout)
+            TestSupport.check(failure.message == expected && failure.recovery != nil, "Classify \(expected)")
+            TestSupport.check(failure.command == (expected == ControlConstants.alertsSignedOut ? "gh auth login" : nil),
+                              "Offer a command only for a signed-out CLI")
+        }
+        let partial = Data("[[\(alert)],{\"message\":\"Not found\",\"status\":\"404\"}]".utf8)
+        do {
+            _ = try DependabotAlerts.response(status: 1, answer: partial, timedOut: false, source: source)
+            TestSupport.fail("Reject a valid first page when a later page fails")
+        } catch {
+            TestSupport.check((error as? ControlFailure)?.message == ControlConstants.alertsNotFound,
+                              "Classify an error after a valid page without returning alerts")
+        }
+        for body in [Data("invalid".utf8), Data(count: ControlConstants.alertResponseLimit + 1)] {
+            do {
+                _ = try DependabotAlerts.response(status: 0, answer: body, timedOut: false, source: source)
+                TestSupport.fail("Reject undecodable or oversized successful output")
+            } catch {
+                TestSupport.check((error as? ControlFailure)?.message == ControlConstants.alertsUnreadable,
+                                  "Invalid and oversized answers have the unreadable recovery")
+            }
+        }
+    }
+
+    /// Checks all advice variants, grouping keys, fix routes and version comparisons.
+    /// - Parameter source: The source used to decode invented alerts.
+    /// - Returns: Nothing; throws if a synthetic page cannot decode.
+    private static func alertOverviewChecks(_ source: DependabotSource) throws {
+        let direct = DependabotAlert.Dependency(package: .init(ecosystem: "npm", name: "fixture"),
+            manifestPath: "package-lock.json", relationship: "direct", versionRequirement: "= 1.2.3")
+        let unknownData = Data(#"[[{"number":7,"state":"open","dependency":{"package":{"ecosystem":"rust","name":"unknown"},"version_requirement":"= 1.2.3"},"security_advisory":{"summary":"Invented","severity":"future"},"security_vulnerability":{"severity":"future","first_patched_version":{"identifier":"1.2.4"}}}]]"#.utf8)
+        let unknown = try DependabotAlerts.decode(unknownData, for: source)[0]
+        TestSupport.check(unknown.installedVersion == "1.2.3" && unknown.dependency.relationship == nil
+            && unknown.severity == .unrated, "Decode an equals version, missing relationship and unknown severity")
+        let high = DependabotAlert(number: 1, state: "open", dependency: direct,
+            securityAdvisory: .init(summary: "Invented", severity: "medium"),
+            securityVulnerability: .init(severity: "high", firstPatchedVersion: .init(identifier: "1.10.0")))
+        let peer = DependabotAlert(number: 2, state: high.state, dependency: direct, securityAdvisory: high.securityAdvisory,
+            securityVulnerability: .init(severity: "high", firstPatchedVersion: .init(identifier: "1.9.9")))
+        let unpatched = DependabotAlert(number: 3, state: "open", dependency: direct,
+            securityAdvisory: .init(summary: "Invented", severity: "low"), securityVulnerability: nil)
+        let otherManifest = DependabotAlert.Dependency(package: direct.package, manifestPath: "nested/package-lock.json",
+            relationship: "transitive", versionRequirement: "1.3.0")
+        let transitive = DependabotAlert(number: 4, state: "open", dependency: otherManifest,
+            securityAdvisory: high.securityAdvisory, securityVulnerability: high.securityVulnerability)
+        let anotherEcosystem = DependabotAlert(number: 5, state: "open",
+            dependency: .init(package: .init(ecosystem: "other", name: "fixture"), manifestPath: direct.manifestPath,
+                              relationship: nil, versionRequirement: nil),
+            securityAdvisory: high.securityAdvisory, securityVulnerability: nil)
+        let closed = DependabotAlert(number: 6, state: "fixed", dependency: direct,
+            securityAdvisory: high.securityAdvisory, securityVulnerability: nil)
+        let grouped = AlertOverview([unknown, unpatched, high, peer, transitive, anotherEcosystem, closed])
+        TestSupport.check(grouped.multipleManifests && grouped.groups.map { $0.alerts.map(\.number) } == [[2, 1, 3], [4], [5], [7]],
+                          "Group by ecosystem, name and path and order groups and alerts by severity")
+        TestSupport.check(grouped.groups[0].fixedVersion == "1.10.0", "Pick the greatest patched version")
+        TestSupport.check(grouped.groups.map(\.route) == [.partial, .transitive, .none, .unknown]
+            && AlertOverview([high]).groups.first?.route == .direct, "Distinguish all five fix routes")
+        for (earlier, later) in [("16.3.8", "16.4.1"), ("1.9.9", "1.10.0"), ("2.0.0-beta.2", "2.0.0"),
+                                 ("2.0.0-beta.2", "2.0.0-beta.10")] {
+            TestSupport.check(AlertOverview.versionPrecedes(earlier, later) && !AlertOverview.versionPrecedes(later, earlier),
+                              "Version \(earlier) precedes \(later)")
+        }
+        TestSupport.check(!AlertOverview.versionPrecedes("2", "2.0.0") && !AlertOverview.versionPrecedes("2.0.0", "2"),
+                          "Missing numeric components equal zero")
+        let cases: [(AlertOverview, String, String)] = [
+            (.init([]), "Nothing open", "GitHub lists no alerts for this project."),
+            (.init([closed], stale: true), "Nothing open at the last check", "1 alert closed so far."),
+            (.init([high]), "1 open alert, high", "It’s in fixture. This project lists it, so it can be updated here."),
+            (.init([transitive]), "1 open alert, high", "It’s in fixture. Another package brings it in and must allow the new version."),
+            (.init([unknown]), "1 open alert, unrated", "It’s in unknown. A fixed version is out."),
+            (.init([unpatched]), "1 open alert, low", "It’s in fixture. No fixed version has been released yet."),
+            (.init([high, peer]), "2 open alerts, all high", "All from one package, fixture. This project lists it, so it can be updated here."),
+            (.init([high, unpatched]), "2 open alerts, 1 high", "All from one package, fixture. The newest fix covers only some of these alerts."),
+            (.init([high, unknown]), "2 open alerts, 1 high", "2 packages affected. Start with fixture."),
+            (.init([unpatched, anotherEcosystem]), "2 open alerts, 1 medium", "2 packages affected. No fixed versions have been released yet.")
+        ]
+        for (overview, title, advice) in cases {
+            TestSupport.check(overview.title == title && overview.advice.leading + (overview.advice.package ?? "")
+                + overview.advice.trailing == advice, "Show the expected title and advice for \(advice)")
+        }
+        TestSupport.check(grouped.closedCount == 1 && grouped.closedLines.first?.outcomes == "1 fixed",
+                          "Keep closed counts separate from the open groups")
+    }
+
+    /// Holds individual reads to exercise refresh state, cancellation and source replacement.
+    /// - Parameters:
+    ///   - root: A disposable repository and preference location.
+    ///   - project: The project whose source can be replaced.
+    ///   - sibling: A separate project in the same root.
+    ///   - list: A successful nonempty response.
+    /// - Returns: Nothing; reports a state transition that loses, mixes, or resurrects alerts.
+    private static func alertKeepingChecks(_ root: URL, project: ProjectRecord, sibling: ProjectRecord,
+                                           list: [DependabotAlert]) async {
+        let started = DispatchSemaphore(value: 0)
+        let release = DispatchSemaphore(value: 0)
+        let replaced = DispatchSemaphore(value: 0)
+        let oldRepository = project.alertRepository
+        let store = ControlStore(storage: WorkspaceStorage(file: root.appendingPathComponent(ControlConstants.stateFile)),
+            preferences: TestSupport.preferences(in: root), readAlerts: { source in
+                if source.repository != oldRepository {
+                    replaced.signal()
+                    return []
+                }
+                started.signal()
+                guard release.wait(timeout: .now() + TestConstants.storeWaitSeconds) == .success else {
+                    throw ControlFailure(message: ControlConstants.alertsUnreachable)
+                }
+                return list
+            })
+        await store.reload(root)
+        let initial = Task { await store.refreshAlerts(for: project) }
+        await awaitAlertRead(started)
+        TestSupport.check(store.alerts[project.id]?.isLoading == true && store.alerts[project.id]?.alerts == nil,
+                          "Start a first check without inventing an empty list")
+        await store.refreshAlerts(for: project)
+        await store.refreshAlerts(for: sibling)
+        TestSupport.check(store.alerts[sibling.id]?.alerts?.isEmpty == true && store.alerts[project.id]?.alerts == nil,
+                          "Check once per project without blocking a sibling")
+        initial.cancel()
+        release.signal()
+        await initial.value
+        let time = store.alerts[project.id]?.checkedAt
+        TestSupport.check(time != nil && store.alerts[project.id]?.alerts?.map(\.id) == list.map(\.id),
+                          "Keep success even when the tab's task was cancelled")
+        let failed = Task { await store.refreshAlerts(for: project) }
+        await awaitAlertRead(started)
+        TestSupport.check(store.alerts[project.id]?.isLoading == true && store.alerts[project.id]?.checkedAt == time
+            && store.alerts[project.id]?.alerts?.count == list.count, "Keep list and time while refreshing")
+        await failed.value
+        TestSupport.check(store.alerts[project.id]?.failure?.message == ControlConstants.alertsUnreachable
+            && store.alerts[project.id]?.checkedAt == time && store.alerts[project.id]?.alerts?.count == list.count,
+                          "Only the failure changes when a refresh fails")
+        let recovered = Task { await store.refreshAlerts(for: project) }
+        await awaitAlertRead(started)
+        TestSupport.check(store.alerts[project.id]?.isLoading == true && store.alerts[project.id]?.failure != nil
+            && store.alerts[project.id]?.checkedAt == time, "Starting a retry preserves the last error and time")
+        release.signal()
+        await recovered.value
+        TestSupport.check(store.alerts[project.id]?.failure == nil && store.alerts[project.id]?.checkedAt != time
+            && store.alerts[project.id]?.alerts?.map(\.id) == list.map(\.id),
+                          "A successful refresh of the same source clears its error and advances the check time")
+        let older = Task { await store.refreshAlerts(for: project) }
+        await awaitAlertRead(started)
+        var replacement = project
+        replacement.alertRepository = GitHubRepository(remote: "https://github.com/example/replacement")
+        await store.refreshAlerts(for: replacement)
+        await awaitAlertRead(replaced)
+        release.signal()
+        await older.value
+        TestSupport.check(store.alerts[project.id]?.source?.repository == replacement.alertRepository
+            && store.alerts[project.id]?.failure == nil && store.alerts[project.id]?.alerts?.isEmpty == true
+            && store.alerts[project.id]?.checkedAt != nil, "Replace the source and ignore a superseded answer")
+        let abandoned = Task { await store.refreshAlerts(for: project) }
+        await awaitAlertRead(started)
+        TestSupport.check(store.alerts[project.id]?.alerts == nil && store.alerts[project.id]?.checkedAt == nil,
+                          "Drop the last list and time before reading another source")
+        await store.reload(root.deletingLastPathComponent().appendingPathComponent(TestConstants.secondRepository))
+        release.signal()
+        await abandoned.value
+        TestSupport.check(store.alerts.isEmpty, "Changing repository folders clears the list and invalidates late answers")
+    }
+
+    /// Waits off the main actor for the injected synchronous reader.
+    /// - Parameter signal: The reader's start signal.
+    /// - Returns: Nothing; fails if the expected reader never starts.
+    private static func awaitAlertRead(_ signal: DispatchSemaphore) async {
+        let started = await withCheckedContinuation { continuation in
+            DispatchQueue.global().async {
+                continuation.resume(returning: signal.wait(timeout: .now() + TestConstants.storeWaitSeconds) == .success)
+            }
+        }
+        TestSupport.check(started, TestConstants.checkReaderStarted)
     }
 
     /// Confirms that store publication preserves the complete activity supplied by the repository reader.

@@ -12,6 +12,7 @@ internal enum ControlTheme {
     internal static let railMuted = Color(red: 0.61, green: 0.64, blue: 0.60)
     internal static let signal = Color(red: 0.79, green: 0.98, blue: 0.39)
     internal static let line = Color.white.opacity(0.12)
+    internal static let coral = Color(red: 1.0, green: 0.62, blue: 0.56)
     internal static let amber = Color(red: 0.97, green: 0.74, blue: 0.40)
     internal static let mint = Color(red: 0.49, green: 0.82, blue: 0.64)
     /// The smoked tint laid over the dark material of every content plane.
@@ -163,5 +164,19 @@ internal struct TabStrip<Tab: Identifiable & Equatable>: View {
         }.scrollIndicators(.hidden).fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 14)
             .glassPlane(radius: 13)
+    }
+}
+
+/// The shared round disclosure indicator. Its parent owns motion and focus.
+internal struct RoundDisclosure: View {
+    internal let expanded: Bool
+
+    internal var body: some View {
+        Image(systemName: ControlConstants.expandedIcon).font(.system(size: 10, weight: .semibold))
+            .rotationEffect(.degrees(expanded ? 180 : 0))
+            .frame(width: 26, height: 26)
+            .background(Color.white.opacity(0.10), in: Circle())
+            .overlay { Circle().stroke(Color.white.opacity(0.12), lineWidth: 1) }
+            .accessibilityHidden(true)
     }
 }

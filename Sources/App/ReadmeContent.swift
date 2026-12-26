@@ -231,12 +231,7 @@ private struct HistoryCard: View {
                 HStack(spacing: 12) {
                     Text(entry.heading).font(.callout.weight(.medium)).multilineTextAlignment(.leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    Image(systemName: ControlConstants.expandedIcon).font(.system(size: 10, weight: .semibold))
-                        .rotationEffect(.degrees(expanded ? 180 : 0))
-                        .frame(width: 26, height: 26)
-                        .background(Color.white.opacity(0.10), in: Circle())
-                        .overlay { Circle().stroke(Color.white.opacity(0.12), lineWidth: 1) }
-                        .accessibilityHidden(true)
+                    RoundDisclosure(expanded: expanded)
                 }.contentShape(Rectangle())
             }.buttonStyle(.plain)
                 .accessibilityValue(open ? ControlConstants.expanded : ControlConstants.collapsed)

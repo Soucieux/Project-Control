@@ -53,6 +53,8 @@ internal struct DependabotAlert: Decodable, Identifiable, Sendable {
         }
         internal let package: Package
         internal let manifestPath: String?
+        internal let relationship: String?
+        internal let versionRequirement: String?
     }
 
     internal struct Advisory: Decodable, Sendable {
@@ -75,17 +77,18 @@ internal struct DependabotAlert: Decodable, Identifiable, Sendable {
     internal let securityVulnerability: AffectedVersion?
     internal var id: Int { number }
 
-    internal var severityLabel: String {
-        let severity = securityVulnerability?.severity ?? securityAdvisory.severity
-        return VulnerabilitySeverity(rawValue: severity)?.label ?? severity.capitalized
+    internal var severity: VulnerabilitySeverity {
+        let word = securityVulnerability?.severity ?? securityAdvisory.severity
+        return VulnerabilitySeverity(rawValue: word) ?? .unrated
     }
 
-    internal var statusLabel: String {
-        switch state {
-        case "dismissed": ControlConstants.alertDismissed
-        case "auto_dismissed": ControlConstants.alertAutoDismissed
-        default: VulnerabilityStatus(rawValue: state)?.label ?? state.capitalized
+    internal var severityLabel: String { severity.label }
+
+    internal var installedVersion: String? {
+        guard let version = dependency.versionRequirement?.trimmingCharacters(in: .whitespaces), !version.isEmpty else {
+            return nil
         }
+        return version.hasPrefix("=") ? version.dropFirst().trimmingCharacters(in: .whitespaces) : version
     }
 }
 
@@ -96,9 +99,8 @@ internal enum DependabotAlerts {
     /// - Returns: A complete project alert list, or throws a user-safe error when unavailable.
     internal static func load(_ source: DependabotSource) throws -> [DependabotAlert] {
         guard let executable = ControlConstants.gitHubCLIPaths.first(where: FileManager.default.isExecutableFile(atPath:)) else {
-            throw ControlFailure(message: ControlConstants.alertsCLIUnavailable)
+            throw ControlFailure(message: ControlConstants.alertsCLIUnavailable, recovery: ControlConstants.alertsCLIRecovery)
         }
-        let unavailable = ControlFailure(message: ControlConstants.alertsUnavailable)
         let process = Process()
         let pipe = Pipe()
         process.executableURL = URL(fileURLWithPath: executable)
@@ -114,9 +116,10 @@ internal enum DependabotAlerts {
         process.standardInput = FileHandle.nullDevice
         process.standardOutput = pipe
         process.standardError = FileHandle.nullDevice
-        do { try process.run() } catch { throw unavailable }
+        do { try process.run() } catch { throw failure(status: 1, answer: Data(), timedOut: false) }
         let timeout = DispatchWorkItem { if process.isRunning { process.terminate() } }
-        DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + ControlConstants.alertFetchTimeout, execute: timeout)
+        let deadline = DispatchTime.now() + ControlConstants.alertFetchTimeout
+        DispatchQueue.global(qos: .utility).asyncAfter(deadline: deadline, execute: timeout)
         defer {
             timeout.cancel()
             if process.isRunning { process.terminate() }
@@ -126,12 +129,74 @@ internal enum DependabotAlerts {
         do {
             while let chunk = try pipe.fileHandleForReading.read(upToCount: 64 * 1024), !chunk.isEmpty {
                 data.append(chunk)
-                guard data.count <= ControlConstants.alertResponseLimit else { throw unavailable }
+                if data.count > ControlConstants.alertResponseLimit { throw unreadable }
             }
-        } catch { throw unavailable }
+        } catch { throw unreadable }
         process.waitUntilExit()
-        guard process.terminationStatus == 0 else { throw unavailable }
-        do { return try decode(data, for: source) } catch { throw unavailable }
+        return try response(status: process.terminationStatus, answer: data,
+                            timedOut: DispatchTime.now() >= deadline, source: source)
+    }
+
+    private static let unreadable = ControlFailure(message: ControlConstants.alertsUnreadable,
+                                                    recovery: ControlConstants.alertsUnreadableRecovery)
+
+    /// Adopts a result only when the entire request succeeded within its limits.
+    /// - Parameters:
+    ///   - status: Process exit code.
+    ///   - answer: The captured standard output.
+    ///   - timedOut: Whether the process reached its deadline.
+    ///   - source: The repository and manifest scope.
+    /// - Returns: The complete list, or throws the corresponding user-facing failure.
+    internal static func response(status: Int32, answer: Data, timedOut: Bool,
+                                  source: DependabotSource) throws -> [DependabotAlert] {
+        if timedOut || status != 0 { throw failure(status: status, answer: answer, timedOut: timedOut) }
+        guard answer.count <= ControlConstants.alertResponseLimit else { throw unreadable }
+        do { return try decode(answer, for: source) } catch { throw unreadable }
+    }
+
+    private struct APIError {
+        internal let status: String
+        internal let message: String?
+    }
+
+    /// Classifies CLI and HTTP failures without adopting any successful pages in the answer.
+    /// - Parameters:
+    ///   - status: Process exit code.
+    ///   - answer: Slurped JSON from standard output.
+    ///   - timedOut: Whether the process reached its deadline.
+    /// - Returns: The first applicable user-facing failure.
+    internal static func failure(status: Int32, answer: Data, timedOut: Bool) -> ControlFailure {
+        if timedOut {
+            return ControlFailure(message: ControlConstants.alertsTimeout,
+                recovery: String(format: ControlConstants.alertsTimeoutRecovery, Int(ControlConstants.alertFetchTimeout)))
+        }
+        let objects = (try? JSONSerialization.jsonObject(with: answer)) as? [Any]
+        let details = objects?.reversed().compactMap { object -> APIError? in
+            guard let fields = object as? [String: Any], let status = fields["status"] as? String else { return nil }
+            return APIError(status: status, message: fields["message"] as? String)
+        }.first
+        let http = details?.status
+        let message = details?.message?.lowercased() ?? ""
+        if status == 4 || http == "401" {
+            return ControlFailure(message: ControlConstants.alertsSignedOut,
+                recovery: ControlConstants.alertsSignedOutRecovery, command: ControlConstants.alertsSignInCommand)
+        }
+        if (http == "403" || http == "429") && message.contains("rate limit") {
+            return ControlFailure(message: ControlConstants.alertsLimit, recovery: ControlConstants.alertsLimitRecovery)
+        }
+        switch http {
+        case "403":
+            if message.contains("disabled") {
+                return ControlFailure(message: ControlConstants.alertsDisabled, recovery: ControlConstants.alertsDisabledRecovery)
+            }
+            return ControlFailure(message: ControlConstants.alertsNoAccess, recovery: ControlConstants.alertsNoAccessRecovery)
+        case "404":
+            return ControlFailure(message: ControlConstants.alertsNotFound, recovery: ControlConstants.alertsNotFoundRecovery)
+        case nil:
+            return ControlFailure(message: ControlConstants.alertsUnreachable, recovery: ControlConstants.alertsUnreachableRecovery)
+        default:
+            return ControlFailure(message: ControlConstants.alertsUnavailable, recovery: ControlConstants.alertsUnavailableRecovery)
+        }
     }
 
     /// Adopts only complete GitHub page arrays and keeps alerts belonging to the chosen project.

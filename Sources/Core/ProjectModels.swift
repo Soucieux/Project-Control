@@ -310,5 +310,19 @@ internal struct WorkspaceState: Codable {
 /// User-facing failures that do not expose source contents.
 internal struct ControlFailure: LocalizedError {
     internal let message: String
+    internal let recovery: String?
+    internal let command: String?
     internal var errorDescription: String? { message }
+
+    /// Describes a failure without exposing the underlying input or process output.
+    /// - Parameters:
+    ///   - message: The user-facing failure title.
+    ///   - recovery: An optional next step.
+    ///   - command: An optional command the user may copy.
+    /// - Returns: The user-safe failure.
+    internal init(message: String, recovery: String? = nil, command: String? = nil) {
+        self.message = message
+        self.recovery = recovery
+        self.command = command
+    }
 }

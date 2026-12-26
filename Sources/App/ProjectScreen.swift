@@ -30,7 +30,7 @@ internal struct ProjectScreen: View {
                     case .workflows: workflows
                     case .notes: workNotes
                     case .vulnerabilities:
-                        VulnerabilitiesView(project: project, root: store.snapshot?.root)
+                        VulnerabilitiesView(store: store, project: project)
                     case .history: HistoryList(entries: project.changelog.isEmpty ? project.history : project.changelog,
                         strip: project.strip)
                     }

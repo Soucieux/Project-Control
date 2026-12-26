@@ -2,6 +2,29 @@
 
 Every change to Project Control, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v5-6-build-56"></a>
+
+## v5.6 / build 56 — 2026-12-25
+
+- **Vulnerabilities:** The Vulnerabilities table shows open alerts by package, severity and fix route. It keeps the last successful list when a refresh fails.
+
+### Changed
+
+- **Open alerts:** Group by package, ecosystem and manifest. Show severity counts, installed and fixed versions, and the route GitHub reports. Open a row for alert details or open the separate closed-alert history.
+- **Refresh:** Keep the last successful list and check time per project in memory. Show a specific recovery step if GitHub cannot supply a fresh list.
+
+### Checked
+
+- Passed 536 core, 111 store, 53 notes and 12 version checks.
+- Compared all 15 native fixture states at 1120 × 620 content points.
+- Reproduced the signed-out and unreachable messages in scratch copies of the app. Independently matched GitHub CLI counts for both projects against the delivered tab.
+- The native rail and history suite was skipped because it requires Screen Recording. The initial run stopped at window capture.
+- Accessibility Inspector displayed an empty results pane on states 01, 02 and 10, without a completed audit result.
+
+### Delivered
+
+- Signed v5.6 build 56 passed strict signature verification and opened from the project-root app. Opened the Vulnerabilities tab on both projects.
+
 <a id="v5-5-build-55"></a>
 
 ## v5.5 / build 55 — 2026-12-25
@@ -26,6 +49,7 @@ Every change to Project Control, newest first, in one shape: the summary from th
 ### Delivered
 
 - Signed v5.5 build 55 passed strict signature verification and was promoted to `Project Control.app` at the project root.
+- Pushed to the main repository on 2026-12-25 as `1e9927f9`, and published to the public repository the same day, tagged `v5.5`.
 
 <a id="v5-4-build-54"></a>
 
