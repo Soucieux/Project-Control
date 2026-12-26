@@ -53,6 +53,7 @@ private enum InterfaceRun {
         defer { screen.window.close() }
         await pause(TestConstants.settleMilliseconds)
         await railChecks(screen)
+        await repositoryRowChecks(screen, store: store)
         await historyChecks(screen)
     }
 
@@ -132,6 +133,41 @@ private enum InterfaceRun {
         TestSupport.check(!screen.railExpanded(), TestConstants.checkRailDoubleCollapsed)
         await screen.clicks(toggle, count: 1)
         TestSupport.check(screen.railExpanded(), TestConstants.checkRailExpand)
+    }
+
+    /// Checks both icon states and each part of the repository selection block from a project screen.
+    /// - Parameters:
+    ///   - screen: The test window.
+    ///   - store: The selection used by the rendered window.
+    /// - Returns: Nothing; reports the click targets that did not perform their assigned action.
+    private static func repositoryRowChecks(_ screen: InterfaceWindow, store: ControlStore) async {
+        guard let snapshot = store.snapshot, let project = snapshot.projects.first else {
+            TestSupport.fail(TestConstants.checkInterfaceRepository)
+        }
+        store.selection = project.id
+        await InterfaceRun.pause(TestConstants.quickClickMilliseconds)
+        await screen.clicks(TestConstants.railTogglePoint, count: 1)
+        TestSupport.check(!screen.railExpanded() && store.selection == project.id,
+                          "The open rail icon only collapses the sidebar")
+        await screen.clicks(TestConstants.railTogglePoint, count: 1)
+        TestSupport.check(screen.railExpanded() && store.selection == project.id,
+                          "The closed rail icon only expands the sidebar")
+
+        let targets = [
+            ("name", TestConstants.repositoryNamePoint), ("count", TestConstants.repositoryCountPoint),
+            ("summary", TestConstants.repositorySummaryPoint), ("inter-line gap", TestConstants.repositoryGapPoint),
+            ("right edge", TestConstants.repositoryRightEdgePoint)
+        ]
+        var failures: [String] = []
+        for (label, point) in targets {
+            store.selection = project.id
+            await InterfaceRun.pause(TestConstants.quickClickMilliseconds)
+            await screen.clicks(point, count: 1)
+            let expanded = screen.railExpanded()
+            if !expanded || store.selection != snapshot.root.path { failures.append(label) }
+            if !expanded { await screen.clicks(TestConstants.railTogglePoint, count: 1) }
+        }
+        TestSupport.check(failures.isEmpty, "Repository block clicks that failed: \(failures.joined(separator: ", "))")
     }
 
     /// Opens the repository history, finds the strip and the first card below it, and asks the card to open and

@@ -6,6 +6,7 @@ Every change to Project Control, newest first, in one shape: the summary from th
 
 ## v5.7 / build 57 — 2026-12-26
 
+- **Sidebar:** The repository icon toggles the sidebar. The full name and summary block opens the repository screen.
 - **Repository alerts:** Vulnerabilities shows the checkout's complete alert list.
 - **Project links:** Project cards and alerts use the same GitHub repository.
 
@@ -19,10 +20,14 @@ Every change to Project Control, newest first, in one shape: the summary from th
 - **Alert scope:** The registered public repository takes precedence. Projects that use the checkout's GitHub remote show only alerts for manifests inside their own folders.
 - **Alert copy:** Fix and recovery messages work in both the repository and project tabs.
 
+### Fixed
+
+- **Sidebar actions:** The repository name, count, summary and space between and beside them share a click target. The icon has its own VoiceOver label and tooltip in both sidebar states.
+
 ### Checked
 
-- On v5.6, the store regression failed to load the repository-wide list after both project source checks passed.
-- Passed 536 core, 122 store, 56 notes and 12 version checks.
+- On v5.6, the name, count, gap and right-edge clicks failed the new sidebar regression. The store regression failed to load the repository-wide list after both project source checks passed.
+- Passed 536 core, 122 store, 56 notes, 12 version and 40 native interface checks.
 - Matched GitHub CLI open counts for the checkout (6), standalone project (6) and folder-scoped project (0).
 - Clicked the Prospect Copilot card, alert list and numbered alert links. All three targeted its public repository.
 - Inspected nine native window captures with isolated storage and invented notes. Text samples measured at least 5.24:1, including captures with Finder in front.

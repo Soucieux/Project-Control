@@ -64,6 +64,7 @@ internal struct ControlWindow: View {
         VStack(spacing: 0) {
             if let snapshot = store.snapshot {
                 repositoryRow(snapshot).padding(.top, 10)
+                    .padding(.trailing, -ControlTheme.railTrailingInset)
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(spacing: 8) {
                         ForEach(Array(snapshot.categories.enumerated()), id: \.element.id) { index, category in
@@ -97,9 +98,9 @@ internal struct ControlWindow: View {
             }
             brandFooter(store.snapshot)
         }
-        .frame(width: ControlTheme.expandedRailWidth - ControlTheme.railLeadingInset - 18)
+        .frame(width: ControlTheme.expandedRailWidth - ControlTheme.railLeadingInset - ControlTheme.railTrailingInset)
         .padding(.leading, ControlTheme.railLeadingInset)
-        .padding(.trailing, 18)
+        .padding(.trailing, ControlTheme.railTrailingInset)
         .padding(.bottom, 18).padding(.top, 34)
         .frame(width: sidebarExpanded ? ControlTheme.expandedRailWidth : ControlTheme.collapsedRailWidth,
             alignment: .leading)
@@ -211,9 +212,7 @@ internal struct ControlWindow: View {
             .padding(.horizontal, 18).padding(.top, 12)
     }
 
-    /// Pins the repository parent above the scrolling projects. Its icon and name collapse or expand the
-    /// rail, the name row ends in the number of listed projects, and the summary line beneath the name
-    /// opens the repository's own screen.
+    /// Pins the repository parent above the scrolling projects, with separate toggle and navigation buttons.
     /// - Parameter snapshot: Current repository identity.
     /// - Returns: The repository row, or its icon alone in rail mode.
     private func repositoryRow(_ snapshot: RepositorySnapshot) -> some View {
@@ -224,30 +223,24 @@ internal struct ControlWindow: View {
             Button(action: toggleRail) {
                 railIcon(ControlConstants.repositoryIcon, selected: selected).contentShape(Rectangle())
             }.buttonStyle(.plain).help(toggle).accessibilityLabel(toggle)
-                // Expanded, the name below carries the same action for assistive technologies.
-                .accessibilityHidden(showsLabels)
             if showsLabels {
-                VStack(alignment: .leading, spacing: 3) {
-                    Button(action: toggleRail) {
-                        // The total of every listed project, styled like each category's count below it.
+                Button { store.selection = snapshot.root.path } label: {
+                    VStack(alignment: .leading, spacing: 3) {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(snapshot.root.lastPathComponent).font(.system(size: 13, weight: .semibold)).lineLimit(2)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             Text(snapshot.projects.count.formatted()).font(.caption2.monospaced())
                                 .foregroundStyle(ControlTheme.railMuted)
-                                .help(countLabel)
-                        }.contentShape(Rectangle())
-                    }.buttonStyle(.plain).help(toggle)
-                        .accessibilityLabel(snapshot.root.lastPathComponent).accessibilityValue(countLabel)
-                        .accessibilityHint(toggle)
-                    Button { store.selection = snapshot.root.path } label: {
+                        }
                         Text(ControlConstants.repositorySummary).font(.caption2)
                             .foregroundStyle(selected ? ControlTheme.railInk : ControlTheme.railMuted)
-                            .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-                    }.buttonStyle(.plain).help(ControlConstants.openRepositoryScreen)
-                        .accessibilityLabel(ControlConstants.openRepositoryScreen)
-                        .accessibilityAddTraits(selected ? .isSelected : [])
-                }.transition(.opacity)
+                    }.padding(.trailing, ControlTheme.railTrailingInset).contentShape(Rectangle())
+                }.buttonStyle(.plain).help(ControlConstants.openRepositoryScreen)
+                    .accessibilityLabel(String(format: ControlConstants.openNamedRepositoryScreen,
+                        snapshot.root.lastPathComponent))
+                    .accessibilityValue(countLabel)
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                    .transition(.opacity)
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
     }

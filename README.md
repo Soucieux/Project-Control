@@ -44,8 +44,8 @@ open "Project Control.app"
 
 - **Project views:** Overview, Architecture, Models, and Workflows read the local README. Project history reads the local changelog, including any commit IDs from the private checkout.
 - **Rail:**
-  - Click the repository's name or its icon at the top of the rail to collapse the rail to icons, and the icon again to expand it.
-  - The grey line under the name opens the repository's overview, vulnerabilities, history and commit activity, and the number after the name is how many projects the repository holds.
+  - Click the first icon to collapse or expand the sidebar.
+  - Click the name, project count, summary or space within their block to open the repository screen. Its tabs are Overview, Vulnerabilities, Repository history and Commit activity.
 - **Collapsed rail:** A category icon lists that category's projects beside it; choosing one opens it and keeps the rail collapsed.
 - **Notes:** Use **Add note** or `Command-N` while Work notes is visible; save nonblank text with `Command-Return`, or cancel with Escape.
   - Notes accept up to 4,000 characters; saved notes can be edited or deleted.
@@ -470,7 +470,7 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
-| v5.7 / build 57 | 2026-12-26 | <ul><li><strong>Repository alerts:</strong> Vulnerabilities shows the checkout's complete alert list.</li><li><strong>Project links:</strong> Project cards and alerts use the same GitHub repository.</li></ul> | [Full record](CHANGELOG.md#v5-7-build-57) |
+| v5.7 / build 57 | 2026-12-26 | <ul><li><strong>Sidebar:</strong> The repository icon toggles the sidebar. The full name and summary block opens the repository screen.</li><li><strong>Repository alerts:</strong> Vulnerabilities shows the checkout's complete alert list.</li><li><strong>Project links:</strong> Project cards and alerts use the same GitHub repository.</li></ul> | [Full record](CHANGELOG.md#v5-7-build-57) |
 | v5.6 / build 56 | 2026-12-25 | <ul><li><strong>Vulnerabilities:</strong> The Vulnerabilities table shows open alerts by package, severity and fix route. It keeps the last successful list when a refresh fails.</li><li><strong>Readability:</strong> Every text sits on a darker card, so all of it is easy to read.</li><li><strong>Project card:</strong> A larger project icon sits beside the name, on the same card as the tags and actions.</li></ul> | [Full record](CHANGELOG.md#v5-6-build-56) |
 | v5.5 / build 55 | 2026-12-25 | <ul><li><strong>Vulnerabilities:</strong> Every project has a Dependabot tab that prefers its public repository and scopes shared repository alerts to the project folder.</li></ul> | [Full record](CHANGELOG.md#v5-5-build-55) |
 | v5.4 / build 54 | 2026-12-14 | <ul><li><strong>Tagline:</strong> The one-sentence quoted tagline under a README's title is now the project's introduction and opens its Overview, before the Capabilities map, now that every README opens with one in place of an Overview section.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the live register checks; built and signed, not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-4-build-54) |
