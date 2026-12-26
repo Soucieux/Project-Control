@@ -7,23 +7,38 @@ Every change to Project Control, newest first, in one shape: the summary from th
 ## v5.6 / build 56 — 2026-12-25
 
 - **Vulnerabilities:** The Vulnerabilities table shows open alerts by package, severity and fix route. It keeps the last successful list when a refresh fails.
+- **Readability:** Every text sits on a darker card, so all of it is easy to read.
+- **Project card:** A larger project icon sits beside the name, on the same card as the tags and actions.
 
 ### Changed
 
 - **Open alerts:** Group by package, ecosystem and manifest. Show severity counts, installed and fixed versions, and the route GitHub reports. Open a row for alert details or open the separate closed-alert history.
 - **Refresh:** Keep the last successful list and check time per project in memory. Show a specific recovery step if GitHub cannot supply a fresh list.
+- **Glass:** The darker shared tint improves text contrast over the sky and clouds on every screen.
+- **History strip:** A visible outline defines each shaded square against the darker card.
+- **Project card:** The 112-point folder icon sits beside the name and release. The tags wrap beside the actions, above the status columns.
+- **Repository card:** The repository name and project count sit together on a leading-aligned card.
+- **Headings:** README and workflow headings open the cards and tables they introduce. Wide tables scroll without moving their heading.
+- **Warnings:** Project and repository warnings sit on dark glass. The first-run message has a card of its own.
+- **Buttons:** Bordered labels use light ink. Enabled buttons keep their appearance in unfocused windows, and Read README dims when the file is missing.
+- **Pop-ups:** The commit breakdown has a solid dark background, and the category pop-up uses stronger label contrast.
 
 ### Checked
 
-- Passed 536 core, 111 store, 53 notes and 12 version checks.
-- Compared all 15 native fixture states at 1120 × 620 content points.
+- Passed 536 core, 111 store, 56 notes and 12 version checks.
+- Compared all 15 native fixture states at 1120 × 620 content points. Rechecked the darker glass in eight Vulnerabilities captures and eight repository and project captures. Required contrast samples measured 4.99:1 or higher.
+- Checked the project and repository cards, headings, warnings, note editor and pop-ups in the native window. Open folder measured at least 13.20:1 when unfocused.
+- The unfocused samples reached at least 5.33:1, including 7.17:1 for Cancel over the cloud. Disabled Read README was visibly dimmer.
+- Inspected the commit activity grid and an open history card. The squares remained distinct, and the shared glass continued to show the sky and clouds.
 - Reproduced the signed-out and unreachable messages in scratch copies of the app. Independently matched GitHub CLI counts for both projects against the delivered tab.
-- The native rail and history suite was skipped because it requires Screen Recording. The initial run stopped at window capture.
+- The native rail and history suite was skipped in the later rounds because it requires Screen Recording. The initial run stopped at window capture.
 - Accessibility Inspector displayed an empty results pane on states 01, 02 and 10, without a completed audit result.
 
 ### Delivered
 
 - Signed v5.6 build 56 passed strict signature verification and opened from the project-root app. Opened the Vulnerabilities tab on both projects.
+- Rebuilt the signed v5.6 app with the darker glass. Opened Vulnerabilities, Commit activity and Project history in the rebuilt app.
+- Rebuilt and signed the project-root v5.6 build 56 app with the project card and contrast changes. Opened Local Assistant’s project card and Architecture tab.
 
 <a id="v5-5-build-55"></a>
 

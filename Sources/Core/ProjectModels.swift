@@ -36,6 +36,29 @@ internal struct ReadmeBlock: Identifiable {
         }
         return groups
     }
+
+    /// Gives every heading a card to open: the prose group or table that follows it.
+    /// - Parameter blocks: Display blocks in their original README order.
+    /// - Returns: Cards in source order; headings with nothing after them share one last card.
+    internal static func contentCards(_ blocks: [ReadmeBlock]) -> [ReadmeCard] {
+        var cards: [ReadmeCard] = []
+        var headings: [ReadmeBlock] = []
+        for group in contentGroups(blocks) {
+            if group.first?.kind == .heading { headings += group }
+            else {
+                cards.append(ReadmeCard(headings: headings, content: group))
+                headings = []
+            }
+        }
+        if !headings.isEmpty { cards.append(ReadmeCard(headings: headings, content: [])) }
+        return cards
+    }
+}
+
+/// One card of a README tab: the source headings that open it, then one prose group or one table.
+internal struct ReadmeCard {
+    internal let headings: [ReadmeBlock]
+    internal let content: [ReadmeBlock]
 }
 
 /// Source column headings and data rows, kept separate from Markdown delimiters.

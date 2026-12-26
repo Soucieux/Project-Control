@@ -12,13 +12,18 @@ internal struct ProjectScreen: View {
 
     internal var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            hero
             card
-            if project.isStale || store.syncFailure != nil {
-                Text(ControlConstants.staleContent).font(.callout).foregroundStyle(ControlTheme.amber)
-            }
-            if let warning = project.sourceWarning {
-                Text(warning).font(.caption).foregroundStyle(ControlTheme.amber)
+            if project.isStale || store.syncFailure != nil || project.sourceWarning != nil {
+                ContentSurface(contentPadding: 14) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        if project.isStale || store.syncFailure != nil {
+                            Text(ControlConstants.staleContent).font(.callout).foregroundStyle(ControlTheme.amber)
+                        }
+                        if let warning = project.sourceWarning {
+                            Text(warning).font(.caption).foregroundStyle(ControlTheme.amber)
+                        }
+                    }
+                }
             }
             VStack(alignment: .leading, spacing: ControlTheme.tabContentGap) {
                 TabStrip(tabs: ProjectTab.allCases, label: \.label, selection: $tab)
@@ -65,26 +70,31 @@ internal struct ProjectScreen: View {
         }
     }
 
-    /// The project's identity on the sky itself, centered above the column: its icon, its name, and the
-    /// release with the documented technical scope beneath.
-    private var hero: some View {
+    /// The card's opening row: the folder's icon, then the project's name, its release with the documented
+    /// technical scope, and the tags beside the actions.
+    /// - Parameter target: Launch target already resolved for this view update.
+    /// - Returns: The same row for every project, whatever the length of its name or the number of its tags.
+    private func header(target: URL?) -> some View {
         let release = project.version ?? (project.usesDatedHistory ? ControlConstants.datedHistory
             : ControlConstants.releaseUnknown)
-        return VStack(spacing: 10) {
-            ProjectIcon(project: project, size: 52)
-            Text(project.name).font(.system(size: 38, weight: .light)).tracking(-1)
-                .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-            Text(release + (project.classification.technicalScope.map { ControlConstants.joined + $0 }
-                ?? ControlConstants.empty))
-                .font(.callout.monospaced()).foregroundStyle(ControlTheme.muted)
-        }.multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.bottom, 4)
+        return HStack(alignment: .center, spacing: 20) {
+            ProjectIcon(project: project, size: 112)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(project.name).font(.system(size: 36, weight: .light)).tracking(-1)
+                    .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                Text(release + (project.classification.technicalScope.map { ControlConstants.joined + $0 }
+                    ?? ControlConstants.empty))
+                    .font(.callout.monospaced()).foregroundStyle(ControlTheme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                tagsAndActions(target: target).padding(.top, 12)
+            }.frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 
-    /// Keeps one header layout whatever the tag count: the tags wrap on the leading side and the actions
-    /// hold the trailing side, so the buttons never move.
+    /// Lets the tags wrap on the leading side while the actions hold the trailing side, so the buttons never move.
     /// - Parameter target: Launch target already resolved for this view update.
-    /// - Returns: The card's tag and action row.
-    private func header(target: URL?) -> some View {
+    /// - Returns: The tag and action row beside the icon.
+    private func tagsAndActions(target: URL?) -> some View {
         HStack(alignment: .center, spacing: 16) {
             TechnologyTagLayout {
                 ForEach(project.classification.technologies, id: \.self) { technology in
@@ -102,8 +112,9 @@ internal struct ProjectScreen: View {
     @ViewBuilder private func actionControls(target: URL?) -> some View {
         Button { store.open(project.folder) } label: { Label(ControlConstants.folder, systemImage: ControlConstants.folderIcon) }
             .buttonStyle(.borderedProminent).foregroundStyle(ControlTheme.background).disabled(!project.folderAvailable)
-        Button { store.open(project.readme) } label: { Label(ControlConstants.read, systemImage: ControlConstants.readIcon) }
-            .disabled(!project.readmeAvailable)
+        Button { store.open(project.readme) } label: {
+            Label(ControlConstants.read, systemImage: ControlConstants.readIcon).foregroundStyle(ControlTheme.ink)
+        }.disabled(!project.readmeAvailable).opacity(project.readmeAvailable ? 1 : 0.5)
         launchControls(target: target)
     }
 
@@ -119,14 +130,17 @@ internal struct ProjectScreen: View {
                     }
                 }
             } label: { Label(ControlConstants.launch, systemImage: ControlConstants.playIcon) }
+                .tint(ControlTheme.ink)
         } else {
-            Button { store.launch(project) } label: { Label(ControlConstants.launch, systemImage: ControlConstants.playIcon) }
+            Button { store.launch(project) } label: {
+                Label(ControlConstants.launch, systemImage: ControlConstants.playIcon).foregroundStyle(ControlTheme.ink)
+            }
         }
         if store.state.applications[project.id] != nil {
             Menu {
                 Button(ControlConstants.clearApp) { store.clearApplication(for: project.id) }
             } label: { Image(systemName: ControlConstants.menuIcon) }.frame(width: 32)
-                .help(ControlConstants.clearApp).disabled(!store.storageReady)
+                .tint(ControlTheme.ink).help(ControlConstants.clearApp).disabled(!store.storageReady)
         }
     }
 
@@ -136,10 +150,7 @@ internal struct ProjectScreen: View {
                 ContentSurface { Text(ControlConstants.noWorkflow).font(.callout).foregroundStyle(ControlTheme.muted) }
             } else {
                 ForEach(project.workflows) { route in
-                    VStack(alignment: .leading, spacing: 14) {
-                        Text(route.label).font(.headline).textSelection(.enabled)
-                        WorkflowDiagram(route: route)
-                    }
+                    WorkflowDiagram(route: route)
                 }
                 ContentSurface { Text(ControlConstants.workflowLegend).font(.caption).foregroundStyle(ControlTheme.muted) }
             }
@@ -177,7 +188,7 @@ internal struct ProjectScreen: View {
                             Button(ControlConstants.edit) { editedNote = note }
                             Button(ControlConstants.delete, role: .destructive) { deletion = note }
                         } label: { Image(systemName: ControlConstants.menuIcon) }
-                            .frame(width: 32).disabled(!store.storageReady || editedNote != nil)
+                            .frame(width: 32).tint(ControlTheme.ink).disabled(!store.storageReady || editedNote != nil)
                     }
                 }
                 if !store.storageReady { Text(ControlConstants.notesLocked).foregroundStyle(ControlTheme.amber).font(.callout) }
@@ -273,7 +284,9 @@ private struct NoteEditor: View {
             if failed { Text(ControlConstants.saveFailure).font(.callout).foregroundStyle(ControlTheme.amber) }
             HStack {
                 Spacer(minLength: 0)
-                Button(ControlConstants.cancel, action: onClose).keyboardShortcut(.cancelAction)
+                Button(action: onClose) {
+                    Text(ControlConstants.cancel).foregroundStyle(ControlTheme.ink)
+                }.keyboardShortcut(.cancelAction)
                 Button(ControlConstants.save) {
                     if onSave(note) { onClose() } else { failed = true }
                 }.keyboardShortcut(.return, modifiers: .command).disabled(!note.isValid)

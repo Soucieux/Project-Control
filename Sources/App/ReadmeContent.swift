@@ -9,47 +9,58 @@ internal struct ReadmeContent: View {
             if blocks.isEmpty {
                 ContentSurface { Text(empty).font(.callout).foregroundStyle(ControlTheme.muted) }
             }
-            ForEach(Array(ReadmeBlock.contentGroups(blocks).enumerated()), id: \.offset) { _, group in
-                if group.first?.kind == .paragraph || group.first?.kind == .bullet {
+            ForEach(Array(ReadmeBlock.contentCards(blocks).enumerated()), id: \.offset) { _, card in
+                if let table = card.content.first?.table {
+                    ReadmeTableView(headings: card.headings, table: table)
+                } else {
                     ContentSurface {
                         VStack(alignment: .leading, spacing: 16) {
-                            ForEach(group) { block in blockContent(block) }
+                            ForEach(card.headings) { ReadmeHeading(text: $0.text) }
+                            ForEach(card.content) { block in proseContent(block) }
                         }
                     }
-                } else {
-                    ForEach(group) { block in blockContent(block) }
                 }
             }
         }.textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// Renders one source block while its enclosing group owns prose backgrounds.
-    /// - Parameter block: Heading, prose, bullet, or table from the README parser.
-    /// - Returns: Selectable content with the existing typography and table layout.
-    @ViewBuilder private func blockContent(_ block: ReadmeBlock) -> some View {
-        switch block.kind {
-        case .heading:
-            Text(block.text).font(.headline).padding(.top, 8).accessibilityAddTraits(.isHeader)
-        case .paragraph:
-            Text(block.text).font(.system(size: 14)).lineSpacing(5).foregroundStyle(ControlTheme.muted)
-        case .bullet:
-            HStack(alignment: .top, spacing: 12) {
+    /// Renders one line of prose; its card owns the background, the headings and any table.
+    /// - Parameter block: Paragraph or bullet from the README parser.
+    /// - Returns: Selectable prose, with a mark before a bullet.
+    private func proseContent(_ block: ReadmeBlock) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            if block.kind == .bullet {
                 Circle().fill(ControlTheme.signal).frame(width: 4, height: 4).padding(.top, 8).accessibilityHidden(true)
-                Text(block.text).font(.system(size: 14)).lineSpacing(5).foregroundStyle(ControlTheme.muted)
             }
-        case .table:
-            if let table = block.table { ReadmeTableView(table: table) }
+            Text(block.text).font(.system(size: 14)).lineSpacing(5).foregroundStyle(ControlTheme.muted)
         }
+    }
+}
+
+/// A source heading, written inside the card it opens.
+private struct ReadmeHeading: View {
+    internal let text: String
+
+    internal var body: some View {
+        Text(text).font(.headline).foregroundStyle(ControlTheme.ink)
+            .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
     }
 }
 
 /// Content-height native table cells; wider tables scroll without clipping their columns.
 private struct ReadmeTableView: View {
+    internal let headings: [ReadmeBlock]
     internal let table: ReadmeTable
     private var columns: Int { max(table.headers.count, table.rows.map(\.count).max() ?? 0) }
 
     internal var body: some View {
-        Group {
+        VStack(alignment: .leading, spacing: 0) {
+            if !headings.isEmpty {
+                // Above the scroll, so a wide table never carries its heading out of view.
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(headings) { ReadmeHeading(text: $0.text) }
+                }.padding(.horizontal, 12).padding(.top, 14).padding(.bottom, 10)
+            }
             if columns > 2 {
                 ScrollView(.horizontal) { grid(width: 240) }.fixedSize(horizontal: false, vertical: true)
             } else { grid(width: nil) }
@@ -193,7 +204,9 @@ private struct HistoryStripView: View {
             Text(period.label).font(.system(size: 11)).foregroundStyle(ControlTheme.muted)
             ZStack {
                 if let level {
-                    RoundedRectangle(cornerRadius: 5, style: .continuous).fill(ControlTheme.historyLevels[level])
+                    let shape = RoundedRectangle(cornerRadius: 5, style: .continuous)
+                    shape.fill(ControlTheme.historyLevels[level])
+                        .overlay { shape.strokeBorder(Color.white.opacity(0.26), lineWidth: 1) }
                     Text(String(period.entries)).font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(level >= 3 ? ControlTheme.ink : ControlTheme.sceneInk)
                 } else {

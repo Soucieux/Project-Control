@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Native, content-sized nodes with connectors anchored to their actual bounds.
+/// One route's name over its native, content-sized nodes, with connectors anchored to their actual bounds.
 internal struct WorkflowDiagram: View {
     internal let route: WorkflowRoute
     private var layers: [Int] { Array(Set(route.nodes.map(\.layer))).sorted() }
@@ -12,15 +12,18 @@ internal struct WorkflowDiagram: View {
     }
 
     internal var body: some View {
-        ViewThatFits(in: .horizontal) {
-            graph.fixedSize(horizontal: true, vertical: false)
+        VStack(alignment: .leading, spacing: 0) {
+            Text(route.label).font(.headline).textSelection(.enabled).accessibilityAddTraits(.isHeader)
+                .padding(.horizontal, 20).padding(.top, 16)
+            ViewThatFits(in: .horizontal) {
+                graph.fixedSize(horizontal: true, vertical: false)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                ScrollView(.horizontal) { graph }.scrollIndicators(.hidden)
+            }.fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .center)
-            ScrollView(.horizontal) { graph }.scrollIndicators(.hidden)
-        }.fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .center)
-            .glassPlane()
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(route.label).accessibilityValue(accessibleConnections)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(route.label).accessibilityValue(accessibleConnections)
+        }.glassPlane()
     }
 
     private var graph: some View {

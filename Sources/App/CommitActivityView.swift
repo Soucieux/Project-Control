@@ -264,6 +264,7 @@ internal struct CommitActivityView: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(16).frame(minWidth: 280)
+        .background { ControlTheme.glassSolid.ignoresSafeArea() }
     }
 
     /// Resolves a Git path-mapping identity to its current README-registered project.

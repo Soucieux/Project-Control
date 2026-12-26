@@ -120,7 +120,9 @@ internal struct ControlWindow: View {
             }
         }
         // Light text and dark system controls, to suit the smoked glass.
+        // The system otherwise drops the fill behind dark labels in an unfocused window.
         .environment(\.colorScheme, .dark)
+        .environment(\.controlActiveState, .key)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
             if reduceTransparency {
@@ -189,7 +191,8 @@ internal struct ControlWindow: View {
             Button(ControlConstants.chooseRepository) { store.chooseRepository() }
                 .buttonStyle(.borderedProminent).controlSize(.large).foregroundStyle(ControlTheme.background)
             if store.loading { ProgressView().controlSize(.small) }
-        }.frame(maxWidth: 550, alignment: .leading).padding(50).frame(maxWidth: .infinity, maxHeight: .infinity)
+        }.frame(maxWidth: 550, alignment: .leading).padding(40).glassPlane().padding(24)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     /// Presents a rounded failure surface without changing the current valid snapshot.
@@ -200,7 +203,9 @@ internal struct ControlWindow: View {
             Image(systemName: ControlConstants.warningIcon)
             Text(message).textSelection(.enabled)
             Spacer()
-            Button(ControlConstants.dismiss) { store.error = nil }
+            Button { store.error = nil } label: {
+                Text(ControlConstants.dismiss).foregroundStyle(ControlTheme.ink)
+            }
         }.font(.callout).foregroundStyle(ControlTheme.amber).padding(14)
             .glassPlane(radius: 12)
             .padding(.horizontal, 18).padding(.top, 12)
@@ -407,7 +412,7 @@ internal struct ControlWindow: View {
                 Text(category.name).font(.system(size: 11, weight: .semibold))
                 Spacer(minLength: 12)
                 Text(category.projects.count.formatted()).font(.caption2.monospaced())
-            }.foregroundStyle(Color.secondary).padding(.horizontal, 8).padding(.bottom, 4)
+            }.foregroundStyle(Color.primary.opacity(0.75)).padding(.horizontal, 8).padding(.bottom, 4)
                 .accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
             ForEach(category.projects) { project in
                 Button {
@@ -419,7 +424,7 @@ internal struct ControlWindow: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(project.name).font(.system(size: 12, weight: .medium)).lineLimit(1)
                             if let scope = project.classification.technicalScope {
-                                Text(scope).font(.caption2).foregroundStyle(Color.secondary).lineLimit(1)
+                                Text(scope).font(.caption2).foregroundStyle(Color.primary.opacity(0.75)).lineLimit(1)
                             }
                         }
                         Spacer(minLength: 0)

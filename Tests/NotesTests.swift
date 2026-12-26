@@ -69,6 +69,13 @@ internal enum NotesTests {
         TestSupport.check(groups.map(\.count) == [2, 1, 1, 1, 1], NotesTestConstants.contentLabel)
         TestSupport.check(groups.flatMap { $0 }.map(\.id) == blocks.map(\.id), NotesTestConstants.contentLabel)
         TestSupport.check(ReadmeBlock.contentGroups([]).isEmpty, NotesTestConstants.contentLabel)
+        let cards = ReadmeBlock.contentCards(blocks)
+        TestSupport.check(cards.map(\.headings.count) == [0, 1, 0, 0] && cards.map(\.content.count) == [2, 1, 1, 1],
+                          NotesTestConstants.contentLabel)
+        TestSupport.check(cards.flatMap { $0.headings + $0.content }.map(\.id) == blocks.map(\.id), NotesTestConstants.contentLabel)
+        let trailing = ReadmeBlock.contentCards(Array(blocks[2...2]))
+        TestSupport.check(trailing.count == 1 && trailing[0].headings.count == 1 && trailing[0].content.isEmpty,
+                          NotesTestConstants.contentLabel)
         let bold = ReadmeParser.overview(ReadmeParser.sections(NotesTestConstants.boldReadme), fallback: ControlConstants.empty)
         TestSupport.check(bold.map(\.kind) == [.heading, .paragraph], NotesTestConstants.contentLabel)
         do {

@@ -4,7 +4,7 @@ import SwiftUI
 internal enum ControlTheme {
     internal static let background = Color(red: 0.025, green: 0.031, blue: 0.029)
     internal static let rail = Color(red: 0.018, green: 0.024, blue: 0.022)
-    /// Text on the smoked glass and on the sky; the artwork keeps its own dark `sceneInk`.
+    /// Text on the smoked glass; no text sits on the bare sky, and the artwork keeps its own dark `sceneInk`.
     internal static let ink = Color(red: 0.95, green: 0.96, blue: 0.94)
     internal static let sceneInk = Color(red: 0.08, green: 0.105, blue: 0.095)
     internal static let railInk = Color(red: 0.91, green: 0.925, blue: 0.89)
@@ -13,10 +13,10 @@ internal enum ControlTheme {
     internal static let signal = Color(red: 0.79, green: 0.98, blue: 0.39)
     internal static let line = Color.white.opacity(0.12)
     internal static let coral = Color(red: 1.0, green: 0.62, blue: 0.56)
-    internal static let amber = Color(red: 0.97, green: 0.74, blue: 0.40)
-    internal static let mint = Color(red: 0.49, green: 0.82, blue: 0.64)
-    /// The smoked tint laid over the dark material of every content plane.
-    internal static let glassTint = Color(red: 0.11, green: 0.14, blue: 0.14).opacity(0.10)
+    internal static let amber = Color(red: 0.98, green: 0.78, blue: 0.47)
+    internal static let mint = Color(red: 0.56, green: 0.88, blue: 0.71)
+    /// The smoked tint keeps text contrast at 4.5:1 or more over the brightest cloud.
+    internal static let glassTint = Color(red: 0.11, green: 0.14, blue: 0.14).opacity(0.55)
     /// An opaque stand-in for the glass when Reduce Transparency is on.
     internal static let glassSolid = Color(red: 0.27, green: 0.32, blue: 0.31)
     internal static let skyTop = Color(red: 0.55, green: 0.64, blue: 0.64)
@@ -119,8 +119,8 @@ extension View {
     }
 }
 
-/// The full-width smoked-glass surface under prose groups, empty states, work notes, the project card and
-/// the commit heatmap.
+/// The full-width smoked-glass surface under prose groups, empty states, work notes, the repository and
+/// project cards and the commit heatmap.
 internal struct ContentSurface<Content: View>: View {
     private let contentPadding: CGFloat
     private let content: Content
