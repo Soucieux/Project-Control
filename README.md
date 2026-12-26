@@ -2,7 +2,7 @@
 
 > Project Control is a native macOS management center for this repository.
 
-![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v5.8%20build%2058-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
+![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v5.9%20build%2059-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
 
 [Quick start](#-quick-start) · [Architecture](#-architecture) · [Change history](#-change-history)
 
@@ -56,13 +56,13 @@ open "Project Control.app"
   - Without a GitHub source, the project card omits the link and the alert tab reports that no GitHub repository is available.
   - Install GitHub CLI and sign in to an account that can read Dependabot alerts for the repository.
 - **Context:** Drafts remain attached to their selected project. Category expansion and navigation do not change saved notes.
-- **Lock this window:** Hides the workspace without adding password protection or changing data.
+- **Lock this window:** Click the lock beside Refresh now when the sidebar is open, or above the brand icon when it is closed. The artwork covers the workspace without password protection. Click **Unlock** to return to the same page.
 
 ### Refresh and recovery
 
 - **Automatic refresh:** Active views check the repository's READMEs and project folders about every two seconds.
-  - **Refresh now** — the arrow beside the version at the foot of the rail, or `Command-R` — reloads immediately.
-  - **Change repository…** in the rail footer, or `Command-O`, chooses another repository.
+  - **Refresh now** beside the version at the foot of the open sidebar reloads immediately. Use `Command-R` in either sidebar state.
+- **Repository card:** Select the repository in the sidebar. **Read README** opens its root README. **Change repository…** opens the folder picker, as does `Command-O`.
 - **Valid edits:** Replace the displayed content while preserving local notes and an existing selection.
 - **Unreadable files:** Keep the last good view with an out-of-date warning. Repair the README to recover on the next check.
 - **Last read:** The pill in the top corner of the repository screen reports when documentation was read; on a project's screen it shows the README's state and folder instead.
@@ -179,7 +179,7 @@ Project Control/
 <!-- project-control:section=release -->
 ## 📦 Current release
 
-**v5.8 (build 58)**. [Change and delivery evidence](CHANGELOG.md#v5-8-build-58).
+**v5.9 (build 59)**. [Change and delivery evidence](CHANGELOG.md#v5-9-build-59).
 
 ## 🔗 References
 
@@ -459,7 +459,7 @@ For source changes, follow the [contribution guide](CONTRIBUTING.md).
 <!-- project-control:section=history -->
 ## ⏳ Change history
 
-![Changelog history, Aug – Dec 2026: 49 releases, v0.1 → v5.8; 67 entries; busiest September 2026 (35).](CHANGELOG.svg)
+![Changelog history, Aug – Dec 2026: 50 releases, v0.1 → v5.9; 68 entries; busiest September 2026 (35).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers.
 Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
@@ -470,6 +470,7 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
+| v5.9 / build 59 | 2026-12-26 | <ul><li><strong>Sidebar:</strong> The project list gains space. Lock sits beside Refresh now or above the compact brand icon.</li><li><strong>Repository card:</strong> Read README and Change repository… sit beside the repository title.</li></ul> | [Full record](CHANGELOG.md#v5-9-build-59) |
 | v5.8 / build 58 | 2026-12-26 | <ul><li><strong>Unknown folders:</strong> Opening a folder no longer runs a program named in that folder's own Git settings.</li></ul> | [Full record](CHANGELOG.md#v5-8-build-58) |
 | v5.7 / build 57 | 2026-12-26 | <ul><li><strong>Sidebar:</strong> The repository icon toggles the sidebar. The full name and summary block opens the repository screen.</li><li><strong>Repository alerts:</strong> Vulnerabilities shows the checkout's complete alert list.</li><li><strong>Project links:</strong> Project cards and alerts use the same GitHub repository.</li></ul> | [Full record](CHANGELOG.md#v5-7-build-57) |
 | v5.6 / build 56 | 2026-12-25 | <ul><li><strong>Vulnerabilities:</strong> The Vulnerabilities table shows open alerts by package, severity and fix route. It keeps the last successful list when a refresh fails.</li><li><strong>Readability:</strong> Every text sits on a darker card, so all of it is easy to read.</li><li><strong>Project card:</strong> A larger project icon sits beside the name, on the same card as the tags and actions.</li></ul> | [Full record](CHANGELOG.md#v5-6-build-56) |
@@ -479,7 +480,6 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 | v5.2 / build 52 | 2026-12-05 | <ul><li><strong>History strip:</strong> The strip on the History tab leads with the release count in large type, then the version range and the entry total in small type, as every project's <code>CHANGELOG.svg</code> now does.</li><li><strong>No release:</strong> A project without a release keeps its entry total large over "no releases yet"; the strip's spoken label leads the same way.</li><li><strong>Evidence:</strong> Passed the store, notes and version suites and the signing checks; the core suite stopped at a live check of Career Ledger's README. Built and signed; not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-2-build-52) |
 | v5.1 / build 51 | 2026-10-07 | <ul><li><strong>Checks:</strong> The live checks expect DayWright's six architecture categories and its new rows, so <code>make test</code> passes against the README DayWright now has.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; installed in place of v5.0.</li></ul> | [Full record](CHANGELOG.md#v5-1-build-51) |
 | v5.0 / build 50 | 2026-10-07 | <ul><li><strong>History:</strong> The History tab reads the changelog beside each README: every entry is a card with its summary and its subsections, under a history strip drawn natively; the README table stands in for a project without a changelog.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; installed in place of v4.9.</li></ul> | [Full record](CHANGELOG.md#v5-0-build-50) |
-| Documentation | 2026-10-06 | <ul><li><strong>Changelog:</strong> The README's Change history opens with a history strip, <code>CHANGELOG.svg</code>, drawn from the changelog: the entries of every period as shaded cells, release months marked, and the span, total and version range beside them.</li></ul> | [Full record](CHANGELOG.md#history-strip) |
 ---
 
 <!-- project-control:section=ignore -->

@@ -72,27 +72,12 @@ internal struct ControlWindow: View {
                         }
                     }.padding(.top, 8).padding(.bottom, 12)
                 }
-                VStack(spacing: 5) {
-                    Rectangle().fill(ControlTheme.railMuted.opacity(0.20)).frame(height: 1)
-                        .padding(.bottom, 7).accessibilityHidden(true)
-                    Button { store.open(snapshot.root.appendingPathComponent(ControlConstants.readme)) } label: {
-                        footerActionLabel(icon: ControlConstants.repositoryReadIcon,
-                            title: ControlConstants.repositoryRead, opensOutside: true)
-                    }.buttonStyle(.plain).help(ControlConstants.openRepositoryReadme)
-                        .accessibilityLabel(ControlConstants.openRepositoryReadme)
-                    Button { store.chooseRepository() } label: {
-                        footerActionLabel(icon: ControlConstants.folderIcon, title: ControlConstants.changeRepository)
-                    }.buttonStyle(.plain).help(ControlConstants.changeRepository)
-                        .accessibilityLabel(ControlConstants.changeRepository)
-                    Button { setLocked(true) } label: {
-                        footerActionLabel(icon: ControlConstants.lockIcon, title: ControlConstants.lock)
-                    }.buttonStyle(.plain).help(ControlConstants.lockDisplay)
-                        .accessibilityLabel(ControlConstants.lockDisplay)
-                    Rectangle().fill(ControlTheme.railMuted.opacity(0.20)).frame(height: 1)
-                        .padding(.vertical, 6).accessibilityHidden(true)
+                Rectangle().fill(ControlTheme.railMuted.opacity(0.20)).frame(height: 1)
+                    .padding(.vertical, ControlTheme.railFooterSeparatorPadding).accessibilityHidden(true)
+                if !showsLabels {
+                    lockButton(compact: true)
+                        .frame(maxWidth: .infinity, alignment: .leading).transition(.opacity)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 12)
             } else {
                 Spacer(minLength: 0)
             }
@@ -245,10 +230,9 @@ internal struct ControlWindow: View {
         }.frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// Signs the rail below its actions with the brand, the live bundle version and the refresh cadence.
-    /// The brand is a fixed mark, not a control; in rail mode only its icon remains, on the icon axis.
-    /// - Parameter snapshot: Current repository, or nil before one is chosen, when there is nothing to refresh.
-    /// - Returns: The brand icon, name, version and refresh lines, and the Refresh now button.
+    /// Shows the brand and live bundle version beside the expanded rail's actions.
+    /// - Parameter snapshot: Current repository, or nil before one is chosen.
+    /// - Returns: The brand, with Refresh and Lock when a repository is open and the rail is expanded.
     private func brandFooter(_ snapshot: RepositorySnapshot?) -> some View {
         HStack(spacing: 10) {
             Image(nsImage: NSApplication.shared.applicationIconImage)
@@ -257,25 +241,26 @@ internal struct ControlWindow: View {
                 .frame(width: ControlTheme.railIconSize, height: ControlTheme.railIconSize)
                 .accessibilityHidden(true)
             if showsLabels {
-                // One line each: the name, the version and build, then the refresh cadence.
                 VStack(alignment: .leading, spacing: 2) {
                     Text(ControlConstants.appName).font(.system(size: 12, weight: .semibold)).lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
                     if let bundleVersionLabel {
                         Text(bundleVersionLabel).font(.caption2).foregroundStyle(ControlTheme.railMuted).lineLimit(1)
-                    }
-                    if snapshot != nil {
-                        Text(ControlConstants.readmeSyncCadence).font(.caption2).foregroundStyle(ControlTheme.railMuted)
-                            .lineLimit(1).help(ControlConstants.readmeSyncExplanation)
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .combine).transition(.opacity)
                 if let snapshot {
-                    Button { Task { await store.reload(snapshot.root) } } label: {
-                        Image(systemName: ControlConstants.refreshIcon).font(.system(size: 12, weight: .medium))
-                            .frame(width: 24, height: 24).contentShape(Rectangle())
-                    }.buttonStyle(.plain).disabled(store.loading)
-                        .help(ControlConstants.refresh).accessibilityLabel(ControlConstants.refresh)
-                        .transition(.opacity)
+                    HStack(spacing: 0) {
+                        Button { Task { await store.reload(snapshot.root) } } label: {
+                            Image(systemName: ControlConstants.refreshIcon).font(.system(size: 12, weight: .medium))
+                                .frame(width: ControlTheme.railFooterActionSize, height: ControlTheme.railFooterActionSize)
+                                .contentShape(Rectangle())
+                        }.buttonStyle(.plain).disabled(store.loading)
+                            .help(ControlConstants.refresh + ControlConstants.newline + ControlConstants.readmeSyncHelp)
+                            .accessibilityLabel(ControlConstants.refresh)
+                            .accessibilityHint(ControlConstants.readmeSyncHelp)
+                        lockButton(compact: false)
+                    }.transition(.opacity)
                 }
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
@@ -444,26 +429,15 @@ internal struct ControlWindow: View {
             .accessibilityHidden(true)
     }
 
-    /// Builds one stable footer row so every footer button shares the same icon and label axis.
-    /// - Parameters:
-    ///   - icon: SF Symbol name rendered in the fixed rail icon column.
-    ///   - title: Visible action label shown only while navigation is expanded.
-    ///   - opensOutside: True when the action opens another application, marked by a trailing arrow.
-    /// - Returns: A full-width footer label with consistent spacing and alignment.
-    private func footerActionLabel(icon: String, title: String, opensOutside: Bool = false) -> some View {
-        HStack(spacing: 10) {
-            railIcon(icon, selected: false)
-            if showsLabels {
-                Text(title).font(.system(size: 12, weight: .medium))
-                    .lineLimit(1).frame(maxWidth: .infinity, alignment: .leading).transition(.opacity)
-                if opensOutside {
-                    Image(systemName: ControlConstants.readIcon).font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(ControlTheme.railMuted).padding(.trailing, 6)
-                        .accessibilityHidden(true).transition(.opacity)
-                }
-            }
-        }.frame(maxWidth: .infinity, alignment: .leading)
-            .foregroundStyle(ControlTheme.railInk).contentShape(Rectangle())
+    /// Opens the privacy cover from the footer in either sidebar width.
+    /// - Parameter compact: Whether the control occupies the full icon column.
+    /// - Returns: The icon button sized for its position beside Refresh or above the brand.
+    private func lockButton(compact: Bool) -> some View {
+        let size = compact ? ControlTheme.railIconSize : ControlTheme.railFooterActionSize
+        return Button { setLocked(true) } label: {
+            Image(systemName: ControlConstants.lockIcon).font(.system(size: compact ? 17 : 12, weight: .medium))
+                .frame(width: size, height: size).contentShape(Rectangle())
+        }.buttonStyle(.plain).help(ControlConstants.lock).accessibilityLabel(ControlConstants.lock)
     }
 
     /// Uses stable position markers without inferring a category's technology or capability.

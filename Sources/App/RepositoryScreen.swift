@@ -10,11 +10,23 @@ internal struct RepositoryScreen: View {
     internal var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             ContentSurface(contentPadding: 16) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(snapshot.root.lastPathComponent).font(.system(size: 36, weight: .light)).tracking(-1)
-                        .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-                    Text(snapshot.projectCountLabel + ControlConstants.joined + ControlConstants.repositorySummary)
-                        .font(.callout).foregroundStyle(ControlTheme.muted)
+                HStack(alignment: .center, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(snapshot.root.lastPathComponent).font(.system(size: 36, weight: .light)).tracking(-1)
+                            .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                        Text(snapshot.projectCountLabel + ControlConstants.joined + ControlConstants.repositorySummary)
+                            .font(.callout).foregroundStyle(ControlTheme.muted)
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                    HStack(spacing: 10) {
+                        Button { store.open(snapshot.root.appendingPathComponent(ControlConstants.readme)) } label: {
+                            Label(ControlConstants.read, systemImage: ControlConstants.readIcon)
+                                .foregroundStyle(ControlTheme.ink)
+                        }.help(ControlConstants.openRepositoryReadme).accessibilityLabel(ControlConstants.read)
+                        Button { store.chooseRepository() } label: {
+                            Label(ControlConstants.changeRepository, systemImage: ControlConstants.folderIcon)
+                                .foregroundStyle(ControlTheme.ink)
+                        }.help(ControlConstants.changeRepository).accessibilityLabel(ControlConstants.changeRepository)
+                    }.controlSize(.large).buttonStyle(.bordered).fixedSize()
                 }
             }
             if let warning = store.syncFailure {

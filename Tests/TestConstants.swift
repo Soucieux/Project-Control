@@ -684,6 +684,11 @@ internal enum TestConstants {
     internal static let repositorySummaryPoint = CGPoint(x: 114, y: 74)
     internal static let repositoryGapPoint = CGPoint(x: 177, y: 65)
     internal static let repositoryRightEdgePoint = CGPoint(x: 232, y: 74)
+    internal static let expandedLockPoint = CGPoint(x: 206, y: 582)
+    internal static let collapsedLockPoint = CGPoint(x: 36, y: 554)
+    internal static let footerRefreshPoint = CGPoint(x: 182, y: 582)
+    internal static let repositoryChangePoint = CGPoint(x: 1000, y: 104)
+    internal static let lockProbePoint = CGPoint(x: 24, y: 120)
     internal static let historyTabPoint = CGPoint(x: 518, y: 197)
     /// Just inside the expanded rail's trailing edge: black while the rail is open, sky once it closes.
     internal static let railProbeX: CGFloat = 226
@@ -705,6 +710,7 @@ internal enum TestConstants {
     internal static let railSettleMilliseconds = 1200
     internal static let cardCloseMilliseconds = 1000
     internal static let checkInterfaceRepository = "the live repository loads into the test window"
+    internal static let checkInterfaceWindowSize = "the full test window measures 1120 × 620 points"
     internal static let checkInterfaceCapture = "the test window can be captured; allow Screen Recording for the app that runs make test-ui"
     internal static let checkHistoryStrip = "the repository history opens with the strip's glass below the tabs"
     internal static let checkHistoryCard = "the first repository history card is found below the strip"

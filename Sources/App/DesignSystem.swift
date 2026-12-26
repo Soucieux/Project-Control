@@ -76,6 +76,8 @@ internal enum ControlTheme {
     internal static let railLeadingInset: CGFloat = 16
     internal static let railTrailingInset: CGFloat = 18
     internal static let railIconSize: CGFloat = 40
+    internal static let railFooterSeparatorPadding: CGFloat = 12
+    internal static let railFooterActionSize: CGFloat = 24
     /// The space a workflow connector leaves between itself and each node it joins.
     internal static let diagramConnectorGap: CGFloat = 5
     /// Centered nodes of different widths can land a pixel apart once positions are rounded; closer than

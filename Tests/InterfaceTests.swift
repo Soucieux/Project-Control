@@ -52,8 +52,11 @@ private enum InterfaceRun {
         let screen = InterfaceWindow(store: store, folder: root)
         defer { screen.window.close() }
         await pause(TestConstants.settleMilliseconds)
+        TestSupport.check(screen.window.frame.size == CGSize(width: ControlTheme.minimumWindowWidth,
+            height: ControlTheme.minimumWindowHeight), TestConstants.checkInterfaceWindowSize)
         await railChecks(screen)
         await repositoryRowChecks(screen, store: store)
+        await actionChecks(screen, store: store)
         await historyChecks(screen)
     }
 
@@ -170,6 +173,59 @@ private enum InterfaceRun {
         TestSupport.check(failures.isEmpty, "Repository block clicks that failed: \(failures.joined(separator: ", "))")
     }
 
+    /// Clicks the relocated actions and reports all failures from this group together.
+    /// - Parameters:
+    ///   - screen: The rendered test window.
+    ///   - store: The real repository and selection behind the controls.
+    /// - Returns: Nothing; reports whether both lock paths, Unlock, Refresh, and the folder picker responded.
+    private static func actionChecks(_ screen: InterfaceWindow, store: ControlStore) async {
+        guard let snapshot = store.snapshot, let project = snapshot.projects.first else {
+            TestSupport.fail(TestConstants.checkInterfaceRepository)
+        }
+        store.selection = project.id
+        await pause(TestConstants.quickClickMilliseconds)
+        let unlock = CGPoint(x: screen.window.frame.width / 2, y: screen.window.frame.height / 2)
+        var failures: [String] = []
+        for (point, expanded) in [(TestConstants.expandedLockPoint, true), (TestConstants.collapsedLockPoint, false)] {
+            await screen.clicks(point, count: 1)
+            let state = expanded ? "expanded" : "collapsed"
+            if screen.showsLockArtwork() {
+                await screen.clicks(unlock, count: 1)
+                if screen.showsLockArtwork() || screen.railExpanded() != expanded || store.selection != project.id {
+                    failures.append("Unlock restores the same project and \(state) sidebar")
+                }
+            } else {
+                failures.append("Lock shows artwork with the \(state) sidebar (Unlock could not be exercised)")
+            }
+            await screen.clicks(TestConstants.railTogglePoint, count: 1)
+        }
+
+        store.selection = snapshot.root.path
+        await pause(TestConstants.quickClickMilliseconds)
+        let lastRead = store.snapshot?.readAt
+        await screen.clicks(TestConstants.footerRefreshPoint, count: 1)
+        for _ in 0..<10 where store.loading { await pause(TestConstants.quickClickMilliseconds) }
+        if store.snapshot?.readAt == lastRead || store.selection != snapshot.root.path {
+            failures.append("Refresh reads a new snapshot on the repository page")
+        }
+
+        var sawFolderPicker = false
+        let cancelPicker = Timer(timeInterval: 0.1, repeats: true) { _ in
+            MainActor.assumeIsolated {
+                guard let panel = NSApp.modalWindow as? NSOpenPanel else { return }
+                sawFolderPicker = panel.canChooseDirectories && !panel.canChooseFiles
+                panel.cancel(nil)
+            }
+        }
+        RunLoop.main.add(cancelPicker, forMode: .modalPanel)
+        await screen.clicks(TestConstants.repositoryChangePoint, count: 1)
+        cancelPicker.invalidate()
+        if !sawFolderPicker || store.snapshot?.root != snapshot.root || store.selection != snapshot.root.path {
+            failures.append("Change repository opens a folder picker and Cancel preserves the repository page")
+        }
+        TestSupport.check(failures.isEmpty, "Action clicks failed:\n\(failures.joined(separator: "\n"))")
+    }
+
     /// Opens the repository history, finds the strip and the first card below it, and asks the card to open and
     /// close in quick succession.
     /// - Parameter screen: The test window.
@@ -231,7 +287,6 @@ private struct InterfaceWindow {
     /// - Returns: The shown window's wrapper.
     internal init(store: ControlStore, folder: URL) {
         let content = ControlWindow(store: store).preferredColorScheme(.light)
-            .frame(minWidth: ControlTheme.minimumWindowWidth, minHeight: ControlTheme.minimumWindowHeight)
         let frame = NSRect(origin: TestConstants.windowOrigin,
                            size: NSSize(width: ControlTheme.minimumWindowWidth, height: ControlTheme.minimumWindowHeight))
         window = NSWindow(contentRect: frame, styleMask: [.titled, .closable, .resizable, .fullSizeContentView],
@@ -239,7 +294,11 @@ private struct InterfaceWindow {
         window.isReleasedWhenClosed = false
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
-        window.contentView = FirstClickHostingView(rootView: AnyView(content))
+        let hostingView = FirstClickHostingView(rootView: AnyView(content))
+        hostingView.sizingOptions = []
+        window.contentView = hostingView
+        // The click points use the full window frame, including the title bar.
+        window.setFrame(frame, display: false)
         window.level = .floating
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -275,6 +334,13 @@ private struct InterfaceWindow {
         return TestConstants.railProbeRows.allSatisfy {
             luminance(image, x: TestConstants.railProbeX, y: $0) < TestConstants.railDarkness
         }
+    }
+
+    /// Detects the lock artwork where it replaces the black chassis in both rail sizes.
+    /// - Returns: True when the cover shows through at the rail probe.
+    internal func showsLockArtwork() -> Bool {
+        let point = TestConstants.lockProbePoint
+        return luminance(capture(), x: point.x, y: point.y) > TestConstants.railDarkness
     }
 
     /// Finds the first glass top edge at or below a point, the tabs' bottom by default.

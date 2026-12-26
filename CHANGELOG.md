@@ -2,6 +2,30 @@
 
 Every change to Project Control, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v5-9-build-59"></a>
+
+## v5.9 / build 59 — 2026-12-26
+
+- **Sidebar:** The project list gains space. Lock sits beside Refresh now or above the compact brand icon.
+- **Repository card:** Read README and Change repository… sit beside the repository title.
+
+### Changed
+
+- **Sidebar:** One separator divides the list from the brand and actions. Refresh now describes automatic updates in its tooltip and VoiceOver hint.
+- **Repository card:** Both actions use large, bordered buttons. The card and sidebar summarize Overview, alerts & activity.
+
+### Checked
+
+- Passed 538 core, 122 store, 56 notes and 12 version checks.
+- The relocated click targets failed on v5.7. All 48 native interface checks passed on v5.9, including both Lock targets, Unlock, Refresh and folder-picker cancellation.
+- At 1120 × 620 points, the expanded list grew from 305 to 453 points. The repository card stayed 94 points tall.
+- Tab reached the repository and project controls. Read README opened the sample root file in Sublime Text. The lowest of 96 focused and unfocused screenshot text samples was 5.71:1.
+
+### Delivered
+
+- Rebuilt and ad hoc signed v5.9 build 59. Verified its launch and strict signature, then placed the verified bundle at the project root.
+- The replaced v5.8 bundle went to the macOS Trash and remains recoverable there.
+
 <a id="v5-8-build-58"></a>
 
 ## v5.8 / build 58 — 2026-12-26
@@ -23,7 +47,9 @@ Every change to Project Control, newest first, in one shape: the summary from th
 
 ### Delivered
 
-- Source only. The project-root app is v5.7 build 57.
+- Pushed to the main repository on 2026-12-26 as `9f69cd17`, and published to the public repository the same day, tagged `v5.8`.
+- Built from that commit, ad hoc signed and placed at the project root the same day. Strict signature verification passed, and it opened on an empty home folder, not on the live workspace.
+- The replaced v5.7 app went to the Trash the same day, once these checks passed.
 
 <a id="v5-7-build-57"></a>
 
