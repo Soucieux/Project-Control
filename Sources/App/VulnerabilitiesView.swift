@@ -1,14 +1,19 @@
 import AppKit
 import SwiftUI
 
-/// Displays a project's last successful alert list and the latest check status.
+/// Displays a project or repository's last successful alert list and latest check status.
 internal struct VulnerabilitiesView: View {
     @ObservedObject internal var store: ControlStore
-    internal let project: ProjectRecord
+    internal let project: ProjectRecord?
     @State private var rowChoices: [AlertOverview.Group.Key: Bool] = [:]
     @State private var closedExpanded = false
 
-    private var state: AlertState { store.alerts[project.id] ?? AlertState(isLoading: true) }
+    private var source: DependabotSource? { store.snapshot?.alertSource(for: project) }
+
+    private var state: AlertState {
+        let key = project?.id ?? store.snapshot?.root.path ?? ControlConstants.empty
+        return store.alerts[key] ?? AlertState(source: source, isLoading: true)
+    }
 
     internal var body: some View {
         let state = state
@@ -35,7 +40,7 @@ internal struct VulnerabilitiesView: View {
             }
         }
         .foregroundStyle(ControlTheme.ink)
-        .task(id: project.alertRepository) { await store.refreshAlerts(for: project) }
+        .task(id: source) { await store.refreshAlerts(for: project) }
         .onChange(of: state.source) { previous, _ in
             if previous != nil {
                 rowChoices.removeAll()
@@ -108,8 +113,14 @@ private struct AlertHeader: View {
                 advice.font(.system(size: 13)).fixedSize(horizontal: false, vertical: true)
                 if let checkedAt = state.checkedAt, let repository = state.source?.repository {
                     AlertSourceLine(state: state, checkedAt: checkedAt, repository: repository)
-                } else if state.failure != nil {
-                    Text(ControlConstants.alertsNeverChecked).font(.system(size: 12)).foregroundStyle(ControlTheme.muted)
+                } else {
+                    if state.failure != nil {
+                        Text(ControlConstants.alertsNeverChecked).font(.system(size: 12)).foregroundStyle(ControlTheme.muted)
+                    }
+                    if let repository = state.source?.repository, let url = repository.alertsURL {
+                        RepositoryLink(repository: repository, destination: url,
+                            label: String(format: ControlConstants.alertRepoLink, repository.name))
+                    }
                 }
             }.frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
 
@@ -149,12 +160,8 @@ private struct AlertSourceLine: View {
             Text(verbatim: timestamp).foregroundStyle(ControlTheme.muted)
             if let url = repository.alertsURL {
                 Text(verbatim: ControlConstants.joined).foregroundStyle(ControlTheme.muted)
-                Link(destination: url) {
-                    HStack(spacing: 4) {
-                        Text(verbatim: repository.name)
-                        Image(systemName: ControlConstants.alertExternalIcon).font(.system(size: 8, weight: .semibold))
-                    }.foregroundStyle(ControlTheme.ink)
-                }.accessibilityLabel(String(format: ControlConstants.alertRepoLink, repository.name))
+                RepositoryLink(repository: repository, destination: url,
+                    label: String(format: ControlConstants.alertRepoLink, repository.name))
             }
         }.font(.system(size: 12)).fixedSize(horizontal: false, vertical: true)
     }

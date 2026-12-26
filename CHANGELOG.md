@@ -2,6 +2,36 @@
 
 Every change to Project Control, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v5-7-build-57"></a>
+
+## v5.7 / build 57 — 2026-12-26
+
+- **Repository alerts:** Vulnerabilities shows the checkout's complete alert list.
+- **Project links:** Project cards and alerts use the same GitHub repository.
+
+### Added
+
+- **Repository tab:** Vulnerabilities sits between Overview and Repository history. It includes open and closed alerts from the checkout's GitHub repository across all folders.
+- **Project card:** A link below the release identifies the repository used by the alerts header and each numbered alert.
+
+### Changed
+
+- **Alert scope:** The registered public repository takes precedence. Projects that use the checkout's GitHub remote show only alerts for manifests inside their own folders.
+- **Alert copy:** Fix and recovery messages work in both the repository and project tabs.
+
+### Checked
+
+- On v5.6, the store regression failed to load the repository-wide list after both project source checks passed.
+- Passed 536 core, 122 store, 56 notes and 12 version checks.
+- Matched GitHub CLI open counts for the checkout (6), standalone project (6) and folder-scoped project (0).
+- Clicked the Prospect Copilot card, alert list and numbered alert links. All three targeted its public repository.
+- Inspected nine native window captures with isolated storage and invented notes. Text samples measured at least 5.24:1, including captures with Finder in front.
+- Passed the README layout, link, history strip and device-path checks at the repository root.
+
+### Delivered
+
+- Rebuilt and ad hoc signed the project-root v5.7 build 57 app. Strict signature verification and a LaunchServices smoke launch passed.
+
 <a id="v5-6-build-56"></a>
 
 ## v5.6 / build 56 — 2026-12-25
@@ -39,6 +69,7 @@ Every change to Project Control, newest first, in one shape: the summary from th
 - Signed v5.6 build 56 passed strict signature verification and opened from the project-root app. Opened the Vulnerabilities tab on both projects.
 - Rebuilt the signed v5.6 app with the darker glass. Opened Vulnerabilities, Commit activity and Project history in the rebuilt app.
 - Rebuilt and signed the project-root v5.6 build 56 app with the project card and contrast changes. Opened Local Assistant’s project card and Architecture tab.
+- Pushed to the main repository on 2026-12-26 as `07ab72c1` and `b47dab28`, and published to the public repository the same day, tagged `v5.6`.
 
 <a id="v5-5-build-55"></a>
 

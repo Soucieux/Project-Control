@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// The repository parent's screen: its name and project count on a card, then its README overview, history,
-/// and commit activity.
+/// The repository parent's overview, vulnerability alerts, history, and commit activity.
 internal struct RepositoryScreen: View {
     @ObservedObject internal var store: ControlStore
     internal let snapshot: RepositorySnapshot
@@ -29,6 +28,7 @@ internal struct RepositoryScreen: View {
                 Group {
                     switch tab {
                     case .overview: ReadmeContent(blocks: snapshot.overview, empty: ControlConstants.noRepositoryOverview)
+                    case .vulnerabilities: VulnerabilitiesView(store: store, project: nil)
                     case .history: HistoryList(entries: snapshot.changelog.isEmpty ? snapshot.history : snapshot.changelog,
                         strip: snapshot.strip)
                     case .activity:

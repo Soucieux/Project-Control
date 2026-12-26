@@ -86,11 +86,12 @@ internal enum ProjectTab: Int, CaseIterable, Identifiable {
 
 /// Stable repository tab identities keep README content and Git activity visibly separate.
 internal enum RepositoryTab: Int, CaseIterable, Identifiable {
-    case overview, history, activity
+    case overview, vulnerabilities = 3, history = 1, activity = 2
     internal var id: Int { rawValue }
     internal var label: String {
         switch self {
         case .overview: ControlConstants.overview
+        case .vulnerabilities: ControlConstants.vulnerabilities
         case .history: ControlConstants.repositoryHistory
         case .activity: ControlConstants.commitActivity
         }
@@ -247,6 +248,16 @@ internal struct RepositorySnapshot {
     /// Every entry of the root `CHANGELOG.md`, newest first; empty without one.
     internal var changelog: [HistoryEntry] = []
     internal var strip: HistoryStrip? = nil
+    internal var gitHubRepository: GitHubRepository? = nil
+
+    /// Resolves the GitHub identity and manifest scope used by the card and alert list.
+    /// - Parameter project: The selected project, or nil for the repository screen.
+    /// - Returns: A single source, or nil when the selection has no GitHub repository.
+    internal func alertSource(for project: ProjectRecord?) -> DependabotSource? {
+        DependabotSource.resolve(listed: project?.alertRepository, folder: project?.folder.lastPathComponent) {
+            gitHubRepository
+        }
+    }
 
     internal var categories: [ProjectCategory] {
         var groups: [ProjectCategory] = []

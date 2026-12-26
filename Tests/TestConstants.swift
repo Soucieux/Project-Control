@@ -679,7 +679,7 @@ internal enum TestConstants {
     internal static let windowOrigin = CGPoint(x: 60, y: 60)
     /// Window points, measured from the top-left corner of a minimum-size window.
     internal static let railTogglePoint = CGPoint(x: 36, y: 62)
-    internal static let historyTabPoint = CGPoint(x: 419, y: 197)
+    internal static let historyTabPoint = CGPoint(x: 518, y: 197)
     /// Just inside the expanded rail's trailing edge: black while the rail is open, sky once it closes.
     internal static let railProbeX: CGFloat = 226
     internal static let railProbeRows = stride(from: 150, through: 500, by: 25).map { CGFloat($0) }

@@ -86,6 +86,10 @@ internal struct ProjectScreen: View {
                     ?? ControlConstants.empty))
                     .font(.callout.monospaced()).foregroundStyle(ControlTheme.muted)
                     .fixedSize(horizontal: false, vertical: true)
+                if let repository = store.snapshot?.alertSource(for: project)?.repository, let url = repository.url {
+                    RepositoryLink(repository: repository, destination: url,
+                        label: String(format: ControlConstants.projectRepoLink, repository.name))
+                }
                 tagsAndActions(target: target).padding(.top, 12)
             }.frame(maxWidth: .infinity, alignment: .leading)
         }

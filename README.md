@@ -2,7 +2,7 @@
 
 > Project Control is a native macOS management center for this repository.
 
-![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v5.6%20build%2056-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
+![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v5.7%20build%2057-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
 
 [Quick start](#-quick-start) · [Architecture](#-architecture) · [Change history](#-change-history)
 
@@ -11,7 +11,7 @@
 
 - **Browse:** Read project introductions, architecture, models, workflows, and the complete change history in native views, with a history strip at a glance.
 - **Track work:** Create, edit, and delete private plain-text project notes.
-- **View vulnerabilities:** See open Dependabot alerts by package and severity, the available update, and where to make it.
+- **View vulnerabilities:** See open Dependabot alerts for the checkout or a selected project, grouped by package and severity with available updates.
 - **See activity:** Explore local Git commit totals by year and month, with project participation on hover.
 - **Open:** Reveal folders, read a README, or launch a detected or selected Mac application.
 - **Stay current:** Refresh README-derived views automatically while the app is active.
@@ -42,16 +42,18 @@ open "Project Control.app"
 
 ### Navigation and project records
 
-- **Project views:** Overview, Architecture, Models, Workflows, and Project history reflect the selected README and, for history, the changelog beside it.
+- **Project views:** Overview, Architecture, Models, and Workflows read the local README. Project history reads the local changelog, including any commit IDs from the private checkout.
 - **Rail:**
   - Click the repository's name or its icon at the top of the rail to collapse the rail to icons, and the icon again to expand it.
-  - The grey line under the name opens the repository's overview, history and commit activity, and the number after the name is how many projects the repository holds.
+  - The grey line under the name opens the repository's overview, vulnerabilities, history and commit activity, and the number after the name is how many projects the repository holds.
 - **Collapsed rail:** A category icon lists that category's projects beside it; choosing one opens it and keeps the rail collapsed.
 - **Notes:** Use **Add note** or `Command-N` while Work notes is visible; save nonblank text with `Command-Return`, or cancel with Escape.
   - Notes accept up to 4,000 characters; saved notes can be edited or deleted.
 - **Vulnerabilities:** Open the tab to see open alert counts, the update, and **Can I fix it?** for each package. Open a row for the advisory and its numbered GitHub link. Open **Closed alerts** for past outcomes.
   - **Refresh** checks GitHub and keeps the last successful list visible. An error banner explains the failure and gives the next step.
-  - Project Control uses the public repository in the register. Without a project link, it uses the checkout's GitHub remote and scopes the results to the project folder.
+  - The repository screen shows alerts for the checkout's GitHub remote across all folders.
+  - The project card links to the public repository in the register, and the project's alerts come from that same repository. For a project without a public repository, the card links to the checkout's GitHub remote and its alerts are scoped to the project folder.
+  - Without a GitHub source, the project card omits the link and the alert tab reports that no GitHub repository is available.
   - Install GitHub CLI and sign in to an account that can read Dependabot alerts for the repository.
 - **Context:** Drafts remain attached to their selected project. Category expansion and navigation do not change saved notes.
 - **Lock this window:** Hides the workspace without adding password protection or changing data.
@@ -177,7 +179,7 @@ Project Control/
 <!-- project-control:section=release -->
 ## 📦 Current release
 
-**v5.6 (build 56)**. [Change and delivery evidence](CHANGELOG.md#v5-6-build-56).
+**v5.7 (build 57)**. [Change and delivery evidence](CHANGELOG.md#v5-7-build-57).
 
 ## 🔗 References
 
@@ -457,7 +459,7 @@ For source changes, follow the [contribution guide](CONTRIBUTING.md).
 <!-- project-control:section=history -->
 ## ⏳ Change history
 
-![Changelog history, Aug – Dec 2026: 47 releases, v0.1 → v5.6; 65 entries; busiest September 2026 (35).](CHANGELOG.svg)
+![Changelog history, Aug – Dec 2026: 48 releases, v0.1 → v5.7; 66 entries; busiest September 2026 (35).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers.
 Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
@@ -468,6 +470,7 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
+| v5.7 / build 57 | 2026-12-26 | <ul><li><strong>Repository alerts:</strong> Vulnerabilities shows the checkout's complete alert list.</li><li><strong>Project links:</strong> Project cards and alerts use the same GitHub repository.</li></ul> | [Full record](CHANGELOG.md#v5-7-build-57) |
 | v5.6 / build 56 | 2026-12-25 | <ul><li><strong>Vulnerabilities:</strong> The Vulnerabilities table shows open alerts by package, severity and fix route. It keeps the last successful list when a refresh fails.</li><li><strong>Readability:</strong> Every text sits on a darker card, so all of it is easy to read.</li><li><strong>Project card:</strong> A larger project icon sits beside the name, on the same card as the tags and actions.</li></ul> | [Full record](CHANGELOG.md#v5-6-build-56) |
 | v5.5 / build 55 | 2026-12-25 | <ul><li><strong>Vulnerabilities:</strong> Every project has a Dependabot tab that prefers its public repository and scopes shared repository alerts to the project folder.</li></ul> | [Full record](CHANGELOG.md#v5-5-build-55) |
 | v5.4 / build 54 | 2026-12-14 | <ul><li><strong>Tagline:</strong> The one-sentence quoted tagline under a README's title is now the project's introduction and opens its Overview, before the Capabilities map, now that every README opens with one in place of an Overview section.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the live register checks; built and signed, not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-4-build-54) |
@@ -477,7 +480,6 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 | v5.0 / build 50 | 2026-10-07 | <ul><li><strong>History:</strong> The History tab reads the changelog beside each README: every entry is a card with its summary and its subsections, under a history strip drawn natively; the README table stands in for a project without a changelog.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; installed in place of v4.9.</li></ul> | [Full record](CHANGELOG.md#v5-0-build-50) |
 | Documentation | 2026-10-06 | <ul><li><strong>Changelog:</strong> The README's Change history opens with a history strip, <code>CHANGELOG.svg</code>, drawn from the changelog: the entries of every period as shaded cells, release months marked, and the span, total and version range beside them.</li></ul> | [Full record](CHANGELOG.md#history-strip) |
 | Documentation | 2026-10-06 | <ul><li><strong>Layout:</strong> The line of section links under the title now holds three quick links, Quick start, Architecture and Change history, in place of one for every section; the outline of the whole README is the one GitHub, Obsidian and Project Control provide.</li></ul> | [Full record](CHANGELOG.md#three-quick-links) |
-| v4.9 / build 49 | 2026-10-06 | <ul><li><strong>Checks:</strong> The live architecture checks expect the Build & Delivery category that Local Assistant and Prospect Copilot now carry, so <code>make test</code> passes again.</li><li><strong>Evidence:</strong> Passed all four check suites and the signing checks; installed in place of v4.8.</li></ul> | [Full record](CHANGELOG.md#v4-9-build-49) |
 ---
 
 <!-- project-control:section=ignore -->

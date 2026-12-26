@@ -18,6 +18,11 @@ internal enum StoreTests {
             try TestConstants.rootReadme.write(to: folder.appendingPathComponent(ControlConstants.readme), atomically: true, encoding: .utf8)
         }
         let storage = WorkspaceStorage(file: root.appendingPathComponent(ControlConstants.stateFile))
+        if CommandLine.arguments.contains("--alert-screens") {
+            try await dependabotChecks(root, preferences: preferences)
+            print(TestConstants.storePassed + String(TestSupport.count))
+            return
+        }
         if CommandLine.arguments.contains(TestConstants.activityOnly) {
             await activityPublishingCheck(secondRoot, storage: storage, preferences: preferences)
             print(TestConstants.storePassed + String(TestSupport.count))
@@ -139,6 +144,45 @@ internal enum StoreTests {
         let fixed = first.replacingOccurrences(of: #""number":1"#, with: #""number":3"#)
             .replacingOccurrences(of: #""state":"open""#, with: #""state":"fixed""#)
         let pages = Data("[[\(first),\(second)],[\(fixed),\(first)]]".utf8)
+        let screenStore = ControlStore(storage: WorkspaceStorage(file: repository.appendingPathComponent(ControlConstants.stateFile)),
+            preferences: preferences, readAlerts: { try DependabotAlerts.decode(pages, for: $0) })
+        await screenStore.reload(repository)
+        let screens: [(String, DependabotSource, [Int])] = [
+            (publicProject.id, publicSource, [1, 2, 3]),
+            (privateProject.id, privateSource, [1, 3]),
+            (repository.path, DependabotSource(repository: privateSource.repository, folder: nil), [1, 2, 3])
+        ]
+        for (key, source, ids) in screens {
+            screenStore.selection = key
+            await screenStore.refreshAlerts(for: screenStore.selectedProject)
+            let state = screenStore.alerts[key]
+            let sourceURL = "https://github.com/" + source.repository.name
+            TestSupport.check(state?.source == source && state?.alerts?.map(\.id) == ids,
+                              "Load \(source.repository.name) alerts for \(source.folder ?? key.split(separator: "/").last.map(String.init) ?? key)")
+            let chosen = screenStore.snapshot?.alertSource(for: screenStore.selectedProject)?.repository
+            TestSupport.check(chosen == state?.source?.repository && chosen?.url?.absoluteString == sourceURL
+                && chosen?.alertsURL?.appendingPathComponent("1").absoluteString == sourceURL + "/security/dependabot/1",
+                "Use the same GitHub repository for the card, alerts header and alert number")
+        }
+        TestSupport.check(RepositoryTab.allCases.map(\.label) == [ControlConstants.overview, ControlConstants.vulnerabilities,
+            ControlConstants.repositoryHistory, ControlConstants.commitActivity], "Place Vulnerabilities before Repository history")
+        TestSupport.check(screenStore.alerts[privateProject.id]?.alerts?.map(\.id) == [1, 3],
+                          "Repository screen alerts do not replace a project's filtered list")
+        guard let snapshot = screenStore.snapshot else { TestSupport.fail(TestConstants.checkStoreLoading) }
+        try TestFixtures.git(["remote", "set-url", "shared", "https://github.com/owner/new-checkout"], in: repository)
+        TestSupport.check(RepositoryReader.fingerprint(snapshot) != snapshot.fingerprint,
+                          "A changed checkout GitHub remote triggers a reload")
+        await screenStore.reload(repository)
+        TestSupport.check(screenStore.alerts[repository.path] == nil && screenStore.alerts[privateProject.id] == nil
+            && screenStore.alerts[publicProject.id]?.source == publicSource,
+            "A changed remote clears the checkout-scoped lists and leaves the public list")
+        try TestFixtures.git(["remote", "remove", "shared"], in: repository)
+        await screenStore.reload(repository)
+        await screenStore.refreshAlerts(for: nil)
+        TestSupport.check(screenStore.alerts[repository.path]?.isUnlinked == true
+            && screenStore.snapshot?.alertSource(for: privateProject) == nil,
+            "An unlinked checkout has no repository-wide alerts or fallback project link")
+        try TestFixtures.git(["remote", "add", "shared", "git@github.com:owner/private.git"], in: repository)
         let privateAlerts = try DependabotAlerts.decode(pages, for: privateSource)
         TestSupport.check(privateAlerts.map(\.id) == [1, 3], "Exclude sibling manifests and deduplicate pages")
         TestSupport.check(privateAlerts.first?.severityLabel == ControlConstants.severityHigh
@@ -240,13 +284,13 @@ internal enum StoreTests {
         TestSupport.check(!AlertOverview.versionPrecedes("2", "2.0.0") && !AlertOverview.versionPrecedes("2.0.0", "2"),
                           "Missing numeric components equal zero")
         let cases: [(AlertOverview, String, String)] = [
-            (.init([]), "Nothing open", "GitHub lists no alerts for this project."),
+            (.init([]), "Nothing open", "GitHub lists no alerts for this selection."),
             (.init([closed], stale: true), "Nothing open at the last check", "1 alert closed so far."),
-            (.init([high]), "1 open alert, high", "It’s in fixture. This project lists it, so it can be updated here."),
+            (.init([high]), "1 open alert, high", "It’s in fixture. Update this dependency in the manifest where it’s declared."),
             (.init([transitive]), "1 open alert, high", "It’s in fixture. Another package brings it in and must allow the new version."),
             (.init([unknown]), "1 open alert, unrated", "It’s in unknown. A fixed version is out."),
             (.init([unpatched]), "1 open alert, low", "It’s in fixture. No fixed version has been released yet."),
-            (.init([high, peer]), "2 open alerts, all high", "All from one package, fixture. This project lists it, so it can be updated here."),
+            (.init([high, peer]), "2 open alerts, all high", "All from one package, fixture. Update this dependency in the manifest where it’s declared."),
             (.init([high, unpatched]), "2 open alerts, 1 high", "All from one package, fixture. The newest fix covers only some of these alerts."),
             (.init([high, unknown]), "2 open alerts, 1 high", "2 packages affected. Start with fixture."),
             (.init([unpatched, anotherEcosystem]), "2 open alerts, 1 medium", "2 packages affected. No fixed versions have been released yet.")

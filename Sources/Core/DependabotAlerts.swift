@@ -23,10 +23,11 @@ internal struct GitHubRepository: Equatable, Sendable {
         name = identifier
     }
 
-    internal var alertsURL: URL? { URL(string: "https://\(ControlConstants.gitHubHost)/\(name)/security/dependabot") }
+    internal var url: URL? { URL(string: "https://\(ControlConstants.gitHubHost)/\(name)") }
+    internal var alertsURL: URL? { url?.appendingPathComponent("security/dependabot") }
 }
 
-/// A standalone project reads all its alerts. A shared repository is scoped to the project's manifest paths.
+/// A repository-wide or project-folder-scoped alert source.
 internal struct DependabotSource: Equatable, Sendable {
     internal let repository: GitHubRepository
     internal let folder: String?
@@ -34,10 +35,10 @@ internal struct DependabotSource: Equatable, Sendable {
     /// Picks exactly one source. A listed repository takes precedence over a shared checkout.
     /// - Parameters:
     ///   - listed: Project's repository from the register.
-    ///   - folder: Top-level project folder used by shared-repository manifests.
+    ///   - folder: Top-level project folder, or nil for the checkout's own screen.
     ///   - shared: A deferred lookup of the selected checkout's repository.
     /// - Returns: The chosen repository and optional manifest prefix, or nil when neither source exists.
-    internal static func resolve(listed: GitHubRepository?, folder: String,
+    internal static func resolve(listed: GitHubRepository?, folder: String?,
                                  shared: () -> GitHubRepository?) -> DependabotSource? {
         if let listed { return DependabotSource(repository: listed, folder: nil) }
         return shared().map { DependabotSource(repository: $0, folder: folder) }
@@ -96,7 +97,7 @@ internal struct DependabotAlert: Decodable, Identifiable, Sendable {
 internal enum DependabotAlerts {
     /// Fetches every page for the one selected repository, then applies project scoping.
     /// - Parameter source: Validated source and optional folder scope.
-    /// - Returns: A complete project alert list, or throws a user-safe error when unavailable.
+    /// - Returns: A complete alert list for the scope, or throws a user-safe error when unavailable.
     internal static func load(_ source: DependabotSource) throws -> [DependabotAlert] {
         guard let executable = ControlConstants.gitHubCLIPaths.first(where: FileManager.default.isExecutableFile(atPath:)) else {
             throw ControlFailure(message: ControlConstants.alertsCLIUnavailable, recovery: ControlConstants.alertsCLIRecovery)

@@ -45,8 +45,10 @@ internal enum RepositoryReader {
         let rootReadme = canonical.appendingPathComponent(ControlConstants.readme)
         let folders = discoveredFolders(canonical)
         let rootChangelog = canonical.appendingPathComponent(ControlConstants.changelog)
+        let gitHubRepository = GitActivityReader.gitHubRepository(canonical)
         var identities = [documentIdentity(rootReadme, within: canonical), documentIdentity(rootChangelog, within: canonical),
-            GitActivityReader.fingerprint(canonical), folderListIdentity(folders)]
+            GitActivityReader.fingerprint(canonical), gitHubRepository?.name ?? ControlConstants.empty,
+            folderListIdentity(folders)]
         let document = try read(rootReadme, within: canonical)
         let sections = try ReadmeParser.validatedSections(document)
         let explicitlyMapped = sections.contains { $0.mapping != nil }
@@ -107,7 +109,8 @@ internal enum RepositoryReader {
         return RepositorySnapshot(root: canonical, projects: projects, history: ReadmeParser.history(sections),
             readAt: Date(), fingerprint: identities,
             overview: ReadmeParser.overview(sections, fallback: ControlConstants.noRepositoryOverview),
-            commitActivity: commitActivity, changelog: changelog, strip: ChangelogParser.strip(changelog))
+            commitActivity: commitActivity, changelog: changelog, strip: ChangelogParser.strip(changelog),
+            gitHubRepository: gitHubRepository)
     }
 
     /// Reads legacy column metadata first, then falls back to a labelled scope value when the column is absent.
@@ -207,7 +210,9 @@ internal enum RepositoryReader {
     internal static func fingerprint(_ snapshot: RepositorySnapshot) -> [String] {
         [documentIdentity(snapshot.root.appendingPathComponent(ControlConstants.readme), within: snapshot.root),
             documentIdentity(snapshot.root.appendingPathComponent(ControlConstants.changelog), within: snapshot.root),
-            GitActivityReader.fingerprint(snapshot.root), folderListIdentity(discoveredFolders(snapshot.root))]
+            GitActivityReader.fingerprint(snapshot.root),
+            GitActivityReader.gitHubRepository(snapshot.root)?.name ?? ControlConstants.empty,
+            folderListIdentity(discoveredFolders(snapshot.root))]
             + snapshot.projects.flatMap { projectFingerprint($0.folder, within: snapshot.root) }
     }
 

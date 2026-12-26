@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// What one project's Vulnerabilities tab knows, kept in memory only.
+/// What one Vulnerabilities tab knows, kept in memory only.
 internal struct AlertState: Sendable {
     internal var source: DependabotSource?
     internal var alerts: [DependabotAlert]?
@@ -25,7 +25,7 @@ internal final class ControlStore: ObservableObject {
     @Published internal private(set) var alerts: [String: AlertState] = [:]
     private struct AlertRequest {
         internal let id: UUID
-        internal let listed: GitHubRepository?
+        internal let source: DependabotSource
     }
     private var alertRequests: [String: AlertRequest] = [:]
     private let readAlerts: @Sendable (DependabotSource) throws -> [DependabotAlert]
@@ -130,18 +130,23 @@ internal final class ControlStore: ObservableObject {
                     retained.isStale = true
                     return retained
                 }
-                if snapshot?.root != result.root {
+                let next = RepositorySnapshot(root: result.root, projects: projects, history: result.history,
+                    readAt: result.readAt, fingerprint: result.fingerprint, overview: result.overview,
+                    commitActivity: result.commitActivity, changelog: result.changelog, strip: result.strip,
+                    gitHubRepository: result.gitHubRepository)
+                if let snapshot, snapshot.root == result.root {
+                    for (key, state) in alerts {
+                        let project = projects.first { $0.id == key }
+                        if (project == nil && key != next.root.path) || state.source != next.alertSource(for: project) {
+                            alerts.removeValue(forKey: key)
+                            alertRequests.removeValue(forKey: key)
+                        }
+                    }
+                } else {
                     alerts.removeAll()
                     alertRequests.removeAll()
-                } else {
-                    for project in projects where previous.first(where: { $0.id == project.id })?.alertRepository != project.alertRepository {
-                        alerts.removeValue(forKey: project.id)
-                        alertRequests.removeValue(forKey: project.id)
-                    }
                 }
-                snapshot = RepositorySnapshot(root: result.root, projects: projects, history: result.history,
-                    readAt: result.readAt, fingerprint: result.fingerprint, overview: result.overview,
-                    commitActivity: result.commitActivity, changelog: result.changelog, strip: result.strip)
+                snapshot = next
                 syncFailure = nil
                 fingerprint = result.fingerprint
                 if selection != result.root.path && !result.projects.contains(where: { $0.id == selection }) {
@@ -160,33 +165,22 @@ internal final class ControlStore: ObservableObject {
         }
     }
 
-    /// Reads one project's alerts and preserves its last successful result across failures.
-    /// - Parameter project: The selected project and its current listed repository.
-    /// - Returns: Nothing; publishes only the latest request for the current repository folder.
-    internal func refreshAlerts(for project: ProjectRecord) async {
-        let key = project.id
-        let listed = project.alertRepository
-        if let current = alertRequests[key], current.listed == listed { return }
-        let request = UUID()
-        alertRequests[key] = AlertRequest(id: request, listed: listed)
-        alerts[key, default: AlertState()].isLoading = true
-
-        let root = snapshot?.root
-        let folder = project.folder.lastPathComponent
-        let source = await Task.detached(priority: .utility) {
-            DependabotSource.resolve(listed: listed, folder: folder, shared: {
-                root.flatMap(GitActivityReader.gitHubRepository)
-            })
-        }.value
-        guard alertRequests[key]?.id == request else { return }
-        if alerts[key]?.source != source {
-            alerts[key] = AlertState(source: source, isLoading: true)
-        }
-        guard let source else {
+    /// Reads the current source's alerts and preserves its last successful result across failures.
+    /// - Parameter project: The selected project, or nil for the repository screen.
+    /// - Returns: Nothing; publishes only the latest request for the screen.
+    internal func refreshAlerts(for project: ProjectRecord?) async {
+        guard let snapshot else { return }
+        let key = project?.id ?? snapshot.root.path
+        guard let source = snapshot.alertSource(for: project) else {
             alerts[key] = AlertState(isUnlinked: true)
             alertRequests.removeValue(forKey: key)
             return
         }
+        if alertRequests[key]?.source == source { return }
+        let request = UUID()
+        alertRequests[key] = AlertRequest(id: request, source: source)
+        if alerts[key]?.source != source { alerts[key] = AlertState(source: source) }
+        alerts[key, default: AlertState()].isLoading = true
 
         let result = await Task.detached(priority: .utility) { [readAlerts] in
             Result { try readAlerts(source) }

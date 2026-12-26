@@ -140,6 +140,22 @@ internal struct ContentSurface<Content: View>: View {
     }
 }
 
+/// A repository link on the smoked-glass surface.
+internal struct RepositoryLink: View {
+    internal let repository: GitHubRepository
+    internal let destination: URL
+    internal let label: String
+
+    internal var body: some View {
+        Link(destination: destination) {
+            HStack(spacing: 4) {
+                Text(verbatim: repository.name)
+                Image(systemName: ControlConstants.alertExternalIcon).font(.system(size: 8, weight: .semibold))
+            }.font(.system(size: 12)).foregroundStyle(ControlTheme.ink)
+        }.buttonStyle(.plain).accessibilityLabel(label).help(label)
+    }
+}
+
 /// One row of a screen's tabs; the selected tab carries the signal underline, and a strip wider than
 /// its space scrolls sideways without an indicator.
 internal struct TabStrip<Tab: Identifiable & Equatable>: View {
