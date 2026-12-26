@@ -25,6 +25,7 @@ Every change to Project Control, newest first, in one shape: the summary from th
 
 - Rebuilt and ad hoc signed v5.9 build 59. Verified its launch and strict signature, then placed the verified bundle at the project root.
 - The replaced v5.8 bundle went to the macOS Trash and remains recoverable there.
+- Pushed to the main repository on 2026-12-26 as `d0e78a78`, and published to the public repository the same day, tagged `v5.9`.
 
 <a id="v5-8-build-58"></a>
 
