@@ -90,8 +90,8 @@ internal enum TestConstants {
         "Project Control": ["SwiftUI", "AppKit", "Swift", "Swift concurrency", "Foundation", "Directed graphs", "Markdown", "JSON", "UserDefaults", "CryptoKit", "Uniform Type Identifiers", "Canonical path validation"],
         "Career Ledger": ["SwiftUI", "Uniform Type Identifiers", "Asset catalog", "AppKit text view", "SQLite", "Job ordering", "Round naming", "CryptoKit", "Calendar projection", "llama.cpp", "Structured output", "macOS Dictation", "English interface copy"],
         "DayWright": ["Multi-agent core", "Deterministic planner", "LangGraph", "Retrieval-Augmented Generation (RAG)", "Shared LlamaRuntime supervisor", "ModelGateway", "EmbeddingGateway", "SpeechGateway", "Qwen3-4B Q4_K_M", "Qwen3-Embedding-0.6B Q8_0", "faster-whisper", "React interface", "Desktop shell (Tauri)", "Vite", "FastAPI service", "Desktop service entry", "httpx", "SQLite repository", "sqlite-vec index", "pypdf and python-docx", "Loopback-only service", "Website lookup", "Tauri CLI and Rust", "PyInstaller"],
-        "Meta Search Engine": ["React 19", "React Router 8", "Bootstrap 5", "Bootstrap Icons", "CSS", "IBM Plex Sans and Mono", "Browser local storage", ".env.local", "ValueSERP API", "Tavily Search API", "Vite", "Vite React plugin", "Vitest", "Scripts"],
-        "Cocoon Trace": ["CSS", "Bundled fonts", "SVG", "Locale", "Customer edition", "Screen addresses", "Photo scaling", "Browser controls", "Desktop website", "Desktop opening", "Node.js", "Store", "Shared rules", "Stock history", "Supply levels", "Item tags", "Customer deployment", "Server locale", "SQLite", "PostgreSQL", "JSON documents", "Stock log", "Activity log", "Private object storage", "Deployment record", "Same-origin checks", "HTTP response headers", "Admin passcode", "Shop sign-in", "Guarded changes", "HTTPS", "Workload Identity Federation", "npm lockfile", "Node test runner", "Firebase Hosting", "GitHub Actions", "Local HTTP hosting"]
+        "Meta Search Engine": ["React 19", "React Router 8", "Bootstrap 5", "Bootstrap Icons", "CSS", "IBM Plex Sans and Mono", "Browser storage", ".env.local", "ValueSERP API", "Tavily Search API", "Vite", "Vite React plugin", "Vitest", "Scripts"],
+        "Cocoon Trace": ["CSS", "Bundled fonts", "SVG", "Locale", "Customer edition", "Screen addresses", "Photo scaling", "Browser controls", "Desktop website", "Desktop opening", "Node.js", "Store", "Shared rules", "Stock history", "Supply levels", "Item tags", "Customer deployment", "Server locale", "Firebase Realtime Database", "JSON documents", "Stock log", "Activity log", "CloudBase Storage", "Cloud Storage for Firebase", "Deployment record", "Same-origin checks", "HTTP response headers", "Admin passcode", "Shop sign-in", "Guarded changes", "HTTPS", "Workload Identity Federation", "npm lockfile", "Node test runner", "Firebase Hosting", "GitHub Actions", "Local HTTP hosting"]
     ]
     internal static let mappedReadme = """
     # Example
@@ -788,7 +788,8 @@ internal enum TestConstants {
         "Meta Search Engine": [1, 3, 4, 5],
         "Career Ledger": [0, 1, 2, 3],
         "DayWright": [0, 1, 2, 3, 4, 5],
-        "Cocoon Trace": [1, 2, 3, 4, 5]
+        "Cocoon Trace": [1, 2, 3, 4, 5],
+        "Session Studio": [1, 2, 3, 5]
     ]
     internal static let architectureCoverage = [
         "Local Assistant": ["Native Swift", "Qwen3-4B", "Qwen3-Embedding", "llama.cpp", "RAG", "IndexingService", "SQLite", "FTS5", "sqlite-vec", "WhisperKit", "Connector"],
@@ -797,9 +798,9 @@ internal enum TestConstants {
         "Knowledge Transfer": ["Markdown", "Canvas", "React", "TypeScript", "Vite", "Three.js", "Search"],
         "Python Accomplishments": ["Python", "Polly", "Watson", "Tkinter", "Playwright", "Selenium", "PyInstaller"],
         "Project Control": ["SwiftUI", "ControlStore", "RepositoryReader", "ReadmeParser", "WorkspaceStorage", "History"],
-        "Meta Search Engine": ["React", "React Router", "Bootstrap", "Browser local storage", "Tavily", "Vite", "Vitest"],
+        "Meta Search Engine": ["React", "React Router", "Bootstrap", "Browser storage", "Tavily", "Vite", "Vitest"],
         "Career Ledger": ["SwiftUI", "SQLite", "llama.cpp", "GGUF", "Dictation"],
         "DayWright": ["React", "Tauri", "FastAPI", "PlatformState", "SQLite", "sqlite-vec", "LlamaRuntime", "Whisper"],
-        "Cocoon Trace": ["Angular", "TypeScript", "Node.js", "SQLite", "PostgreSQL", "Sharp", "Firebase", "WebGL"]
+        "Cocoon Trace": ["Angular", "TypeScript", "Node.js", "Realtime Database", "Tencent COS", "Sharp", "Firebase", "WebGL"]
     ]
 }
