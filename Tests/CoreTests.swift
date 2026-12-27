@@ -194,6 +194,13 @@ internal enum CoreTests {
         TestSupport.check(unusualRecords.count == 2 && unusualRecords[0].projectIDs == [unusualProject.id]
             && unusualRecords[1].projectIDs.isEmpty,
             "NUL framing preserves Unicode, tabs, newlines, record markers, and invalid child-name bytes")
+        let stalled = Process()
+        stalled.executableURL = URL(fileURLWithPath: "/bin/sleep")
+        stalled.arguments = ["10"]
+        let started = DispatchTime.now()
+        let incomplete = GitActivityReader.capture(stalled, timeout: 0.1)
+        TestSupport.check(incomplete == nil && !stalled.isRunning && DispatchTime.now() < started + 3,
+                          "A stalled passive read was not stopped.")
         try gitActivityFixtureChecks(root, calendar: calendar)
         try gitSignatureProgramChecks(root, calendar: calendar)
         let live = GitActivityReader.load(liveRoot, projects: snapshot.projects, calendar: calendar)

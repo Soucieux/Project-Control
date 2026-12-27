@@ -31,6 +31,8 @@ internal final class ControlStore: ObservableObject {
     private let readAlerts: @Sendable (DependabotSource) throws -> [DependabotAlert]
     private var fingerprint: [String] = []
     private var pendingRoot: URL?
+    private var snapshotRead: Task<RepositorySnapshot, Error>?
+    private var fingerprintRead: Task<[String], Never>?
     private let storage: WorkspaceStorage
     private let preferences: UserDefaults
     private let fingerprintRepository: @Sendable (RepositorySnapshot) -> [String]
@@ -77,7 +79,11 @@ internal final class ControlStore: ObservableObject {
             catch { return }
             guard !loading else { continue }
             if let snapshot {
-                let current = await Task.detached(priority: .utility) { [fingerprintRepository] in fingerprintRepository(snapshot) }.value
+                let read = Task.detached(priority: .utility) { [fingerprintRepository] in fingerprintRepository(snapshot) }
+                fingerprintRead = read
+                let current = await withTaskCancellationHandler { await read.value } onCancel: { read.cancel() }
+                fingerprintRead = nil
+                if read.isCancelled { continue }
                 guard !Task.isCancelled else { return }
                 guard !loading else { continue }
                 if self.snapshot?.root == snapshot.root && (current != fingerprint || syncFailure != nil) {
@@ -105,16 +111,24 @@ internal final class ControlStore: ObservableObject {
     /// - Parameter root: User-selected repository directory.
     /// - Returns: Nothing; retains the last snapshot on failure and services the latest queued selection.
     internal func reload(_ root: URL) async {
-        guard !loading else { pendingRoot = root; return }
+        fingerprintRead?.cancel()
+        guard !loading else {
+            pendingRoot = root
+            snapshotRead?.cancel()
+            return
+        }
         loading = true
-        defer { loading = false; pendingRoot = nil }
+        defer { loading = false; pendingRoot = nil; snapshotRead = nil }
         var nextRoot: URL? = root
         while let target = nextRoot {
             pendingRoot = nil
             do {
-                let result = try await Task.detached(priority: .userInitiated) { [readRepository] in
+                let read = Task.detached(priority: .userInitiated) { [readRepository] in
                     try readRepository(target)
-                }.value
+                }
+                snapshotRead = read
+                let result = try await withTaskCancellationHandler { try await read.value } onCancel: { read.cancel() }
+                if read.isCancelled { nextRoot = pendingRoot; continue }
                 guard !Task.isCancelled else { return }
                 let previous = snapshot?.root == result.root ? snapshot?.projects ?? [] : []
                 let projects = result.projects.map { current -> ProjectRecord in
@@ -155,6 +169,7 @@ internal final class ControlStore: ObservableObject {
                 preferences.set(result.root.path, forKey: ControlConstants.folderPreference)
                 error = storageReady ? nil : ControlConstants.stateFailure
             } catch {
+                if snapshotRead?.isCancelled == true { nextRoot = pendingRoot; continue }
                 let failure = (error as? ControlFailure)?.message ?? ControlConstants.readFailure
                 if snapshot == nil || snapshot?.root == target.resolvingSymlinksInPath().standardizedFileURL {
                     syncFailure = failure

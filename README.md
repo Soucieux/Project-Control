@@ -2,7 +2,7 @@
 
 > Project Control is a native macOS management center for this repository.
 
-![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v5.9%20build%2059-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
+![Platform](https://img.shields.io/badge/Platform-macOS%2014%2B-blue) ![Swift](https://img.shields.io/badge/Swift-5-orange) ![Release](https://img.shields.io/badge/Release-v6.0%20build%2060-brightgreen) ![Reads](https://img.shields.io/badge/Reads-Repository%20READMEs-9f9f9f)
 
 [Quick start](#-quick-start) · [Architecture](#-architecture) · [Change history](#-change-history)
 
@@ -144,7 +144,7 @@ history strip and expandable cards
 | Technology or concept | Use in this project |
 |---|---|
 | Markdown | Repository/project README files are the content baseline. Stable section markers select the app-visible subset. `CHANGELOG.md` beside a README supplies its complete history and the strip; the README table stands in without one. |
-| Git metadata | Complete local reachable-commit timestamps supply monthly activity; changed paths map commits to listed projects for hover details; ref object identities trigger refresh without reading messages, authors, or file contents. |
+| Git metadata | Passive reads stop after 15 seconds or 64 MiB per command. Changing repositories cancels the previous read. Incomplete activity is unavailable.<br>Complete local reachable-commit timestamps supply monthly activity; changed paths map commits to listed projects for hover details; ref object identities trigger refresh without reading messages, authors, or file contents. |
 | JSON | WorkspaceStorage atomically saves work notes and app choices in local storage outside the repository. It preserves malformed workspace data for recovery. |
 | UserDefaults | Remembers the last successfully selected repository separately from work-note storage. |
 
@@ -179,7 +179,7 @@ Project Control/
 <!-- project-control:section=release -->
 ## 📦 Current release
 
-**v5.9 (build 59)**. [Change and delivery evidence](CHANGELOG.md#v5-9-build-59).
+**v6.0 (build 60) in source.** [Change details](CHANGELOG.md#v6-0-build-60).
 
 ## 🔗 References
 
@@ -459,7 +459,7 @@ For source changes, follow the [contribution guide](CONTRIBUTING.md).
 <!-- project-control:section=history -->
 ## ⏳ Change history
 
-![Changelog history, Aug – Dec 2026: 50 releases, v0.1 → v5.9; 68 entries; busiest September 2026 (35).](CHANGELOG.svg)
+![Changelog history, Aug – Dec 2026: 51 releases, v0.1 → v6.0; 69 entries; busiest September 2026 (35).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers.
 Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
@@ -470,6 +470,7 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
+| v6.0 / build 60 | 2026-12-27 | <ul><li><strong>Activity:</strong> Choosing another repository cancels the previous read. An incomplete Git read cannot supply a partial commit total.</li></ul> | [Full record](CHANGELOG.md#v6-0-build-60) |
 | v5.9 / build 59 | 2026-12-26 | <ul><li><strong>Sidebar:</strong> The project list gains space. Lock sits beside Refresh now or above the compact brand icon.</li><li><strong>Repository card:</strong> Read README and Change repository… sit beside the repository title.</li></ul> | [Full record](CHANGELOG.md#v5-9-build-59) |
 | v5.8 / build 58 | 2026-12-26 | <ul><li><strong>Unknown folders:</strong> Opening a folder no longer runs a program named in that folder's own Git settings.</li></ul> | [Full record](CHANGELOG.md#v5-8-build-58) |
 | v5.7 / build 57 | 2026-12-26 | <ul><li><strong>Sidebar:</strong> The repository icon toggles the sidebar. The full name and summary block opens the repository screen.</li><li><strong>Repository alerts:</strong> Vulnerabilities shows the checkout's complete alert list.</li><li><strong>Project links:</strong> Project cards and alerts use the same GitHub repository.</li></ul> | [Full record](CHANGELOG.md#v5-7-build-57) |
@@ -479,7 +480,6 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 | v5.3 / build 53 | 2026-12-05 | <ul><li><strong>Checks:</strong> The live checks expect Career Ledger's architecture rows without a named model, and cover Cocoon Trace's five architecture categories, its rows and its main technologies, so <code>make test</code> passes against the READMEs both projects now have.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; built and signed, not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-3-build-53) |
 | v5.2 / build 52 | 2026-12-05 | <ul><li><strong>History strip:</strong> The strip on the History tab leads with the release count in large type, then the version range and the entry total in small type, as every project's <code>CHANGELOG.svg</code> now does.</li><li><strong>No release:</strong> A project without a release keeps its entry total large over "no releases yet"; the strip's spoken label leads the same way.</li><li><strong>Evidence:</strong> Passed the store, notes and version suites and the signing checks; the core suite stopped at a live check of Career Ledger's README. Built and signed; not yet installed.</li></ul> | [Full record](CHANGELOG.md#v5-2-build-52) |
 | v5.1 / build 51 | 2026-10-07 | <ul><li><strong>Checks:</strong> The live checks expect DayWright's six architecture categories and its new rows, so <code>make test</code> passes against the README DayWright now has.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; installed in place of v5.0.</li></ul> | [Full record](CHANGELOG.md#v5-1-build-51) |
-| v5.0 / build 50 | 2026-10-07 | <ul><li><strong>History:</strong> The History tab reads the changelog beside each README: every entry is a card with its summary and its subsections, under a history strip drawn natively; the README table stands in for a project without a changelog.</li><li><strong>Evidence:</strong> Passed the core, store, notes and version suites and the signing checks; installed in place of v4.9.</li></ul> | [Full record](CHANGELOG.md#v5-0-build-50) |
 ---
 
 <!-- project-control:section=ignore -->

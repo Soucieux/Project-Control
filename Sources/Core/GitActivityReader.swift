@@ -2,7 +2,7 @@ import Foundation
 import CryptoKit
 
 /// One completed read-only Git invocation with no shell or repository code execution.
-private struct GitCommandOutput {
+internal struct GitCommandOutput {
     fileprivate let status: Int32
     fileprivate let data: Data
 }
@@ -156,7 +156,6 @@ internal enum GitActivityReader {
     /// - Returns: Exit status and standard-output bytes, or nil when the executable cannot start.
     private static func output(_ root: URL, arguments: [String]) -> GitCommandOutput? {
         let process = Process()
-        let pipe = Pipe()
         process.executableURL = URL(fileURLWithPath: ControlConstants.gitExecutable)
         process.arguments = [ControlConstants.gitCurrentDirectory, root.path] + arguments
         // A fixed environment: no system or personal Git configuration, no lazy fetch and no transport,
@@ -166,12 +165,46 @@ internal enum GitActivityReader {
             ControlConstants.gitGlobalConfigEnvironment: ControlConstants.gitNoConfigFile,
             ControlConstants.gitNoLazyFetchEnvironment: ControlConstants.gitEnvironmentEnabled,
             ControlConstants.gitAllowedProtocolsEnvironment: ControlConstants.empty]
+        return capture(process, timeout: ControlConstants.gitReadTimeout)
+    }
+
+    /// Collects a complete passive read, discarding every byte on cancellation, timeout or overflow.
+    /// - Parameters:
+    ///   - process: Configured system Git process, or a local test double.
+    ///   - timeout: Maximum elapsed seconds for this read.
+    /// - Returns: The final status and all output, or nil for any incomplete read.
+    internal static func capture(_ process: Process, timeout: TimeInterval) -> GitCommandOutput? {
+        guard !Task.isCancelled else { return nil }
+        let pipe = Pipe()
+        process.standardInput = FileHandle.nullDevice
         process.standardOutput = pipe
         process.standardError = FileHandle.nullDevice
+        let deadline = DispatchTime.now() + timeout
         do { try process.run() }
         catch { return nil }
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        return GitCommandOutput(status: process.terminationStatus, data: data)
+        defer {
+            if process.isRunning { kill(process.processIdentifier, SIGKILL) }
+            process.waitUntilExit()
+        }
+        var descriptor = pollfd(fd: pipe.fileHandleForReading.fileDescriptor, events: Int16(POLLIN), revents: 0)
+        var buffer = [UInt8](repeating: 0, count: ControlConstants.gitReadChunk)
+        var data = Data()
+        while !Task.isCancelled && DispatchTime.now() < deadline {
+            let ready = poll(&descriptor, 1, ControlConstants.gitPollMilliseconds)
+            if ready == 0 || (ready < 0 && errno == EINTR) { continue }
+            guard ready > 0 else { return nil }
+            let count = read(descriptor.fd, &buffer, buffer.count)
+            if count < 0 && errno == EINTR { continue }
+            guard count >= 0, data.count + count <= ControlConstants.gitOutputLimit else { return nil }
+            if count == 0 {
+                while process.isRunning {
+                    guard !Task.isCancelled, DispatchTime.now() < deadline else { return nil }
+                    Thread.sleep(forTimeInterval: Double(ControlConstants.gitPollMilliseconds) / 1000)
+                }
+                return GitCommandOutput(status: process.terminationStatus, data: data)
+            }
+            data.append(contentsOf: buffer.prefix(count))
+        }
+        return nil
     }
 }

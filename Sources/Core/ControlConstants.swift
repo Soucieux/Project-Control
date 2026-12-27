@@ -17,6 +17,10 @@ internal enum ControlConstants {
     internal static let customIconFile = "Icon\r"
     internal static let appExtension = "app"
     internal static let folderPreference = "repositoryPath"
+    internal static let gitReadTimeout: TimeInterval = 15
+    internal static let gitPollMilliseconds: Int32 = 100
+    internal static let gitReadChunk = 64 * 1024
+    internal static let gitOutputLimit = 64 * 1024 * 1024
     internal static let gitExecutable = "/usr/bin/git"
     internal static let gitCurrentDirectory = "-C"
     internal static let gitLog = "log"

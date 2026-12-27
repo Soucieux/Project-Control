@@ -35,12 +35,14 @@ internal enum StoreTests {
         }
         let started = DispatchSemaphore(value: 0)
         let release = DispatchSemaphore(value: 0)
+        let cancelled = DispatchSemaphore(value: 0)
         let store = ControlStore(storage: storage, preferences: preferences, readRepository: { url in
             if url == firstRoot {
                 started.signal()
                 guard release.wait(timeout: .now() + TestConstants.storeWaitSeconds) == .success else {
                     throw ControlFailure(message: TestConstants.checkReaderStarted)
                 }
+                if Task.isCancelled { cancelled.signal() }
             }
             return try RepositoryReader.load(url)
         })
@@ -54,6 +56,7 @@ internal enum StoreTests {
         await store.reload(secondRoot)
         release.signal()
         await first.value
+        TestSupport.check(cancelled.wait(timeout: .now()) == .success, "A superseded read was not cancelled.")
         TestSupport.check(store.snapshot?.root == secondRoot.resolvingSymlinksInPath(), TestConstants.checkStoreQueue)
         TestSupport.check(!store.loading && store.error == nil, TestConstants.checkStoreLoading)
         TestSupport.check(preferences.string(forKey: ControlConstants.folderPreference) == secondRoot.resolvingSymlinksInPath().path, TestConstants.checkStorePreference)

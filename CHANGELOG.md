@@ -2,6 +2,20 @@
 
 Every change to Project Control, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v6-0-build-60"></a>
+
+## v6.0 / build 60 — 2026-12-27
+
+- **Activity:** Choosing another repository cancels the previous read. An incomplete Git read cannot supply a partial commit total.
+
+### Changed
+
+- Each passive Git request stops after 15 seconds or 64 MiB of output. A stopped activity read shows unavailable activity. A newer selection supersedes both polling and refresh results.
+
+### Checked
+
+- All 14 activity checks and 123 store checks passed, including a stalled process and a queued repository change.
+
 <a id="v5-9-build-59"></a>
 
 ## v5.9 / build 59 — 2026-12-26
